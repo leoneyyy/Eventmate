@@ -23,13 +23,10 @@ public class UserViewModel extends ViewModel {
 
     void loadUser(String UserId){};
 
-    void updateUserProfile(String username, String email, String profilePictureUrl) {
+    void updateUserProfile(String userId,String username, String email, String profilePictureUrl) {
         // Update user profile logic
-        User user = new User(username,email,profilePictureUrl);
+        User user = new User(userId,email,profilePictureUrl);
         user.setUsername(username);
-        user.setEmail(email);
-        user.setProfilePictureUrl(profilePictureUrl);
-
         repository.updateUser(user);
     }
 

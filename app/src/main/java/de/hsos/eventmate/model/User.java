@@ -27,7 +27,7 @@ public class User {
     boolean notificationsEnabled;
     boolean calendarSyncEnabled;
 
-    public User(String UserId, String username, String email) {
+    public User(@NonNull String UserId, String username, String email) {
         this.userId = UserId;
         this.username = username;
         this.email = email;
