@@ -46,7 +46,7 @@ public abstract class AppDataBase extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(
                                     context.getApplicationContext(),
                                     AppDataBase.class,
-                                    "event_database"  // Name deiner Datenbank
+                                    "event_database"  // Name der Datenbank
                             )
                             // Optional: Erlaubt Main Thread Queries (nur für Testing!)
                             // .allowMainThreadQueries()
