@@ -1,4 +1,158 @@
 package de.hsos.eventmate.model;
 
+
+import androidx.room.Entity;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+@Entity(tableName = "events")
 public class Event {
+
+    String eventId;
+
+    String title;
+
+    Date dateTime;
+
+    String location;
+
+    String assignmentType;
+
+    int creatorId;
+
+    List<Integer> participantIds;
+
+    String description;
+
+    List<String> tags;
+
+    String colorCode;
+
+    Event(String eventId, String title, Date dateTime, String location, String assignmentType) {
+        this.eventId = eventId;
+        this.title = title;
+        this.dateTime = dateTime;
+        this.location = location;
+        this.assignmentType = assignmentType;
+        this.creatorId = -1; // Default value, should be set later
+        this.participantIds = null; // Initialize with null or an empty list if preferred
+        this.description = ""; // Default empty description
+        this.tags = null; // Initialize with null or an empty list if preferred
+        this.colorCode = "#FFFFFF"; // Default color code, can be changed later
+    }
+
+    String getEventId() {
+        return eventId;
+    }
+
+    String getTitle() {
+        return title;
+    }
+
+    Date getDateTime() {
+        return dateTime;
+    }
+
+    String getLocation() {
+        return location;
+    }
+
+    String getAssignmentType() {
+        return assignmentType;
+    }
+
+    int getCreatorId() {
+        return creatorId;
+    }
+
+    List<Integer> getParticipantIds() {
+        return participantIds;
+    }
+
+    String getDescription() {
+        return description;
+    }
+
+    List<String> getTags() {
+        return tags;
+    }
+
+
+    String getColorCode() {
+        return colorCode;
+    }
+
+    void setTitle(String title) {
+        this.title = title;
+    }
+
+    void setDateTime(Date dateTime) {
+        this.dateTime = dateTime;
+    }
+
+    void setLocation(String location) {
+        this.location = location;
+    }
+
+    void setAssignmentType(String assignmentType) {
+        this.assignmentType = assignmentType;
+    }
+
+    void setCreatorId(int creatorId) {
+        this.creatorId = creatorId;
+    }
+
+
+    void setParticipantIds(List<Integer> participantIds) {
+        this.participantIds = participantIds;
+    }
+
+
+    void setDescription(String description) {
+        this.description = description;
+    }
+
+    void setTags(List<String> tags) {
+        this.tags = tags;
+    }
+
+    void setColorCode(String colorCode) {
+        this.colorCode = colorCode;
+    }
+
+    void addParticipantId(Integer participantId) {
+        if (this.participantIds == null) {
+            this.participantIds = new ArrayList<>();
+        }
+        this.participantIds.add(participantId);
+    }
+
+     Event updateEvent(String newTitle, Date newDateTime, String newLocation, String newAssignmentType) {
+         this.title = newTitle;
+         this.dateTime = newDateTime;
+         this.location = newLocation;
+         this.assignmentType = newAssignmentType;
+         return this;
+
+     }
+
+     void addParticipant(Integer participantId) {
+         if (this.participantIds == null) {
+             this.participantIds = new ArrayList<>();
+         }
+         this.participantIds.add(participantId);
+     }
+
+     void removeParticipant(Integer participantId) {
+         if (this.participantIds != null) {
+             this.participantIds.remove(participantId);
+         }
+     }
+
+     void deleteEvent() {
+         // Logic to delete the event, e.g., remove from database or notify observers
+         // This method can be implemented in the DAO or repository layer
+     }
 }

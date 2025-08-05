@@ -7,10 +7,6 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 import androidx.lifecycle.LiveData;
-import java.util.List;
-
-
-
 import de.hsos.eventmate.model.User;
 
 @Dao
@@ -19,9 +15,9 @@ public interface UserDao {
     @Query("SELECT * FROM users WHERE userId = :userId LIMIT 1")
     LiveData<User> getUserById(String userId);
 
-    @Insert
+    @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     void insertUser(User user);
-    @Insert
+    @Update
     void updateUser(User user);
     @Delete
     void deleteUser(User user);

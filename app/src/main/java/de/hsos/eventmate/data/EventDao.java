@@ -6,13 +6,33 @@ import java.util.List;
 
 import de.hsos.eventmate.model.Event;
 
+
+import androidx.room.Dao;
+
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+import de.hsos.eventmate.model.Event;
+
+
+@Dao
 public interface EventDao {
 
+
+
+@Query("Select * From events where eventId = :eventId Limit 1")
 LiveData<Event> getEventById(String eventId);
 
 LiveData<List<Event>> getEventsForUser(String userId);
 
+
+@Insert
 void insertEvent(Event event);
+@Update
+
 void updateEvent(Event event);
+
+@Delete
 void deleteEvent(Event event);
 }
