@@ -10,7 +10,8 @@ import java.util.List;
 @Entity(tableName = "events")
 public class Event {
 
-    String eventId;
+    @androidx.room.PrimaryKey(autoGenerate = true)
+    int eventId;
 
     String title;
 
@@ -30,7 +31,7 @@ public class Event {
 
     String colorCode;
 
-    Event(String eventId, String title, Date dateTime, String location, String assignmentType) {
+    Event(int eventId, String title, Date dateTime, String location, String assignmentType) {
         this.eventId = eventId;
         this.title = title;
         this.dateTime = dateTime;
@@ -43,7 +44,7 @@ public class Event {
         this.colorCode = "#FFFFFF"; // Default color code, can be changed later
     }
 
-    String getEventId() {
+    int getEventId() {
         return eventId;
     }
 

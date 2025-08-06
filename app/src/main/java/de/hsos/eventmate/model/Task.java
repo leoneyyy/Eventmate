@@ -6,14 +6,15 @@ import androidx.room.Entity;
 @Entity(tableName = "tasks")
 public class Task {
 
-    String taskId;
+    @androidx.room.PrimaryKey(autoGenerate = true)
+    int taskId;
     String eventId;
     String description;
 
     String assignedToUserId;
     boolean isCompleted;
 
-    public Task(String taskId, String eventId, String description) {
+    public Task(int taskId, String eventId, String description) {
         this.taskId = taskId;
         this.eventId = eventId;
         this.description = description;
@@ -21,7 +22,7 @@ public class Task {
         this.isCompleted = false;
     }
 
-    public String getTaskId() {
+    public int getTaskId() {
         return taskId;
     }
     public String getEventId() {

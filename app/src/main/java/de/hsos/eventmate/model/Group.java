@@ -2,6 +2,7 @@ package de.hsos.eventmate.model;
 
 
 import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,20 +10,21 @@ import java.util.List;
 @Entity(tableName = "groups")
 public class Group {
 
-    String groupId;
+    @PrimaryKey(autoGenerate = true)
+    int groupId;
     String groupName;
 
     List<Integer> memberIds; // Assuming member IDs are integers, adjust as necessary
     String colorCode; // Hex color code for the group
 
-    public Group(String groupId, String groupName) {
+    public Group(int groupId, String groupName) {
         this.groupId = groupId;
         this.groupName = groupName;
         this.memberIds = null; // Initialize with null or an empty list if preferred
         this.colorCode = "#FFFFFF"; // Default color code, can be changed later
     }
 
-    public String getGroupId() {
+    public int getGroupId() {
         return groupId;
     }
     public String getGroupName() {

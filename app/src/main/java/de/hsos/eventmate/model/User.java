@@ -12,11 +12,11 @@ import java.util.List;
 // The table name is specified as "users".
 // This class represents a user in the EventMate application.
 public class User {
-    @PrimaryKey
-    @NonNull
+// The @PrimaryKey annotation is used to define the primary key of the table.
+    @PrimaryKey(autoGenerate = true)
+    // The userId field is the primary key of the User table.
 
-
-    String userId;
+    int userId;
     String username;
     String email;
     String profilePictureUrl;
@@ -27,7 +27,7 @@ public class User {
     boolean notificationsEnabled;
     boolean calendarSyncEnabled;
 
-    public User(@NonNull String UserId, String username, String email) {
+    public User(int UserId, String username, String email) {
         this.userId = UserId;
         this.username = username;
         this.email = email;
@@ -40,7 +40,7 @@ public class User {
     }
 
     // Getter
-    public String getUserId() {
+    public int getUserId() {
         return userId;
     }
 
@@ -77,7 +77,7 @@ public class User {
     }
 
     // Setter
-    public void setUserId(String userId) {
+    public void setUserId(int userId) {
         this.userId = userId;
     }
 

@@ -2,13 +2,16 @@ package de.hsos.eventmate.model;
 
 
 import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
 import java.util.Date;
 
 @Entity(tableName = "messages")
 public class Message {
 
-    String messageId;
+
+    @PrimaryKey(autoGenerate = true)
+    int messageId;
     String eventId;
     String senderId;
 
@@ -16,7 +19,7 @@ public class Message {
 
     Date timestamp;
 
-    Message(String messageId, String eventId, String senderId, String content, Date timestamp) {
+    Message(int messageId, String eventId, String senderId, String content, Date timestamp) {
         this.messageId = messageId;
         this.eventId = eventId;
         this.senderId = senderId;
@@ -24,7 +27,7 @@ public class Message {
         this.timestamp = timestamp;
     }
 
-    String getMessageId() {
+    int getMessageId() {
         return messageId;
     }
     String getEventId() {
