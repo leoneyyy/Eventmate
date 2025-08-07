@@ -11,7 +11,7 @@ import java.util.List;
 public class Event {
 
     @androidx.room.PrimaryKey(autoGenerate = true)
-    int eventId;
+    Integer eventId;
 
     String title;
 
@@ -44,7 +44,7 @@ public class Event {
         this.colorCode = "#FFFFFF"; // Default color code, can be changed later
     }
 
-    int getEventId() {
+   public Integer getEventId() {
         return eventId;
     }
 

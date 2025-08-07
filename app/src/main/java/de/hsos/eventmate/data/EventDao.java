@@ -22,9 +22,9 @@ public interface EventDao {
 
 
 @Query("Select * From events where eventId = :eventId Limit 1")
-LiveData<Event> getEventById(String eventId);
+LiveData<Event> getEventById(Integer eventId);
 
-LiveData<List<Event>> getEventsForUser(String userId);
+LiveData<List<Event>> getEventsForUser(Integer userId);
 
 
 @Insert
