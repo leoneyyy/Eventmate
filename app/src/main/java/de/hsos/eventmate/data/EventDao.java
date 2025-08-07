@@ -36,5 +36,5 @@ void updateEvent(Event event);
 @Delete
 void deleteEvent(Event event);
 
-    Event getEventByIdSync(Integer eventId);
+Event getEventByIdSync(Integer eventId);
 }

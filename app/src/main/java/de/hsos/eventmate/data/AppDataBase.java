@@ -42,6 +42,8 @@ public abstract class AppDataBase extends RoomDatabase {
     abstract TaskDao taskDao();
     abstract MessageDao messageDao();
 
+    //Erstellt und gibt die Singleton-Instanz der Datenbank zurück
+    //einzige Instanz der Appdatabase
     public static AppDataBase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (AppDataBase.class) {

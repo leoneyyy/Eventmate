@@ -1,4 +1,5 @@
 package de.hsos.eventmate.viewmodel;
+/*Lisa*/
 
 import android.app.Application;
 
@@ -19,22 +20,21 @@ public class EventViewModel extends AndroidViewModel {
     private LiveData<List<Event>> upcomingEvents;
     private MutableLiveData<Boolean> operationStatus = new MutableLiveData<>();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
-    private MutableLiveData<String> participantStatusMessage;
-    public EventViewModel(Application application) {
+    private MutableLiveData<String> participantStatusMessage=new MutableLiveData<>();
+    public EventViewModel(Application application, Integer userId) {
         super(application);
-        AppDataBase database = AppDataBase.getInstance(application);//getDatabase?
+        AppDataBase database = AppDataBase.getDatabase(application);
         repository = new Repository(database);
-        upcomingEvents = repository.getAllEvents();//Id
+        upcomingEvents = repository.getAllEvents(userId);
 
     }
-   public void getUpcomingEvents(int userId) {
 
-   }
+
    public void createEvent(Event event) {
-    repository.insertEvent(event);
+    repository.saveEvent(event);
    }
    public void updateEvent(Event event) {
-    repository.updateEvent(event);
+    repository.saveEvent(event);
    }
    public void deleteEvent(Event event) {
     repository.deleteEvent(event);
@@ -44,8 +44,9 @@ public class EventViewModel extends AndroidViewModel {
 
        return participantStatusMessage;
    }
+   /*Für die View*/
     public void addParticipantToEvent(int userId, int eventId) {
-        Future<Boolean> future = repository.addParticipantToEvent(userId, eventId);>
+        Future<Boolean> future = repository.addParticipantToEvent(userId, eventId);
         executorService.execute(() -> {
             try {
                 boolean success = future.get();
@@ -60,10 +61,10 @@ public class EventViewModel extends AndroidViewModel {
         });
     }
     public void removeParticipantFromEvent(int userId, int eventId) {
-
+    repository.removeParticipantFromEvent(userId, eventId);
     }
     public LiveData<Float> getEventProgress(int eventId) {
-        return null;
+        return repository.getEventProgress(eventId);
     }
     public LiveData<List<Event>> getUpcomingEvents() {
         return upcomingEvents;

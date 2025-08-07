@@ -8,14 +8,18 @@ public class Task {
 
     @androidx.room.PrimaryKey(autoGenerate = true)
     int taskId;
-    String eventId;
+    Integer eventId;
     String description;
 
-    String assignedToUserId;
+    Integer assignedToUserId;
     boolean isCompleted;
+public Task(){
 
-    public Task(int taskId, String eventId, String description) {
-        this.taskId = taskId;
+}
+
+/* Die taskId wird von Room automatisch generiert.*/
+
+    public Task(Integer eventId, String description) {
         this.eventId = eventId;
         this.description = description;
         this.assignedToUserId = null;
@@ -25,7 +29,7 @@ public class Task {
     public int getTaskId() {
         return taskId;
     }
-    public String getEventId() {
+    public Integer getEventId() {
         return eventId;
     }
     public String getDescription() {
@@ -35,10 +39,10 @@ public class Task {
     public void setDescription(String description) {
         this.description = description;
     }
-    public String getAssignedToUserId() {
+    public Integer getAssignedToUserId() {
         return assignedToUserId;
     }
-    public void setAssignedToUserId(String assignedToUserId) {
+    public void setAssignedToUserId(Integer assignedToUserId) {
         this.assignedToUserId = assignedToUserId;
     }
     public boolean isCompleted() {
@@ -49,7 +53,7 @@ public class Task {
         isCompleted = completed;
     }
 
-    public String assignToUser(String userId) {
+    public Integer assignToUser(Integer userId) {
         this.assignedToUserId = userId;
         return this.assignedToUserId;
     }

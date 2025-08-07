@@ -42,7 +42,7 @@ public class Repository {
     void updateUser(User user){}
     void deleteUser(User user){}
 
-    // Event-spezifische Methoden
+    // Event-spezifische Methoden (Lisa)
 
     //Gibt alle Events für einen User zurück
     public LiveData<List<Event>> getAllEvents(Integer userId){
@@ -67,12 +67,7 @@ public class Repository {
     });
     }
 
-    public void insertEvent(Event event){
 
-    }
-    public void updateEvent(Event event){
-
-    }
     public void deleteEvent(Event event){
     executorService.execute(() -> eventDao.deleteEvent(event));
     }
@@ -135,20 +130,37 @@ public class Repository {
     }
     void deleteGroup(Group group){}
 
-    // Task-spezifische Methoden
-    LiveData<List<Task>> getAllTasks(Integer eventId){
+    // Task-spezifische Methoden (Lisa)
+    //Alle Tasks eines Events
+   public LiveData<List<Task>> getAllTasks(Integer eventId){
         return taskDao.getTasksForEvent(eventId);
     }
+    //Alle Tasks eines Users
     public LiveData<List<Task>> getTasksForUser(int userId){
-        return null;
+        return taskDao.getTasksForUser(userId);
     }
+
+    public void saveTask(Task task){
+        executorService.execute(() ->taskDao.insertTask(task));
+    }
+
+    public void distributeTaskRandomly(Integer eventID){
+
+    }
+
+    public void deleteTask(Task task){
+        executorService.execute(() -> taskDao.deleteTask(task));
+    }
+
+/*insert und update hier möglicerweise unnötig*/
     void insertTask(Task task){
+        executorService.execute(() -> taskDao.insertTask(task));
 
     }
-    void updateTask(Task task){}
-    void deleteTask(Task task){
-
+    void updateTask(Task task){
+        executorService.execute(() -> taskDao.updateTask(task));
     }
+
 
     // Message-spezifische Methoden
     LiveData<List<Message>> getAllMessages(){

@@ -21,11 +21,13 @@ public interface TaskDao {
 
 
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
-    void insertTask(Task task);
+    void insertTask(Task task); //einfügen oder updaten
 
     @Update
     void updateTask(Task task);
 
     @Delete
     void deleteTask(Task task);
+
+    LiveData<List<Task>> getTasksForUser(int userId);
 }
