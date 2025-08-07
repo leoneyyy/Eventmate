@@ -2,10 +2,12 @@ package de.hsos.eventmate.data;
 
 import androidx.lifecycle.LiveData;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Group;
@@ -43,7 +45,7 @@ public class Repository {
     // Event-spezifische Methoden
 
     //Gibt alle Events für einen User zurück
-    LiveData<List<Event>> getAllEvents(Integer userId){
+    public LiveData<List<Event>> getAllEvents(Integer userId){
         return eventDao.getEventsForUser(userId);
     }
 
@@ -64,6 +66,7 @@ public class Repository {
 
     });
     }
+
     public void insertEvent(Event event){
 
     }
@@ -74,15 +77,43 @@ public class Repository {
     executorService.execute(() -> eventDao.deleteEvent(event));
     }
 
-    public void addParticipantToEvent(Event event, User user){
 
+    public Future<Boolean> addParticipantToEvent(Integer eventId, Integer userId) {
+        return executorService.submit(() -> {
+            Event event = eventDao.getEventByIdSync(eventId); // Synchrone DAO-Methode erforderlich
+            if (event != null) {
+                List<Integer> participants = event.getParticipantIds();
+                if (participants == null) {
+                    participants = new ArrayList<>();
+                }
+                if (!participants.contains(userId)) {
+                    participants.add(userId);
+                    event.setParticipantIds(participants);
+                    eventDao.updateEvent(event);
+                    return true; // Erfolg
+                }
+                // Benutzer ist bereits Teilnehmer
+                return false;
+            }
+            // Event wurde nicht gefunden
+            return false;
+        });
     }
+    public void removeParticipantFromEvent(Integer eventId, Integer userID){
+        executorService.execute(()-> {
+            Event event = eventDao.getEventByIdSync(eventId);
+            if (event != null) {
+                List<Integer> participants = event.getParticipantIds();
+                if (participants != null && participants.remove(userID)) {
+                    event.setParticipantIds(participants);
+                    eventDao.updateEvent(event);
 
-    public void removeParticipantFromEvent(Event event, User user){
+                }
 
+            }
+        });
     }
-
-    public LiveData<Float>getEventProgress(Integer eventId){
+            public LiveData<Float>getEventProgress(Integer eventId){
 
         return null;
     }
@@ -105,10 +136,10 @@ public class Repository {
     void deleteGroup(Group group){}
 
     // Task-spezifische Methoden
-    LiveData<List<Task>> getAllTasks(){
-        return null;
+    LiveData<List<Task>> getAllTasks(Integer eventId){
+        return taskDao.getTasksForEvent(eventId);
     }
-    LiveData<List<Task>> getTasksForUser(int userId){
+    public LiveData<List<Task>> getTasksForUser(int userId){
         return null;
     }
     void insertTask(Task task){

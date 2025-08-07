@@ -14,6 +14,7 @@ import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.Message;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import android.app.Application;
 import android.content.Context;
 
 
@@ -32,6 +33,8 @@ import android.content.Context;
 public abstract class AppDataBase extends RoomDatabase {
 
     private static volatile AppDataBase INSTANCE;
+
+
 
     abstract UserDao userDao();
     abstract EventDao eventDao();

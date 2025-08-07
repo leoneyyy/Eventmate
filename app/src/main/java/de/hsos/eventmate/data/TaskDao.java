@@ -15,9 +15,9 @@ import de.hsos.eventmate.model.Task;
 @Dao
 public interface TaskDao {
     @Query("SELECT * FROM tasks WHERE taskId = :taskId")
-    LiveData<Task> getTaskById(String taskId);
+    LiveData<Task> getTaskById(Integer taskId);
 
-    LiveData<List<Task>> getTasksForEvent(String eventId);
+    LiveData<List<Task>> getTasksForEvent(Integer eventId);
 
 
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)

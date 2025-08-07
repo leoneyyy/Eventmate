@@ -6,6 +6,9 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.AndroidViewModel;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
@@ -15,13 +18,13 @@ public class EventViewModel extends AndroidViewModel {
     private Repository repository;
     private LiveData<List<Event>> upcomingEvents;
     private MutableLiveData<Boolean> operationStatus = new MutableLiveData<>();
-
-
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+    private MutableLiveData<String> participantStatusMessage;
     public EventViewModel(Application application) {
         super(application);
-        AppDataBase database = AppDataBase.getInstance(application);
+        AppDataBase database = AppDataBase.getInstance(application);//getDatabase?
         repository = new Repository(database);
-        upcomingEvents = repository.getAllEvents();
+        upcomingEvents = repository.getAllEvents();//Id
 
     }
    public void getUpcomingEvents(int userId) {
@@ -36,8 +39,25 @@ public class EventViewModel extends AndroidViewModel {
    public void deleteEvent(Event event) {
     repository.deleteEvent(event);
    }
-    public void addParticipantToEvent(int userId, int eventId) {
 
+   public LiveData<String> getParticipantStatusMessage() {
+
+       return participantStatusMessage;
+   }
+    public void addParticipantToEvent(int userId, int eventId) {
+        Future<Boolean> future = repository.addParticipantToEvent(userId, eventId);>
+        executorService.execute(() -> {
+            try {
+                boolean success = future.get();
+                if (success) {
+                    participantStatusMessage.postValue("Teilnahme erfolgreich hinzugefügt");
+                } else {
+                    participantStatusMessage.postValue("Fehler beim Hinzufügen der Teilnehmer");
+                }
+            } catch (Exception e) {
+            participantStatusMessage.postValue("Fehler aufgetreten: " + e.getMessage());
+            }
+        });
     }
     public void removeParticipantFromEvent(int userId, int eventId) {
 

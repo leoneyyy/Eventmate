@@ -68,7 +68,7 @@ public class Event {
         return creatorId;
     }
 
-    List<Integer> getParticipantIds() {
+    public List<Integer> getParticipantIds() {
         return participantIds;
     }
 
@@ -106,7 +106,7 @@ public class Event {
     }
 
 
-    void setParticipantIds(List<Integer> participantIds) {
+    public void setParticipantIds(List<Integer> participantIds) {
         this.participantIds = participantIds;
     }
 
