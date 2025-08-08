@@ -1,4 +1,4 @@
 package de.hsos.eventmate.viewmodel;
 
-public class MessageViewModel {
+public class ChatViewModel {
 }

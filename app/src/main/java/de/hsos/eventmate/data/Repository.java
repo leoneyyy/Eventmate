@@ -145,9 +145,26 @@ public class Repository {
     }
 
     public void distributeTaskRandomly(Integer eventID){
+    executorService.execute(() -> {
+        List<Task>tasks=taskDao.getTasksForEventBlocking(eventID);
 
+        Event event=eventDao.getEventByIdBlocking(eventID);
+
+        if (tasks.isEmpty() ||event.getParticipantIds().isEmpty()){ //Todo:event,tasks, eventparticipants darf nicht null werden
+            //keine Tasks vorhanden oder keine Teilnehmer..
+        }
+        else{
+            List<Integer>participants=event.getParticipantIds();
+            //Tasks zufällig an participants verteilen
+
+
+        }
+
+
+
+
+    });
     }
-
     public void deleteTask(Task task){
         executorService.execute(() -> taskDao.deleteTask(task));
     }
