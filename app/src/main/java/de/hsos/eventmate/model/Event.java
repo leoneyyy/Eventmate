@@ -48,11 +48,11 @@ public class Event {
         return eventId;
     }
 
-    String getTitle() {
+    public String getTitle() {
         return title;
     }
 
-    Date getDateTime() {
+    public Date getDateTime() {
         return dateTime;
     }
 

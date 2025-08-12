@@ -17,13 +17,13 @@ import de.hsos.eventmate.viewmodel.UserViewModel;
 
 public class MainActivity extends AppCompatActivity {
  UserViewModel userViewModel;
-    EventViewModel eventViewModel;
+ EventViewModel eventViewModel;
 
-   TaskViewModel taskViewModel;
+ TaskViewModel taskViewModel;
 
-   ChatViewModel chatViewModel;
+ ChatViewModel chatViewModel;
 
-   GroupViewModel groupViewModel;
+ GroupViewModel groupViewModel;
 
 
 
