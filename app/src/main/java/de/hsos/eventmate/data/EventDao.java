@@ -2,6 +2,7 @@ package de.hsos.eventmate.data;
 
 import androidx.lifecycle.LiveData;
 
+import java.util.Date;
 import java.util.List;
 
 import de.hsos.eventmate.model.Event;
@@ -38,9 +39,11 @@ void updateEvent(Event event);
 @Delete
 void deleteEvent(Event event);
 
-
-
+    @Query("SELECT * FROM events WHERE DATE(dateTime) = DATE(:selectedDate) ORDER BY dateTime ASC")
+    List<Event> getEventsForDate(Date selectedDate);
 
 @Query("Select * From events where eventId = :eventID Limit 1")
 Event getEventByIdBlocking(Integer eventID);
+
+    Event getEventByIdSync(Integer eventId);
 }

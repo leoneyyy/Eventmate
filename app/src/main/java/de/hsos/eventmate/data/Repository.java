@@ -3,6 +3,7 @@ package de.hsos.eventmate.data;
 import androidx.lifecycle.LiveData;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
@@ -39,7 +40,7 @@ public class Repository {
     return null;
     }
     void insertUser(User user){}
-    void updateUser(User user){}
+    public void updateUser(User user){}
     void deleteUser(User user){}
 
     // Event-spezifische Methoden (Lisa)
@@ -67,6 +68,10 @@ public class Repository {
     });
     }
 
+    public List<Event> getEventsForDate(Date date) {
+        // Implementierung um Events für ein bestimmtes Datum zu holen
+        return eventDao.getEventsForDate(date);
+    }
 
     public void deleteEvent(Event event){
     executorService.execute(() -> eventDao.deleteEvent(event));

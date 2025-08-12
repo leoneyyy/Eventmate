@@ -6,6 +6,8 @@ import android.app.Application;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.AndroidViewModel;
+
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -72,4 +74,24 @@ public class EventViewModel extends AndroidViewModel {
     public LiveData<Boolean>getOperationStatus(){
         return operationStatus;
     }
+    private MutableLiveData<Date> selectedDate = new MutableLiveData<>();
+    private MutableLiveData<List<Event>> eventsForSelectedDate = new MutableLiveData<>();
+
+    public void setSelectedDate(Date date) {
+        selectedDate.setValue(date);
+    }
+
+    public void loadEventsForDate(Date date) {
+        // Repository-Methode aufrufen, um Events für das Datum zu laden
+        executorService.execute(() -> {
+            List<Event> events = repository.getEventsForDate(date);
+            eventsForSelectedDate.postValue(events);
+        });
+    }
+
+    public LiveData<List<Event>> getEventsForSelectedDate() {
+        return eventsForSelectedDate;
+    }
+
+
 }

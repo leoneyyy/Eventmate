@@ -16,7 +16,7 @@ import de.hsos.eventmate.R;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 
 /**
- * Home Fragment zeogt eine Liste der anstehenden Events an: Es ermöglicht dem Benutzer
+ * Home Fragment zeigt eine Liste der anstehenden Events an: Es ermöglicht dem Benutzer
  * die Events zu sehen und ein neues Event zu erstellen
  * */
 
