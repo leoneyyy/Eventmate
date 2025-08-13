@@ -25,8 +25,7 @@ public interface EventDao {
 
 @Query("Select * From events where eventId = :eventId Limit 1")
 LiveData<Event> getEventById(Integer eventId);
-
-
+@Query("SELECT * FROM events WHERE creatorId = :userId")
 LiveData<List<Event>> getEventsForUser(Integer userId);
 
 
@@ -45,5 +44,6 @@ void deleteEvent(Event event);
 @Query("Select * From events where eventId = :eventID Limit 1")
 Event getEventByIdBlocking(Integer eventID);
 
+    @Query("SELECT * FROM events WHERE eventId = :eventId LIMIT 1")
     Event getEventByIdSync(Integer eventId);
 }

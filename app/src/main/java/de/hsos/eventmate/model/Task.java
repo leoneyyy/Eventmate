@@ -2,20 +2,22 @@ package de.hsos.eventmate.model;
 
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 
 @Entity(tableName = "tasks")
 public class Task {
 
     @androidx.room.PrimaryKey(autoGenerate = true)
-    int taskId;
-    Integer eventId;
+   public int taskId;
+    public Integer eventId;
     String description;
 
     Integer assignedToUserId;
     boolean isCompleted;
-public Task(){
 
-}
+
+ @Ignore
+public Task(){}
 
 /* Die taskId wird von Room automatisch generiert.*/
 

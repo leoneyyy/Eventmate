@@ -1,12 +1,13 @@
 package de.hsos.eventmate.data;
 
 import androidx.annotation.NonNull;
-import androidx.databinding.adapters.Converters;
+
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
+import de.hsos.eventmate.model.Converters;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.User;
 import de.hsos.eventmate.model.Group;
@@ -29,7 +30,7 @@ import android.content.Context;
         version = 1,
         exportSchema = false
 )
-@TypeConverters({Converters.class})
+@TypeConverters({Converters.class}) // Hier können weitere TypeConverter hinzugefügt werden
 public abstract class AppDataBase extends RoomDatabase {
 
     private static volatile AppDataBase INSTANCE;

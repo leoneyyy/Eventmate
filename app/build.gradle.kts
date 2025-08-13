@@ -40,6 +40,8 @@ dependencies {
     implementation(libs.room.common.jvm)
     implementation(libs.room.runtime)
     implementation(libs.adapters)
+    implementation("com.google.code.gson:gson:2.10.1")
+    implementation(libs.firebase.crashlytics.buildtools)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

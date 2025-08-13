@@ -2,8 +2,10 @@ package de.hsos.eventmate.model;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -20,6 +22,9 @@ public class User {
     String username;
     String email;
     String profilePictureUrl;
+
+
+
     List<Integer> friendIds;
     List<Integer> groupIds;
 
@@ -27,13 +32,13 @@ public class User {
     boolean notificationsEnabled;
     boolean calendarSyncEnabled;
 
-    public User(int UserId, String username, String email) {
-        this.userId = UserId;
+    public User(int userId, String username, String email) {
+        this.userId = userId;
         this.username = username;
         this.email = email;
         this.profilePictureUrl = "";
-        this.friendIds = null; // Initialize as empty list if needed
-        this.groupIds = null; // Initialize as empty list if needed
+        this.friendIds = new ArrayList<>(); // Initialize as empty list if needed
+        this.groupIds = new ArrayList<>(); // Initialize as empty list if needed
         this.darkModeEnabled = false; // Default value
         this.notificationsEnabled = true; // Default value
         this.calendarSyncEnabled = false; // Default value

@@ -17,7 +17,7 @@ public interface GroupDao {
     LiveData<Group> getGroupById(String groupId);
 
 
-   //@Query("SELECT * FROM `groups` WHERE  = :userId")
+ @Query("SELECT * FROM `groups` WHERE memberIds LIKE '%' || :userId || '%'")
     LiveData<List<Group>> getGroupsForUser(String userId);
 
 

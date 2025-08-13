@@ -19,7 +19,7 @@ public class Message {
 
     Date timestamp;
 
-    Message(int messageId, String eventId, String senderId, String content, Date timestamp) {
+    public Message(int messageId, String eventId, String senderId, String content, Date timestamp) {
         this.messageId = messageId;
         this.eventId = eventId;
         this.senderId = senderId;
@@ -27,13 +27,13 @@ public class Message {
         this.timestamp = timestamp;
     }
 
-    int getMessageId() {
+    public int getMessageId() {
         return messageId;
     }
-    String getEventId() {
+    public String getEventId() {
         return eventId;
     }
-    String getSenderId() {
+    public String getSenderId() {
         return senderId;
     }
 

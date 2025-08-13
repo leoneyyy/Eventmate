@@ -11,11 +11,11 @@ import java.util.List;
 public class Event {
 
     @androidx.room.PrimaryKey(autoGenerate = true)
-    Integer eventId;
+    public Integer eventId;
 
     String title;
 
-    Date dateTime;
+    public Date dateTime;
 
     String location;
 
@@ -31,7 +31,7 @@ public class Event {
 
     String colorCode;
 
-    Event(int eventId, String title, Date dateTime, String location, String assignmentType) {
+    public Event(int eventId, String title, Date dateTime, String location, String assignmentType) {
         this.eventId = eventId;
         this.title = title;
         this.dateTime = dateTime;
@@ -56,15 +56,15 @@ public class Event {
         return dateTime;
     }
 
-    String getLocation() {
+    public String getLocation() {
         return location;
     }
 
-    String getAssignmentType() {
+    public String getAssignmentType() {
         return assignmentType;
     }
 
-    int getCreatorId() {
+    public int getCreatorId() {
         return creatorId;
     }
 
@@ -72,16 +72,16 @@ public class Event {
         return participantIds;
     }
 
-    String getDescription() {
+    public String getDescription() {
         return description;
     }
 
-    List<String> getTags() {
+    public List<String> getTags() {
         return tags;
     }
 
 
-    String getColorCode() {
+    public String getColorCode() {
         return colorCode;
     }
 
@@ -101,7 +101,7 @@ public class Event {
         this.assignmentType = assignmentType;
     }
 
-    void setCreatorId(int creatorId) {
+    public void setCreatorId(int creatorId) {
         this.creatorId = creatorId;
     }
 
@@ -111,15 +111,15 @@ public class Event {
     }
 
 
-    void setDescription(String description) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
-    void setTags(List<String> tags) {
+    public void setTags(List<String> tags) {
         this.tags = tags;
     }
 
-    void setColorCode(String colorCode) {
+    public void setColorCode(String colorCode) {
         this.colorCode = colorCode;
     }
 
