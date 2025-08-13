@@ -46,4 +46,7 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
     annotationProcessor(libs.room.compiler)
+
+    //externe Biblothek für circle images
+    implementation("de.hdodenhof:circleimageview:3.1.0")
 }
