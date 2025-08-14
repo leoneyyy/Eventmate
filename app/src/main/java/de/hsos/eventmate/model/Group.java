@@ -15,7 +15,7 @@ public class Group {
     String groupName;
 
     List<Integer> memberIds; // Assuming member IDs are integers, adjust as necessary
-    String colorCode; // Hex color code for the group
+    String colorCode; // Hex color code for the grou                p
 
     public Group(int groupId, String groupName) {
         this.groupId = groupId;

@@ -127,13 +127,13 @@ public class Repository {
     LiveData<List<Group>> getGroupsForUser(int userId){
         return null;
     }
-    void insertGroup(Group group){
+    public void insertGroup(Group group){
 
     }
-    void updateGroup(Group group){
+    public void updateGroup(Group group){
 
     }
-    void deleteGroup(Group group){}
+    public void deleteGroup(Group group){}
 
     // Task-spezifische Methoden (Lisa)
     //Alle Tasks eines Events
@@ -188,13 +188,13 @@ public class Repository {
     LiveData<List<Message>> getAllMessages(){
         return null;
     }
-    LiveData<List<Message>> getMessagesForEvent(int eventId){
+    public LiveData<List<Message>> getMessagesForEvent(int eventId){
         return null;
     }
     LiveData<List<Message>> getMessagesForGroup(int groupId){
         return null;
     }
-    void insertMessage(Message message){}
+    public void insertMessage(Message message){}
     void updateMessage(Message message){}
     void deleteMessage(Message message){}
 
