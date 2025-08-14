@@ -32,7 +32,7 @@
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView5" />
-    <!--Kopfzeile-->
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="0dp"
@@ -79,7 +79,7 @@
             app:layout_constraintHorizontal_bias="0.936"
             app:layout_constraintStart_toEndOf="@+id/profile_image"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/outline_circle_notifications_24" />
+            app:srcCompat="@drawable/notifications" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
