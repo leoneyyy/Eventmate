@@ -29,11 +29,11 @@ public class CalenderFragment extends Fragment {
 
 
    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState){
-      View view = inflater.inflate(R.layout.fragment_calendar, container, false);
+      View view = inflater.inflate(R.layout.calender_fragment, container, false);
 
       // Views initialisieren
-      calendar = view.findViewById(R.id.calendar_view);
-      dailyEventsList = view.findViewById(R.id.daily_events_recycler_view);
+     // calendar = view.findViewById(R.id.calendar_view);
+    //  dailyEventsList = view.findViewById(R.id.daily_events_recycler_view);
 
       // RecyclerView setup
       setupRecyclerView();

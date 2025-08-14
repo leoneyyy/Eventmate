@@ -12,7 +12,6 @@ roomRuntime = "2.7.2"
 roomCompiler = "2.7.2"
 adapters = "3.2.0-alpha11"
 firebaseCrashlyticsBuildtools = "3.0.6"
-recyclerview = "1.4.0"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -27,7 +26,6 @@ room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "roomCompiler" }
 adapters = { group = "androidx.databinding", name = "adapters", version.ref = "adapters" }
 firebase-crashlytics-buildtools = { group = "com.google.firebase", name = "firebase-crashlytics-buildtools", version.ref = "firebaseCrashlyticsBuildtools" }
-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

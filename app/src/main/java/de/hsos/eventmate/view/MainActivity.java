@@ -9,6 +9,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.viewmodel.ChatViewModel;
@@ -34,11 +39,52 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+
+        if(savedInstanceState == null){
+            //Lade erstes Fragment, wenn die activity gestartet wird
+            loadFragment(new HomeFragment());
+        }
+
+        //Listener für Buttomnavigation
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            Fragment selectedFragment=null;
+         /*   switch (item.getItemId()) {
+                case R.id.nav_home:
+                    selectedFragment = new HomeFragment();
+                    break;
+                case R.id.nav_calender:
+                    selectedFragment = new CalenderFragment();
+                    break;
+                case R.id.nav_tasks:
+                    selectedFragment = new TaskFragment();
+                    break;
+                case R.id.nav_profile:
+                    selectedFragment = new ProfileFragment();
+                    break;
+            }
+                    if(selectedFragment != null){
+
+                    loadFragment(selectedFragment);
+                    return true;
+                    }
+*/
+
+            return false;
         });
+    }
+
+
+
+
+    private void loadFragment(Fragment fragment) {
+//Fragmentmanager ist für die Verwaltung von Fragmenten innerhalb einer activity zuständig
+     FragmentManager fragmentManager= getSupportFragmentManager();
+                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                fragmentTransaction.replace(R.id.fragment_container, fragment);
+                fragmentTransaction.addToBackStack(null);// um zum borherigen  fragment zurück zu navigieren
+                fragmentTransaction.commit();
     }
 
 
@@ -48,10 +94,7 @@ public class MainActivity extends AppCompatActivity {
         return true;
 
     }
-   @Override
-   public void onOptionsItemselect(MenuItem item) {
 
-    }
     public void setUpNavigation(){
 
     }

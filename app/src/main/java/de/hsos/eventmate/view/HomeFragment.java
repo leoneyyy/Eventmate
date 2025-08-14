@@ -37,14 +37,14 @@ public class HomeFragment extends Fragment {
                              Bundle savedInstanceState) {
 
         // erstellt view
-        View view = inflater.inflate(R.layout.fragmentHome, container, false);
+        View view = inflater.inflate(R.layout.home_fragment, container, false);
 
         //Daten überleben Lebenszyklus des fragmentes
         eventViewModel=new ViewModelProvider(this).get(EventViewModel.class); //??
-
+/*
         eventList=view.findViewById(R.id.eventList);
         newEventButton=view.findViewById(R.id.newEventButton);
-
+*/
         //RecylcerView- Adapter initialisieren und setzen
         eventAdapter=new EventAdapter();
         eventList.setLayoutManager(new LinearLayoutManager(getContext()));

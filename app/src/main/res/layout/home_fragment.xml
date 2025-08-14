@@ -46,7 +46,7 @@
             android:id="@+id/profile_image"
             android:layout_width="64dp"
             android:layout_height="55dp"
-            android:background="drawable/rounded_image"
+
             android:src="@drawable/icon_profile_placeholder2"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

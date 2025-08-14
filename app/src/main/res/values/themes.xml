@@ -6,4 +6,13 @@
     </style>
 
     <style name="Theme.Eventmate" parent="Base.Theme.Eventmate" />
+
+    <!--Wie man einen Splash Screen einbaut: https://prashantandev.medium.com/mastering-splash-screens-in-android-be0c0db8663e-->
+    <style name="Theme.Eventmate.SplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@drawable/bg_splash_gradient</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/eventmate_logo_transparent</item>
+
+        <!--Theme, das nach dem Splash Screen angezeigt wird-->
+        <item name="postSplashScreenTheme">@style/Theme.Eventmate</item>
+    </style>
 </resources>

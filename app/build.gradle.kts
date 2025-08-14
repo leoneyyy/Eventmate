@@ -40,9 +40,11 @@ dependencies {
     implementation(libs.room.common.jvm)
     implementation(libs.room.runtime)
     implementation(libs.adapters)
+
     implementation("com.google.code.gson:gson:2.10.1")
-    implementation(libs.firebase.crashlytics.buildtools)
+    implementation(libs.fragment)
     implementation(libs.recyclerview)
+    implementation(libs.firebase.crashlytics.buildtools)
     testImplementation(libs.junit)
     implementation("androidx.recyclerview:recyclerview:1.3.0")
     androidTestImplementation(libs.ext.junit)
@@ -51,4 +53,5 @@ dependencies {
 
     //externe Biblothek für circle images
     implementation("de.hdodenhof:circleimageview:3.1.0")
+    implementation("androidx.core:core-splashscreen:1.0.1")
 }

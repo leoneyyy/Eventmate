@@ -27,19 +27,20 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     public EventViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         //Layout für einzelnen Listeneintrag Laden
 
-    View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.event_Item, parent, false);
+    View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.event_item, parent, false);
     return new EventViewHolder(view);
     }
 
 //innere klasse, da sie nur vom Adapter benötigt wird
     class EventViewHolder extends RecyclerView.ViewHolder {
-        private final TextView eventTitelTextView;
-        private final TextView eventDateTextView;
+       // private final TextView eventTitelTextView;
+        //private final TextView eventDateTextView;
 
         public EventViewHolder(View itemView) {
             super(itemView);
+            /*
             eventTitelTextView = itemView.findViewById(R.id.event_Titel_Text_View);
-            eventDateTextView = itemView.findViewById(R.id.event_Date_Text_View);
+            eventDateTextView = itemView.findViewById(R.id.event_Date_Text_View);*/
 
         }
 
@@ -48,8 +49,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     @Override
     public void onBindViewHolder(EventViewHolder holder, int position) {
         Event event = events.get(position);
-        holder.eventTitelTextView.setText(event.getTitle());
-        holder.eventDateTextView.setText(event.getDateTime().toString());
+      //  holder.eventTitelTextView.setText(event.getTitle());
+        //holder.eventDateTextView.setText(event.getDateTime().toString());
     }
 
     @Override
