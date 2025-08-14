@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/nav_calender"
+        android:icon="@drawable/calendar_month_24px"
+        android:title="Kalender"
+        app:showAsAction="always"/>
+    <item
+        android:id="@+id/nav_notifications"
+        android:icon="@drawable/notifications"
+        android:title="notifications"
+        app:showAsAction="always" />
+
+</menu>
