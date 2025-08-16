@@ -64,7 +64,7 @@ xmlns:android="http://schemas.android.com/apk/res/android"
             app:layout_constraintTop_toBottomOf="@+id/card_title" />
 
         <ProgressBar
-            android:id="@+id/card_progress"
+            android:id="@+id/card_progressBar"
             style="@style/Widget.AppCompat.ProgressBar.Horizontal"
             android:layout_width="0dp"
             android:layout_height="8dp"
@@ -79,7 +79,7 @@ xmlns:android="http://schemas.android.com/apk/res/android"
             app:layout_constraintTop_toBottomOf="@+id/card_subtitle" />
 
         <TextView
-            android:id="@+id/textView4"
+            android:id="@+id/progressInPercent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="TextView"
@@ -144,7 +144,7 @@ xmlns:android="http://schemas.android.com/apk/res/android"
             app:cornerRadius="16dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/card_progress" />
+            app:layout_constraintTop_toBottomOf="@+id/card_progressBar" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

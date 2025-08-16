@@ -15,7 +15,7 @@ public class Event {
 
     String title;
 
-    public Date dateTime;
+    public String dateTime;
 
     String location;
 
@@ -27,20 +27,22 @@ public class Event {
 
     String description;
 
+    int progress;
+
     List<String> tags;
 
     String colorCode;
 
-    public Event(int eventId, String title, Date dateTime, String location, String assignmentType) {
+    public Event(int eventId, String title, String dateTime, String location, String assignmentType) {
         this.eventId = eventId;
         this.title = title;
         this.dateTime = dateTime;
         this.location = location;
         this.assignmentType = assignmentType;
         this.creatorId = -1; // Default value, should be set later
-        this.participantIds = null; // Initialize with null or an empty list if preferred
+        this.participantIds =new ArrayList<>(); // Initialize with null or an empty list if preferred
         this.description = ""; // Default empty description
-        this.tags = null; // Initialize with null or an empty list if preferred
+        this.tags = new ArrayList<>(); // Initialize with null or an empty list if preferred
         this.colorCode = "#FFFFFF"; // Default color code, can be changed later
     }
 
@@ -52,7 +54,7 @@ public class Event {
         return title;
     }
 
-    public Date getDateTime() {
+    public String getDateTime() {
         return dateTime;
     }
 
@@ -89,7 +91,7 @@ public class Event {
         this.title = title;
     }
 
-    void setDateTime(Date dateTime) {
+    void setDateTime(String dateTime) {
         this.dateTime = dateTime;
     }
 
@@ -130,7 +132,7 @@ public class Event {
         this.participantIds.add(participantId);
     }
 
-     Event updateEvent(String newTitle, Date newDateTime, String newLocation, String newAssignmentType) {
+     Event updateEvent(String newTitle, String newDateTime, String newLocation, String newAssignmentType) {
          this.title = newTitle;
          this.dateTime = newDateTime;
          this.location = newLocation;
@@ -156,4 +158,15 @@ public class Event {
          // Logic to delete the event, e.g., remove from database or notify observers
          // This method can be implemented in the DAO or repository layer
      }
+
+    public List<String> getMemberAvatarUrls() {
+        return new ArrayList<>();
+    }
+
+    public int getProgress() {
+        return this.progress;
+    }
+
+    public void setProgress(int aLong) {
+    }
 }

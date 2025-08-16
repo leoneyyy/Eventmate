@@ -1,6 +1,7 @@
 package de.hsos.eventmate.view;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,13 +14,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
+import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 
@@ -28,6 +32,7 @@ import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
  * die Events zu sehen und ein neues Event zu erstellen
  * */
 
+/*Lisa*/
 public class HomeFragment extends Fragment {
 
     private EventViewModel eventViewModel;
@@ -70,15 +75,16 @@ public class HomeFragment extends Fragment {
 
 
 
-     //  eventList=view.findViewById(R.id.eventList);
+       eventList=view.findViewById(R.id.eventList);
        // newEventButton=view.findViewById(R.id.newEventButton);
 
         //RecylcerView- Adapter initialisieren und setzen
-        eventAdapter=new EventAdapter();
-     //  eventList.setLayoutManager(new LinearLayoutManager(getContext()));
-   //     eventList.setAdapter(eventAdapter); /*ToDo: Adapter anpassen*/
+        eventAdapter=new EventAdapter(new ArrayList<>()); //New ArrayList
+    eventList.setLayoutManager(new LinearLayoutManager(getContext()));
+        eventList.setAdapter(eventAdapter);
 
         eventViewModel.getUpcomingEvents().observe(getViewLifecycleOwner(), events -> {
+            Log.d("HomeFragment", "Events geladen: " + events.size());
         // Wenn liste sihc ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
           eventAdapter.setEvents(events);
 

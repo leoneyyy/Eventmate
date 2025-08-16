@@ -17,6 +17,7 @@ toolbar passt sich den Fragmenten an
        layout="@layout/toolbar"
        android:layout_width="match_parent"
        android:layout_height="wrap_content"
+
        >
 
 
@@ -27,12 +28,12 @@ toolbar passt sich den Fragmenten an
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment_container"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@+id/bottomNavigationView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
 
 
     <com.google.android.material.bottomnavigation.BottomNavigationView

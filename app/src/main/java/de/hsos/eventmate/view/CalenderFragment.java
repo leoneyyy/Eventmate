@@ -51,7 +51,7 @@ public class CalenderFragment extends Fragment {
    }
 
    private void setupRecyclerView() {
-      eventAdapter = new EventAdapter();
+     // eventAdapter = new EventAdapter();
       dailyEventsList.setLayoutManager(new LinearLayoutManager(getContext()));
       dailyEventsList.setAdapter(eventAdapter);
    }
