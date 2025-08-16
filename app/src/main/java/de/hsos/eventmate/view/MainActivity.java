@@ -46,11 +46,11 @@ public class MainActivity extends AppCompatActivity {
             //Lade erstes Fragment, wenn die activity gestartet wird
             loadFragment(new HomeFragment());
         }
-
+  /*
         //Listener für Buttomnavigation
         bottomNavigationView.setOnItemSelectedListener(item -> {
             Fragment selectedFragment=null;
-         /*   switch (item.getItemId()) {
+          switch (item.getItemId()) {
                 case R.id.nav_home:
                     selectedFragment = new HomeFragment();
                     break;
@@ -69,10 +69,10 @@ public class MainActivity extends AppCompatActivity {
                     loadFragment(selectedFragment);
                     return true;
                     }
-*/
+
 
             return false;
-        });
+        });*/
     }
 
 

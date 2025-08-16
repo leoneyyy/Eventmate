@@ -6,14 +6,22 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import de.hsos.eventmate.R;
+import de.hsos.eventmate.data.AppDataBase;
+import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.viewmodel.EventViewModel;
+import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 
 /**
  * Home Fragment zeigt eine Liste der anstehenden Events an: Es ermöglicht dem Benutzer
@@ -28,10 +36,18 @@ public class HomeFragment extends Fragment {
 
     private EventAdapter eventAdapter;
 
+    private Repository repository;
+
+    private Integer currentUserId=1;
+
 
     /*
     * Container=übergenordnetes Layout, in das Fragment eingefügt wird
     * */
+
+    public HomeFragment() {
+
+    }
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -39,16 +55,28 @@ public class HomeFragment extends Fragment {
         // erstellt view
         View view = inflater.inflate(R.layout.home_fragment, container, false);
 
+        AppDataBase dataBase=AppDataBase.getDatabase(requireContext());
+        repository=new Repository(dataBase);
+
+       // Map<Class<? extends ViewModel> , Supplier<ViewModel>> creators=new HashMap<>();
+       // creators.put(EventViewModel.class, () -> new EventViewModel(repository));
+        ViewModelProvider.Factory factory=new GenericViewModelFactory(requireActivity().getApplication(),repository,currentUserId);
         //Daten überleben Lebenszyklus des fragmentes
-        eventViewModel=new ViewModelProvider(this).get(EventViewModel.class); //??
-/*
-        eventList=view.findViewById(R.id.eventList);
-        newEventButton=view.findViewById(R.id.newEventButton);
-*/
+        eventViewModel=new ViewModelProvider(this,factory).get(EventViewModel.class);
+
+
+
+
+
+
+
+     //  eventList=view.findViewById(R.id.eventList);
+       // newEventButton=view.findViewById(R.id.newEventButton);
+
         //RecylcerView- Adapter initialisieren und setzen
         eventAdapter=new EventAdapter();
-        eventList.setLayoutManager(new LinearLayoutManager(getContext()));
-        eventList.setAdapter(eventAdapter); /*ToDo: Adapter anpassen*/
+     //  eventList.setLayoutManager(new LinearLayoutManager(getContext()));
+   //     eventList.setAdapter(eventAdapter); /*ToDo: Adapter anpassen*/
 
         eventViewModel.getUpcomingEvents().observe(getViewLifecycleOwner(), events -> {
         // Wenn liste sihc ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
@@ -58,9 +86,9 @@ public class HomeFragment extends Fragment {
 
 
 
-        newEventButton.setOnClickListener(v-> {
-            /*ToDo: Navigation zu EventcrationFragment*/
-        });
+       /* newEventButton.setOnClickListener(v-> {
+
+        });*/
 
         return view;
     }

@@ -20,7 +20,7 @@ public class GroupViewModel extends AndroidViewModel {
     public GroupViewModel(Application application) {
         super(application);
     }
-
+/*
    public void loadGroupsForUser(String userId) {
         // Load groups for the given user ID
         userGroups = (MutableLiveData<List<Group>>) repository.getGroupsForUser(userId);
@@ -48,6 +48,6 @@ public class GroupViewModel extends AndroidViewModel {
     public void removeMemberFromGroup(String groupId, String userId) {
         // Remove a member from the group
         repository.removeMemberFromGroup(groupId, userId);
-    }
+    }*/
 
 }

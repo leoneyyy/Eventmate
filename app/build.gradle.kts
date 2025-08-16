@@ -42,8 +42,8 @@ dependencies {
     implementation(libs.adapters)
 
     implementation("com.google.code.gson:gson:2.10.1")
-    implementation(libs.fragment)
-    implementation(libs.recyclerview)
+    //implementation(libs.fragment)
+    //implementation(libs.recyclerview)
     implementation(libs.firebase.crashlytics.buildtools)
     testImplementation(libs.junit)
     implementation("androidx.recyclerview:recyclerview:1.3.0")
