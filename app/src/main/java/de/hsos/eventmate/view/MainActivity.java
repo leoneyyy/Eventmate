@@ -3,6 +3,7 @@ package de.hsos.eventmate.view;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,39 +42,53 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        ImageView ivProfile = findViewById(R.id.imageView);
+
 
         if(savedInstanceState == null){
             //Lade erstes Fragment, wenn die activity gestartet wird
             loadFragment(new HomeFragment());
         }
-  /*
-        //Listener für Buttomnavigation
+
+        //Listener für Buttomnavigation Alternative zu switch-case
+        //onItemSelectedListener wird aufgerufen, wenn ein Element ausgewählt wird
+        //item.getItemId() gibt die ID des ausgewählten Elements zurück
+        //R.id.nav_home, R.id.nav_calender, R.id.nav_tasks, R.id.nav_profile sind die IDs der Menüelemente in der BottomNavigationView
+        //je nach ausgewähltem Element wird das entsprechende Fragment geladen
+        //loadFragment() ist eine Methode, die ein Fragment lädt und anzeigt
+        //FragmentManager verwaltet die Fragments in der Activity
+        //FragmentTransaction wird verwendet, um die Fragments zu ersetzen oder hinzuzufügen
+        //addToBackStack(null) fügt die Transaktion zum Backstack hinzu, damit der Benutzer zurück navigieren kann
+        //commit() führt die Transaktion aus und zeigt das Fragment
         bottomNavigationView.setOnItemSelectedListener(item -> {
-            Fragment selectedFragment=null;
-          switch (item.getItemId()) {
-                case R.id.nav_home:
-                    selectedFragment = new HomeFragment();
-                    break;
-                case R.id.nav_calender:
-                    selectedFragment = new CalenderFragment();
-                    break;
-                case R.id.nav_tasks:
-                    selectedFragment = new TaskFragment();
-                    break;
-                case R.id.nav_profile:
-                    selectedFragment = new ProfileFragment();
-                    break;
+            Fragment selectedFragment = null;
+
+            if (item.getItemId() == R.id.nav_home) {
+                selectedFragment = new HomeFragment();
+            } else if (item.getItemId() == R.id.nav_calender) {
+                selectedFragment = new CalenderFragment();
+            } else if (item.getItemId() == R.id.nav_tasks) {
+                selectedFragment = new TaskFragment();
+            } else if (item.getItemId() == R.id.nav_profile) {
+                selectedFragment = new ProfileFragment();
             }
-                    if(selectedFragment != null){
 
-                    loadFragment(selectedFragment);
-                    return true;
-                    }
-
-
+            if (selectedFragment != null) {
+                loadFragment(selectedFragment);
+                return true;
+            }
             return false;
-        });*/
+        });
+
+        ivProfile.setOnClickListener(v -> {
+
+            bottomNavigationView.setSelectedItemId(R.id.nav_profile);
+        });
+
+
     }
+
+
 
 
 
