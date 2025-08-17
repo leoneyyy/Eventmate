@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
 
 public class GenericViewModelFactory implements ViewModelProvider.Factory {
@@ -25,7 +26,7 @@ public class GenericViewModelFactory implements ViewModelProvider.Factory {
         this.userID = userID;
         this.creators=new HashMap<>();
 
-        creators.put(EventViewModel.class, () -> new EventViewModel(application,userID));
+        creators.put(EventViewModel.class, () -> new EventViewModel(application,userID,repository));
 
 
     }

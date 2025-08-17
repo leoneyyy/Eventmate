@@ -2,6 +2,7 @@ package de.hsos.eventmate.viewmodel;
 /*Lisa*/
 
 import android.app.Application;
+import android.util.Log;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -19,20 +20,21 @@ import de.hsos.eventmate.model.Event;
 
 public class EventViewModel extends AndroidViewModel {
     private Repository repository;
-    private LiveData<List<Event>> upcomingEvents;
+    private LiveData<List<Event>> upcomingEventsForUser;
     private MutableLiveData<Boolean> operationStatus = new MutableLiveData<>();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private MutableLiveData<String> participantStatusMessage=new MutableLiveData<>();
-    public EventViewModel(Application application, Integer userId) {
+    public EventViewModel(Application application, Integer userId,Repository repository) {
         super(application);
         AppDataBase database = AppDataBase.getDatabase(application);
-        repository = new Repository(database);
-        upcomingEvents = repository.getAllEvents(userId);
+        this.repository = repository;
+        upcomingEventsForUser = repository.getAllEvents(userId);
 
     }
 
 
    public void createEvent(Event event) {
+       Log.d("EventViewModel", "createEvent aufgerufen mit: " + event.getTitle());
     repository.saveEvent(event);
    }
    public void updateEvent(Event event) {
@@ -68,8 +70,8 @@ public class EventViewModel extends AndroidViewModel {
     public LiveData<Float> getEventProgress(int eventId) {
         return repository.getEventProgress(eventId);
     }
-    public LiveData<List<Event>> getUpcomingEvents() {
-        return upcomingEvents;
+    public LiveData<List<Event>> getUpcomingEventsForUser() {
+        return upcomingEventsForUser;
     }
     public LiveData<Boolean>getOperationStatus(){
         return operationStatus;

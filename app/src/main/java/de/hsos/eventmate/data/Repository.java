@@ -1,5 +1,7 @@
 package de.hsos.eventmate.data;
 
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 
 import java.util.ArrayList;
@@ -60,11 +62,13 @@ public class Repository {
         executorService.execute(() ->{
             if (event.getEventId() == null){
                 eventDao.insertEvent(event);
+                eventDao.insertEvent(event);
+
             } else {
                 eventDao.updateEvent(event);
             }
 
-
+            Log.d("Repository", "Speichere Event mit creatorId=" + event.getCreatorId());
     });
     }
 

@@ -4,7 +4,6 @@ package de.hsos.eventmate.model;
 import androidx.room.Entity;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @Entity(tableName = "events")
@@ -33,13 +32,12 @@ public class Event {
 
     String colorCode;
 
-    public Event(int eventId, String title, String dateTime, String location, String assignmentType) {
-        this.eventId = eventId;
+    public Event( String title, String dateTime, String location, String assignmentType, int creatorId) {
         this.title = title;
         this.dateTime = dateTime;
         this.location = location;
         this.assignmentType = assignmentType;
-        this.creatorId = -1; // Default value, should be set later
+        this.creatorId = creatorId; // Default value, should be set later
         this.participantIds =new ArrayList<>(); // Initialize with null or an empty list if preferred
         this.description = ""; // Default empty description
         this.tags = new ArrayList<>(); // Initialize with null or an empty list if preferred

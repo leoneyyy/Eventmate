@@ -76,14 +76,14 @@ public class HomeFragment extends Fragment {
 
 
        eventList=view.findViewById(R.id.eventList);
-       // newEventButton=view.findViewById(R.id.newEventButton);
+        newEventButton=view.findViewById(R.id.floatingActionButton);
 
         //RecylcerView- Adapter initialisieren und setzen
         eventAdapter=new EventAdapter(new ArrayList<>()); //New ArrayList
     eventList.setLayoutManager(new LinearLayoutManager(getContext()));
         eventList.setAdapter(eventAdapter);
 
-        eventViewModel.getUpcomingEvents().observe(getViewLifecycleOwner(), events -> {
+        eventViewModel.getUpcomingEventsForUser().observe(getViewLifecycleOwner(), events -> {
             Log.d("HomeFragment", "Events geladen: " + events.size());
         // Wenn liste sihc ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
           eventAdapter.setEvents(events);
@@ -92,9 +92,13 @@ public class HomeFragment extends Fragment {
 
 
 
-       /* newEventButton.setOnClickListener(v-> {
+       newEventButton.setOnClickListener(v-> {
+           Log.d("HomeFragment", "Button wurde geklickt");
+    eventViewModel.createEvent(new Event("Test","tomorrow", "@home", "random",currentUserId));
 
-        });*/
+    System.out.println("Event erstellt");
+
+        });
 
         return view;
     }
