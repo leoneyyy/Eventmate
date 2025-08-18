@@ -1,5 +1,7 @@
 package de.hsos.eventmate.view;
 
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +10,7 @@ import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.TimePicker;
 
 import androidx.fragment.app.Fragment;
@@ -17,6 +20,8 @@ import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 
 import androidx.fragment.app.DialogFragment;
+
+import java.util.Calendar;
 
 
 public class EventCreationFragment extends DialogFragment {
@@ -31,6 +36,10 @@ public class EventCreationFragment extends DialogFragment {
     private Spinner assignmentType;
 
     private Button saveButton;
+    private Button datePickerButton;
+    private Button timePickerButton;
+
+    private TextView resultTextViewDateTime;
 
    //private ParticipantSelector participantSelector?
 
@@ -48,11 +57,25 @@ public EventCreationFragment(EventViewModel eventViewModel){
 
         titleInput = view.findViewById(R.id.titleInput);
         descriptionInput = view.findViewById(R.id.descriptionInput);
-        datePicker = view.findViewById(R.id.datePicker);
-        timePicker = view.findViewById(R.id.timePicker);
+        datePickerButton = view.findViewById(R.id.datePickerButton);
+        timePickerButton = view.findViewById(R.id.timePickerButton);
         locationInput = view.findViewById(R.id.locationInput);
-        assignmentType = view.findViewById(R.id.assignmentType);
-        saveButton = view.findViewById(R.id.saveButton);
+       // assignmentType = view.findViewById(R.id.assignmentType);
+        saveButton = view.findViewById(R.id.save_button);
+
+    datePickerButton.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            showDatePickerDialog();
+        }
+    });
+
+        timePickerButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showTimePickerDialog();
+            }
+        });
 
 
         saveButton.setOnClickListener(v -> {
@@ -62,8 +85,9 @@ public EventCreationFragment(EventViewModel eventViewModel){
             String location = locationInput.getText().toString();
 
             if(!title.isEmpty()){
-               Event event=new Event.Builder(title,datePicker,location,assignmentType,currentUserId).build();
-                eventViewModel.createEvent(event);
+              int currentUserId=1;
+           //    Event event=new Event.Builder(title,datePicker,location,assignmentType,currentUserId).build();
+              //  eventViewModel.createEvent(event);
                dismiss();
             }else{
                 titleInput.setError("Titel darf nicht leer sein");
@@ -75,8 +99,35 @@ public EventCreationFragment(EventViewModel eventViewModel){
 
     }
 
-    public void saveEvent(){
+   private void showDatePickerDialog() {
+    final Calendar calendar=Calendar.getInstance();
+    int year=calendar.get(Calendar.YEAR);
+    int month=calendar.get(Calendar.MONTH);
+    int day=calendar.get(Calendar.DAY_OF_MONTH);
 
-    }
+    DatePickerDialog datePickerDialog=new DatePickerDialog(requireContext(), (view, year1, monthOfYear, dayOfMonth) -> {
+    String dateString=dayOfMonth+"."+(monthOfYear+1)+"."+year1;
+    resultTextViewDateTime.setText("Ausgewähltes Datum"+dateString);
+            },year,month,day);
 
-}
+    datePickerDialog.show();
+   }
+
+   //erstes Argument: require context gibt den aktuellen kontext der Activity zurück
+    //zweite Argument:hourOfDay; minute1, vom benutzer ausgewählte stunde und minute
+    //ab Drittem Argument: hour,minute,true legen Startuhrzeitfest die als erstes angezeigt wird wenn der nutzer den Dialog öffnet
+   private void showTimePickerDialog() {
+       final Calendar calendar=Calendar.getInstance();
+       int hour=calendar.get(Calendar.HOUR_OF_DAY);
+       int minute=calendar.get(Calendar.MINUTE);
+       TimePickerDialog timePickerDialog=new TimePickerDialog(requireContext(), (view, hourOfDay, minute1) -> {
+           String timeString=String.format("%02d:%02d",hourOfDay,minute1);
+           resultTextViewDateTime.setText("Ausgewählte Uhrzeit"+timeString);
+           },hour,minute,true);
+       timePickerDialog.show();
+       }
+
+
+   }
+
+

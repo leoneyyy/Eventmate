@@ -27,6 +27,7 @@
         tools:layout_editor_absoluteY="295dp">
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/titleInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
@@ -52,6 +53,7 @@
 
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/descriptionInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
@@ -114,6 +116,7 @@
 
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/locationInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
@@ -159,7 +162,7 @@
             style="@style/Widget.Material3.Button.IconButton.Filled"
             android:layout_width="45dp"
             android:layout_height="45dp"
-            android:text=" +"
+            android:text="+"
             android:textSize="14sp"
             android:layout_marginStart="4dp">
 
@@ -208,7 +211,7 @@
             style="@style/Widget.Material3.Button.IconButton.Filled"
             android:layout_width="45dp"
             android:layout_height="45dp"
-            android:text=" +"
+            android:text="+"
             android:textSize="14sp">
 
         </com.google.android.material.button.MaterialButton>
@@ -346,6 +349,20 @@
 
     </LinearLayout>
 
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Event erstellen"
+        android:layout_marginEnd="10dp">
+
+    </com.google.android.material.button.MaterialButton>
+</LinearLayout>
 
 </LinearLayout>
 </ScrollView>

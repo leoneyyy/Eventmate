@@ -32,6 +32,12 @@ public class Event {
 
     String colorCode;
 
+
+    public Event() {
+        // Default constructor required for Room
+    }
+
+    //static damnit sie ohne Objekt der Umgebenden class aufgerufen werden kann
     public static class Builder{
         private String title;
         private String dateTime;
@@ -142,19 +148,19 @@ public class Event {
         return colorCode;
     }
 
-    void setTitle(String title) {
+    public void setTitle(String title) {
         this.title = title;
     }
 
-    void setDateTime(String dateTime) {
+   public void setDateTime(String dateTime) {
         this.dateTime = dateTime;
     }
 
-    void setLocation(String location) {
+   public void setLocation(String location) {
         this.location = location;
     }
 
-    void setAssignmentType(String assignmentType) {
+   public void setAssignmentType(String assignmentType) {
         this.assignmentType = assignmentType;
     }
 
