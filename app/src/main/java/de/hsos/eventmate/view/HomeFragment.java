@@ -7,6 +7,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -96,8 +98,17 @@ public class HomeFragment extends Fragment {
 
        newEventButton.setOnClickListener(v-> {
            Log.d("HomeFragment", "Button wurde geklickt");
-    EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
-    eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
+
+           FragmentManager fragmentManager=getParentFragmentManager();
+           FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
+           EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+           fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
+           fragmentTransaction.addToBackStack(null);
+           fragmentTransaction.commit();
+
+
+  //  EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+  //  eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
 
 
 
