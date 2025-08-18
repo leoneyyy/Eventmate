@@ -32,6 +32,61 @@ public class Event {
 
     String colorCode;
 
+    public static class Builder{
+        private String title;
+        private String dateTime;
+        private String location;
+        private String assignmentType;
+        private int creatorId;
+
+        //Optional
+
+        private List<Integer> participantIds;
+        private String description;
+        private List<String> tags;
+        private String colorCode;
+
+        public Builder(String title, String dateTime, String location, String assignmentType, int creatorId) {
+            this.title = title;
+            this.dateTime = dateTime;
+            this.location = location;
+            this.assignmentType = assignmentType;
+            this.creatorId = creatorId;
+        }
+        public Builder participantIds(List<Integer> participantIds) {
+            this.participantIds = participantIds;
+            return this;
+        }
+        public Builder description(String description) {
+            this.description = description;
+            return this;
+        }
+        public Builder tags(List<String> tags) {
+            this.tags = tags;
+            return this;
+        }
+        public Builder colorCode(String colorCode) {
+            this.colorCode = colorCode;
+            return this;
+        }
+        public Event build() {
+            return new Event(this);
+        }
+
+    }
+
+    private Event(Builder builder){
+        this.title = builder.title;
+        this.dateTime = builder.dateTime;
+        this.location = builder.location;
+        this.assignmentType = builder.assignmentType;
+        this.creatorId = builder.creatorId;
+        this.participantIds = builder.participantIds;
+        this.description = builder.description;
+        this.tags = builder.tags;
+        this.colorCode = builder.colorCode;
+    }
+        /*
     public Event( String title, String dateTime, String location, String assignmentType, int creatorId) {
         this.title = title;
         this.dateTime = dateTime;
@@ -42,7 +97,9 @@ public class Event {
         this.description = ""; // Default empty description
         this.tags = new ArrayList<>(); // Initialize with null or an empty list if preferred
         this.colorCode = "#FFFFFF"; // Default color code, can be changed later
-    }
+    }*/
+
+
 
    public Integer getEventId() {
         return eventId;

@@ -27,6 +27,8 @@ import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 
+
+
 /**
  * Home Fragment zeigt eine Liste der anstehenden Events an: Es ermöglicht dem Benutzer
  * die Events zu sehen und ein neues Event zu erstellen
@@ -80,7 +82,7 @@ public class HomeFragment extends Fragment {
 
         //RecylcerView- Adapter initialisieren und setzen
         eventAdapter=new EventAdapter(new ArrayList<>()); //New ArrayList
-    eventList.setLayoutManager(new LinearLayoutManager(getContext()));
+    eventList.setLayoutManager(new LinearLayoutManager(getContext(),LinearLayoutManager.HORIZONTAL,false));
         eventList.setAdapter(eventAdapter);
 
         eventViewModel.getUpcomingEventsForUser().observe(getViewLifecycleOwner(), events -> {
@@ -94,9 +96,11 @@ public class HomeFragment extends Fragment {
 
        newEventButton.setOnClickListener(v-> {
            Log.d("HomeFragment", "Button wurde geklickt");
-    eventViewModel.createEvent(new Event("Test","tomorrow", "@home", "random",currentUserId));
+    EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+    eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
 
-    System.out.println("Event erstellt");
+
+
 
         });
 
