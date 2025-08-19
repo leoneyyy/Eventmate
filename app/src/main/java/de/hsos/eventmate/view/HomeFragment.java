@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -37,11 +38,12 @@ import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
  * */
 
 /*Lisa*/
-public class HomeFragment extends Fragment {
+public class HomeFragment extends Fragment implements EventClickListener {
 
     private EventViewModel eventViewModel;
     private RecyclerView eventList;
     private FloatingActionButton newEventButton;
+
 
     private EventAdapter eventAdapter;
 
@@ -75,15 +77,12 @@ public class HomeFragment extends Fragment {
 
 
 
-
-
-
-
        eventList=view.findViewById(R.id.eventList);
         newEventButton=view.findViewById(R.id.floatingActionButton);
 
+
         //RecylcerView- Adapter initialisieren und setzen
-        eventAdapter=new EventAdapter(new ArrayList<>()); //New ArrayList
+        eventAdapter=new EventAdapter(new ArrayList<>(),this); //New ArrayList
     eventList.setLayoutManager(new LinearLayoutManager(getContext(),LinearLayoutManager.HORIZONTAL,false));
         eventList.setAdapter(eventAdapter);
 
@@ -115,10 +114,9 @@ public class HomeFragment extends Fragment {
                    .addToBackStack(null) // ermöglicht "Zurück"-Navigation
                    .commit();
 
-
-
-
         });
+
+
 
         return view;
     }
@@ -127,7 +125,14 @@ public class HomeFragment extends Fragment {
 
     }
 
-    public void navigateToEventDetails() {
+    public void onDetailsButtonClick(Event event) {
+
+        FragmentManager fragmentManager=getParentFragmentManager();
+        FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
+      EventDetailFragment eventDetailFragment=new EventDetailFragment(event);
+        fragmentTransaction.replace(R.id.fragment_container,eventDetailFragment);
+        fragmentTransaction.addToBackStack(null);
+        fragmentTransaction.commit();
 
     }
 

@@ -49,24 +49,8 @@ public class EventViewModel extends AndroidViewModel {
        return participantStatusMessage;
    }
    /*Für die View*/
-    public void addParticipantToEvent(int userId, int eventId) {
-        Future<Boolean> future = repository.addParticipantToEvent(userId, eventId);
-        executorService.execute(() -> {
-            try {
-                boolean success = future.get();
-                if (success) {
-                    participantStatusMessage.postValue("Teilnahme erfolgreich hinzugefügt");
-                } else {
-                    participantStatusMessage.postValue("Fehler beim Hinzufügen der Teilnehmer");
-                }
-            } catch (Exception e) {
-            participantStatusMessage.postValue("Fehler aufgetreten: " + e.getMessage());
-            }
-        });
-    }
-    public void removeParticipantFromEvent(int userId, int eventId) {
-    repository.removeParticipantFromEvent(userId, eventId);
-    }
+
+
     public LiveData<Float> getEventProgress(int eventId) {
         return repository.getEventProgress(eventId);
     }
