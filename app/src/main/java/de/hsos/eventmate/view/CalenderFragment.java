@@ -25,10 +25,11 @@ import java.util.Locale;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.data.Repository;
+import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 
-public class CalenderFragment extends Fragment {
+public class CalenderFragment extends Fragment implements EventClickListener {
     private EventViewModel eventViewModel;
     private CalendarView calendar;
     private RecyclerView dailyEventsList;
@@ -76,7 +77,7 @@ public class CalenderFragment extends Fragment {
     }
 
     private void setupRecyclerView() {
-        eventAdapter = new EventAdapter(new ArrayList<>());
+        eventAdapter = new EventAdapter(new ArrayList<>(), this);
         dailyEventsList.setLayoutManager(new LinearLayoutManager(getContext()));
         dailyEventsList.setAdapter(eventAdapter);
     }
@@ -131,5 +132,10 @@ public class CalenderFragment extends Fragment {
             Date currentDate = new Date(); // oder das aktuell ausgewählte Datum
             eventViewModel.loadEventsForDate(currentDate);
         }
+    }
+
+    @Override
+    public void onDetailsButtonClick(Event event) {
+
     }
 }
