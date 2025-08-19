@@ -114,25 +114,15 @@ public class EventCreationFragment extends DialogFragment {
             }
         });
 
-        saveButton.setOnClickListener(v -> {
-
-
-            String title = titleInput.getText().toString();
-            String location = locationInput.getText().toString();
-
-            if (!title.isEmpty()) {
-                int currentUserId = 1;
-                //    Event event=new Event.Builder(title,datePicker,location,assignmentType,currentUserId).build();
-                //  eventViewModel.createEvent(event);
-                dismiss(); //evtl nicht benötigt, dann erbt die klasse einfach von fragment
-            } else {
-                titleInput.setError("Titel darf nicht leer sein");
+        saveButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveEvent();
             }
-
         });
+
+
         return view;
-
-
     }
 
     private void showDatePickerDialog() {
@@ -166,24 +156,37 @@ public class EventCreationFragment extends DialogFragment {
     }
 
     private void saveEvent() {
-        String title = titleInput.getText().toString();
-        String location = locationInput.getText().toString();
+        String title = titleInput.getText().toString().trim();
+        String description = descriptionInput.getText().toString().trim();
+        String location = locationInput.getText().toString().trim();
 
-        if (!title.isEmpty() && selectedDateTime != null) {
-            String dateTimeString = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault())
-                    .format(selectedDateTime.getTime());
-
-            Event event = new Event.Builder(title, dateTimeString, location, "Allgemein", 1).build();
-            eventViewModel.saveEvent(event);
-            dismiss();
-        } else {
-            if (title.isEmpty()) titleInput.setError("Titel darf nicht leer sein");
-            if (selectedDateTime == null)
-                resultTextViewDate.setText("Bitte Datum & Uhrzeit wählen");
+        if (title.isEmpty()) {
+            titleInput.setError("Titel darf nicht leer sein");
+            return;
         }
 
+        if (selectedDateTime == null) {
+            if (resultTextViewDate != null) {
+                resultTextViewDate.setText("Bitte Datum & Uhrzeit wählen");
+            }
+            return;
+        }
 
+        String dateTimeString = new java.text.SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
+                .format(selectedDateTime.getTime());
+
+        Event event = new Event.Builder(title, dateTimeString, location, "Allgemein", 1).build();
+
+        eventViewModel.createEvent(event);
+
+        dismiss();
     }
+
+// Und stelle sicher, dass der saveButton die richtige Methode aufruft:
+// In onCreateView(), ändere den saveButton.setOnClickListener zu:
+
+
 }
 
 

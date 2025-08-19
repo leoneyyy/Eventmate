@@ -109,6 +109,11 @@ public class HomeFragment extends Fragment {
 
    EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
     eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
+           requireActivity().getSupportFragmentManager()
+                   .beginTransaction()
+                   .replace(R.id.fragment_container, eventCreationFragment) // dein Container-Layout im Activity
+                   .addToBackStack(null) // ermöglicht "Zurück"-Navigation
+                   .commit();
 
 
 

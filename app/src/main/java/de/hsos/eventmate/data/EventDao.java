@@ -38,8 +38,8 @@ void updateEvent(Event event);
 @Delete
 void deleteEvent(Event event);
 
-    @Query("SELECT * FROM events WHERE DATE(dateTime) = DATE(:selectedDate) ORDER BY dateTime ASC")
-    List<Event> getEventsForDate(Date selectedDate);
+    @Query("SELECT * FROM events WHERE dateTime LIKE :selectedDate || '%'")
+    List<Event> getEventsForDate(String selectedDate);
 
 @Query("Select * From events where eventId = :eventID Limit 1")
 Event getEventByIdBlocking(Integer eventID);

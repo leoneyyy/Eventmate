@@ -13,6 +13,30 @@
         android:layout_marginBottom="16dp"
         tools:ignore="MissingConstraints" />
 
+    <!-- Header TextView -->
+    <TextView
+        android:id="@+id/header_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Daily Events"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- No Events TextView -->
+    <TextView
+        android:id="@+id/no_events_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No events for today"
+        android:textSize="16sp"
+        android:visibility="gone"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp" />
+
+
+
     <!-- Daily Events RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/daily_events_recycler_view"

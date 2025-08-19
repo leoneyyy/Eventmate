@@ -4,9 +4,11 @@ import android.util.Log;
 
 import androidx.lifecycle.LiveData;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -62,7 +64,7 @@ public class Repository {
         executorService.execute(() ->{
             if (event.getEventId() == null){
                 eventDao.insertEvent(event);
-                eventDao.insertEvent(event);
+                //eventDao.insertEvent(event);
 
             } else {
                 eventDao.updateEvent(event);
@@ -73,8 +75,10 @@ public class Repository {
     }
 
     public List<Event> getEventsForDate(Date date) {
-        // Implementierung um Events für ein bestimmtes Datum zu holen
-        return eventDao.getEventsForDate(date);
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        String dateString = sdf.format(date);
+        return eventDao.getEventsForDate(dateString);
     }
 
     public void deleteEvent(Event event){
