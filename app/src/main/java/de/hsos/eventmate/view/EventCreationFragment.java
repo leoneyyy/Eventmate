@@ -133,25 +133,33 @@ public class EventCreationFragment extends DialogFragment {
 
         DatePickerDialog datePickerDialog = new DatePickerDialog(requireContext(), (view, year1, monthOfYear, dayOfMonth) -> {
             if (selectedDateTime == null) selectedDateTime = Calendar.getInstance();
+            selectedDateTime.set(Calendar.YEAR, year1);
+            selectedDateTime.set(Calendar.MONTH, monthOfYear);
+            selectedDateTime.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+
             String dateString = dayOfMonth + "." + (monthOfYear + 1) + "." + year1;
-            resultTextViewDate.setText("Ausgewähltes Datum" + dateString);
+            resultTextViewDate.setText("Ausgewähltes Datum: " + dateString);
         }, year, month, day);
 
         datePickerDialog.show();
     }
 
-    //erstes Argument: require context gibt den aktuellen kontext der Activity zurück
-    //zweite Argument:hourOfDay; minute1, vom benutzer ausgewählte stunde und minute
-    //ab Drittem Argument: hour,minute,true legen Startuhrzeitfest die als erstes angezeigt wird wenn der nutzer den Dialog öffnet
     private void showTimePickerDialog() {
         final Calendar calendar = Calendar.getInstance();
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
         int minute = calendar.get(Calendar.MINUTE);
+
         TimePickerDialog timePickerDialog = new TimePickerDialog(requireContext(), (view, hourOfDay, minute1) -> {
             if (selectedDateTime == null) selectedDateTime = Calendar.getInstance();
+            selectedDateTime.set(Calendar.HOUR_OF_DAY, hourOfDay);
+            selectedDateTime.set(Calendar.MINUTE, minute1);
+            selectedDateTime.set(Calendar.SECOND, 0);
+            selectedDateTime.set(Calendar.MILLISECOND, 0);
+
             String timeString = String.format("%02d:%02d", hourOfDay, minute1);
-            resultTextViewTime.setText("Ausgewählte Uhrzeit" + timeString);
+            resultTextViewTime.setText("Ausgewählte Uhrzeit: " + timeString);
         }, hour, minute, true);
+
         timePickerDialog.show();
     }
 
