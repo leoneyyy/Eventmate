@@ -43,24 +43,37 @@ public class EventCreationFragment extends DialogFragment {
     private TextView resultTextViewTime;
     private TextView resultTextViewDate;
 
-   private Calendar selectedDateTime;
+    private Calendar selectedDateTime;
 
-   //private ParticipantSelector participantSelector?
-
-
-public EventCreationFragment(EventViewModel eventViewModel){
-    this.eventViewModel=eventViewModel;
-
-}
+    //private ParticipantSelector participantSelector?
 
 
-@Override
-public void onStart(){
+    public EventCreationFragment(EventViewModel eventViewModel) {
+        this.eventViewModel = eventViewModel;
 
-    super.onStart();
-    getDialog().getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT);
+    }
 
-}
+
+    @Override
+    public void onStart() {
+        //Stellt sicher, dass der Dialog die volle Breite und Höhe des Bildschirms einnimmt
+        //ViewGroup.LayoutParams.MATCH_PARENT sorgt dafür, dass der Dialog die volle Breite und Höhe des Bildschirms einnimmt
+        //getDialog() gibt den Dialog zurück, der von diesem Fragment angezeigt wird
+        //getDialog().getWindow() gibt das Fenster des Dialogs zurück
+        //getDialog().getWindow().setLayout() setzt die Größe des Dialogs auf die volle Breite und Höhe des Bildschirms
+        //super.onStart() ruft die onStart-Methode der Superklasse auf, um sicherzustellen, dass die Basisklasse ihre eigenen Start-Logik ausführt
+        //Dies ist wichtig, um sicherzustellen, dass der Dialog korrekt initialisiert wird und alle notwendigen Ressourcen geladen werden
+        //ohne diese Zeile könnte es zu Problemen kommen, wenn der Dialog nicht richtig angezeigt wird oder nicht die erwartete Größe hat
+
+        super.onStart();
+        if (getDialog() != null && getDialog().getWindow() != null) {
+            getDialog().getWindow().setLayout(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+            );
+        }
+
+    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -72,16 +85,19 @@ public void onStart(){
         datePickerButton = view.findViewById(R.id.datePickerButton);
         timePickerButton = view.findViewById(R.id.timePickerButton);
         locationInput = view.findViewById(R.id.locationInput);
-       // assignmentType = view.findViewById(R.id.assignmentType);
+        // assignmentType = view.findViewById(R.id.assignmentType);
         saveButton = view.findViewById(R.id.save_button);
-        closeButton=view.findViewById(R.id.closeButton);
+        closeButton = view.findViewById(R.id.closeButton);
 
-    datePickerButton.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            showDatePickerDialog();
-        }
-    });
+        resultTextViewDate = view.findViewById(R.id.resultTextViewDate);
+        resultTextViewTime = view.findViewById(R.id.resultTextViewTime);
+
+        datePickerButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showDatePickerDialog();
+            }
+        });
 
         timePickerButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -91,12 +107,12 @@ public void onStart(){
         });
 
 
-    closeButton.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            dismiss();
-        }
-    });
+        closeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dismiss();
+            }
+        });
 
         saveButton.setOnClickListener(v -> {
 
@@ -104,12 +120,12 @@ public void onStart(){
             String title = titleInput.getText().toString();
             String location = locationInput.getText().toString();
 
-            if(!title.isEmpty()){
-              int currentUserId=1;
-           //    Event event=new Event.Builder(title,datePicker,location,assignmentType,currentUserId).build();
-              //  eventViewModel.createEvent(event);
-               dismiss(); //evtl nicht benötigt, dann erbt die klasse einfach von fragment
-            }else{
+            if (!title.isEmpty()) {
+                int currentUserId = 1;
+                //    Event event=new Event.Builder(title,datePicker,location,assignmentType,currentUserId).build();
+                //  eventViewModel.createEvent(event);
+                dismiss(); //evtl nicht benötigt, dann erbt die klasse einfach von fragment
+            } else {
                 titleInput.setError("Titel darf nicht leer sein");
             }
 
@@ -119,35 +135,55 @@ public void onStart(){
 
     }
 
-   private void showDatePickerDialog() {
-    final Calendar calendar=Calendar.getInstance();
-    int year=calendar.get(Calendar.YEAR);
-    int month=calendar.get(Calendar.MONTH);
-    int day=calendar.get(Calendar.DAY_OF_MONTH);
+    private void showDatePickerDialog() {
+        final Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
 
-    DatePickerDialog datePickerDialog=new DatePickerDialog(requireContext(), (view, year1, monthOfYear, dayOfMonth) -> {
-    String dateString=dayOfMonth+"."+(monthOfYear+1)+"."+year1;
-    resultTextViewDate.setText("Ausgewähltes Datum"+dateString);
-            },year,month,day);
+        DatePickerDialog datePickerDialog = new DatePickerDialog(requireContext(), (view, year1, monthOfYear, dayOfMonth) -> {
+            if (selectedDateTime == null) selectedDateTime = Calendar.getInstance();
+            String dateString = dayOfMonth + "." + (monthOfYear + 1) + "." + year1;
+            resultTextViewDate.setText("Ausgewähltes Datum" + dateString);
+        }, year, month, day);
 
-    datePickerDialog.show();
-   }
+        datePickerDialog.show();
+    }
 
-   //erstes Argument: require context gibt den aktuellen kontext der Activity zurück
+    //erstes Argument: require context gibt den aktuellen kontext der Activity zurück
     //zweite Argument:hourOfDay; minute1, vom benutzer ausgewählte stunde und minute
     //ab Drittem Argument: hour,minute,true legen Startuhrzeitfest die als erstes angezeigt wird wenn der nutzer den Dialog öffnet
-   private void showTimePickerDialog() {
-       final Calendar calendar=Calendar.getInstance();
-       int hour=calendar.get(Calendar.HOUR_OF_DAY);
-       int minute=calendar.get(Calendar.MINUTE);
-       TimePickerDialog timePickerDialog=new TimePickerDialog(requireContext(), (view, hourOfDay, minute1) -> {
-           String timeString=String.format("%02d:%02d",hourOfDay,minute1);
-           resultTextViewTime.setText("Ausgewählte Uhrzeit"+timeString);
-           },hour,minute,true);
-       timePickerDialog.show();
-       }
+    private void showTimePickerDialog() {
+        final Calendar calendar = Calendar.getInstance();
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        int minute = calendar.get(Calendar.MINUTE);
+        TimePickerDialog timePickerDialog = new TimePickerDialog(requireContext(), (view, hourOfDay, minute1) -> {
+            if (selectedDateTime == null) selectedDateTime = Calendar.getInstance();
+            String timeString = String.format("%02d:%02d", hourOfDay, minute1);
+            resultTextViewTime.setText("Ausgewählte Uhrzeit" + timeString);
+        }, hour, minute, true);
+        timePickerDialog.show();
+    }
+
+    private void saveEvent() {
+        String title = titleInput.getText().toString();
+        String location = locationInput.getText().toString();
+
+        if (!title.isEmpty() && selectedDateTime != null) {
+            String dateTimeString = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault())
+                    .format(selectedDateTime.getTime());
+
+            Event event = new Event.Builder(title, dateTimeString, location, "Allgemein", 1).build();
+            eventViewModel.saveEvent(event);
+            dismiss();
+        } else {
+            if (title.isEmpty()) titleInput.setError("Titel darf nicht leer sein");
+            if (selectedDateTime == null)
+                resultTextViewDate.setText("Bitte Datum & Uhrzeit wählen");
+        }
 
 
-   }
+    }
+}
 
 

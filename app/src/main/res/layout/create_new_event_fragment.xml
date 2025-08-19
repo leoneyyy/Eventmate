@@ -165,6 +165,25 @@
                 </com.google.android.material.button.MaterialButton>
 
             </LinearLayout>
+            <TextView
+                android:id="@+id/resultTextViewDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Kein Datum ausgewählt"
+                android:textSize="14sp"
+                android:textColor="@color/material_on_surface_emphasis_medium"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/resultTextViewTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="Keine Uhrzeit ausgewählt"
+                android:textSize="14sp"
+                android:textColor="@color/material_on_surface_emphasis_medium"
+                android:gravity="center" />
 
             <TextView
                 android:layout_width="wrap_content"
