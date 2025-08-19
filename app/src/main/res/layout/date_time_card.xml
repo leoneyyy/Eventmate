@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <androidx.cardview.widget.CardView
+    android:id="@+id/card_View"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -15,7 +16,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="16dp"
         >
 
 
@@ -35,7 +37,7 @@
 
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingHorizontal="10dp"
@@ -46,13 +48,12 @@
 
                 <TextView
                     android:id="@+id/card_title"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="Event Name"
+                    android:text="EventName"
                     android:textColor="@color/black"
-                    android:textSize="20sp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
 
 
@@ -83,16 +84,25 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <View
-                    android:layout_width="10dp"
-                    android:layout_height="10dp"
+
+
+
+                <ImageView
+                    android:id="@+id/card_icon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+
                     android:layout_marginEnd="8dp"
                     android:layout_marginStart="8dp"
 
-                    android:background="@drawable/color_picker_circle"
-                    android:backgroundTint="@color/light_blue">
+                    android:background="@drawable/rounded_background"
+                    android:backgroundTint="@color/light_blue"
+                    android:src="@drawable/calendar_month_24px"
+                    >
 
-                </View>
+                </ImageView>
+
 
 
             </LinearLayout>

@@ -5,8 +5,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -47,9 +49,23 @@ public class EventDetailFragment extends Fragment {
        View view = inflater.inflate(R.layout.event_details_fragment, container, false);
 
 
+       eventDescription = view.findViewById(R.id.description_text);
+
+
 
        taskList = view.findViewById(R.id.task_list);
+       //participantList = view.findViewById(R.id.);
        //chatMessages = view.findViewById(R.id.chat_messages);
+
+
+       View cardLayoutDueDate = view.findViewById(R.id.dueDate);
+       View cardLayoutTasksLeft = view.findViewById(R.id.tasksLeft);
+
+       if(cardLayoutDueDate != null && cardLayoutTasksLeft != null){
+           setUpCardView(cardLayoutDueDate,"Datum","14.10.2003",R.drawable.calendar_month_24px);
+           setUpCardView(cardLayoutTasksLeft,"Aufgaben","23 tasks left",R.drawable.assignment);
+       }
+
 
     return view;
    }
@@ -67,7 +83,18 @@ public class EventDetailFragment extends Fragment {
     }
 
 
+private void setUpCardView(View cardLayout,String title, String subtitle, int iconResource ){
+       CardView cardView = cardLayout.findViewById(R.id.card_View);
+        TextView cardTitle = cardLayout.findViewById(R.id.card_title);
+        TextView cardSubtitle = cardLayout.findViewById(R.id.card_subtitle);
+        ImageView cardIcon = cardLayout.findViewById(R.id.card_icon);
 
+        if(title != null&& subtitle != null&& cardIcon != null){
+            cardTitle.setText(title);
+            cardSubtitle.setText(subtitle);
+            cardIcon.setImageResource(iconResource);
+        }
+}
 
 
 
