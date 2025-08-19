@@ -193,32 +193,8 @@ public class Event {
         this.participantIds.add(participantId);
     }
 
-     Event updateEvent(String newTitle, String newDateTime, String newLocation, String newAssignmentType) {
-         this.title = newTitle;
-         this.dateTime = newDateTime;
-         this.location = newLocation;
-         this.assignmentType = newAssignmentType;
-         return this;
 
-     }
 
-     void addParticipant(Integer participantId) {
-         if (this.participantIds == null) {
-             this.participantIds = new ArrayList<>();
-         }
-         this.participantIds.add(participantId);
-     }
-
-     void removeParticipant(Integer participantId) {
-         if (this.participantIds != null) {
-             this.participantIds.remove(participantId);
-         }
-     }
-
-     void deleteEvent() {
-         // Logic to delete the event, e.g., remove from database or notify observers
-         // This method can be implemented in the DAO or repository layer
-     }
 
     public List<String> getMemberAvatarUrls() {
         return new ArrayList<>();
@@ -229,5 +205,6 @@ public class Event {
     }
 
     public void setProgress(int aLong) {
+        this.progress = aLong;
     }
 }

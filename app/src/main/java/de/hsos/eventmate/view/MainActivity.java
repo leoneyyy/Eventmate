@@ -66,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
             if (item.getItemId() == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
             } else if (item.getItemId() == R.id.nav_calender) {
-                selectedFragment = new CalenderFragment();
+               selectedFragment = new CalenderFragment();
             } else if (item.getItemId() == R.id.nav_tasks) {
                 selectedFragment = new TaskFragment();
             } else if (item.getItemId() == R.id.nav_profile) {

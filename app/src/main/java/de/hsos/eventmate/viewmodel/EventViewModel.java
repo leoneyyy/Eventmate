@@ -81,5 +81,6 @@ public class EventViewModel extends AndroidViewModel {
 
 
     public void saveEvent(Event event) {
+
     }
 }

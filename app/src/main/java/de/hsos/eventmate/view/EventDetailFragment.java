@@ -1,5 +1,8 @@
 package de.hsos.eventmate.view;
 
+import static androidx.databinding.DataBindingUtil.setContentView;
+
+import android.app.ActionBar;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -61,15 +64,32 @@ public class EventDetailFragment extends Fragment {
        View cardLayoutDueDate = view.findViewById(R.id.dueDate);
        View cardLayoutTasksLeft = view.findViewById(R.id.tasksLeft);
 
-       if(cardLayoutDueDate != null && cardLayoutTasksLeft != null){
-           setUpCardView(cardLayoutDueDate,"Datum","14.10.2003",R.drawable.calendar_month_24px);
-           setUpCardView(cardLayoutTasksLeft,"Aufgaben","23 tasks left",R.drawable.assignment);
-       }
+       initalizeCardViews(cardLayoutDueDate,cardLayoutTasksLeft);
 
 
     return view;
    }
+/*
+public void onViewCreated(View view, Bundle savedInstanceState){
+    if(actionBar != null){
+        ActionBar actionBar =((MainActivity) requireActivity()).getSupportActionBar();
+        actionBar.setTitle("Event Details");
+        //zurück pfeil
+        actionBar.setDisplayHomeAsUpEnabled(true);
+    }
 
+    ImageView profileIcon = view.findViewById(R.id.profile_icon);
+    ImageView notificationIcon = view.findViewById(R.id.notification_icon);
+}
+*/
+
+
+    private void initalizeCardViews(View cardLayoutDueDate, View cardLayoutTasksLeft){
+        if(cardLayoutDueDate != null && cardLayoutTasksLeft != null){
+            setUpCardView(cardLayoutDueDate,"Datum","14.10.2003",R.drawable.calendar_month_24px);
+            setUpCardView(cardLayoutTasksLeft,"Aufgaben","23 tasks left",R.drawable.assignment);
+        }
+    }
     public EventDetailFragment(Event event){
 
     }

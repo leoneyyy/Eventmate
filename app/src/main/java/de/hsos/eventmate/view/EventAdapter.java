@@ -63,17 +63,22 @@ this.eventClickListener=eventClickListener;
 
 
 
-        public EventViewHolder(View itemView) {
+        public EventViewHolder(View itemView)   {
             super(itemView);
 
-            eventTitelTextView = itemView.findViewById(R.id.card_title);
-           subtitelTextView = itemView.findViewById(R.id.card_subtitle);
-           progressTextView = itemView.findViewById(R.id.progressInPercent);
-           progressBar = itemView.findViewById(R.id.card_progressBar);
-          membersLayout = itemView.findViewById(R.id.card_members);
-           moreMembersTextView = itemView.findViewById(R.id.more_members);
-           viewDetailsButton = itemView.findViewById(R.id.view_details_button);
+           initializeEvent();
 
+
+        }
+
+        public void initializeEvent(){
+            eventTitelTextView = itemView.findViewById(R.id.card_title);
+            subtitelTextView = itemView.findViewById(R.id.card_subtitle);
+            progressTextView = itemView.findViewById(R.id.progressInPercent);
+            progressBar = itemView.findViewById(R.id.card_progressBar);
+            membersLayout = itemView.findViewById(R.id.card_members);
+            moreMembersTextView = itemView.findViewById(R.id.more_members);
+            viewDetailsButton = itemView.findViewById(R.id.view_details_button);
 
         }
 

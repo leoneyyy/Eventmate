@@ -29,7 +29,7 @@ import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
-
+import de.hsos.eventmate.viewmodel.TaskViewModel;
 
 
 /**
@@ -41,11 +41,14 @@ import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 public class HomeFragment extends Fragment implements EventClickListener {
 
     private EventViewModel eventViewModel;
+    private TaskViewModel taskViewModel;
+
     private RecyclerView eventList;
     private FloatingActionButton newEventButton;
 
 
     private EventAdapter eventAdapter;
+    private TaskAdapter taskAdapter;
 
     private Repository repository;
 
@@ -59,63 +62,32 @@ public class HomeFragment extends Fragment implements EventClickListener {
     public HomeFragment() {
 
     }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+    }
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
         // erstellt view
         View view = inflater.inflate(R.layout.home_fragment, container, false);
-
-        AppDataBase dataBase=AppDataBase.getDatabase(requireContext());
-        repository=new Repository(dataBase);
-
-       // Map<Class<? extends ViewModel> , Supplier<ViewModel>> creators=new HashMap<>();
-       // creators.put(EventViewModel.class, () -> new EventViewModel(repository));
-        ViewModelProvider.Factory factory=new GenericViewModelFactory(requireActivity().getApplication(),repository,currentUserId);
-        //Daten überleben Lebenszyklus des fragmentes
-        eventViewModel=new ViewModelProvider(this,factory).get(EventViewModel.class);
+        setUpEventViewModel();
 
 
 
-       eventList=view.findViewById(R.id.eventList);
-        newEventButton=view.findViewById(R.id.floatingActionButton);
+    setUpViews(view);
+
+    setUpRecyclerView();
 
 
-        //RecylcerView- Adapter initialisieren und setzen
-        eventAdapter=new EventAdapter(new ArrayList<>(),this); //New ArrayList
-    eventList.setLayoutManager(new LinearLayoutManager(getContext(),LinearLayoutManager.HORIZONTAL,false));
-        eventList.setAdapter(eventAdapter);
+     observeEvents();
 
-        eventViewModel.getUpcomingEventsForUser().observe(getViewLifecycleOwner(), events -> {
-            Log.d("HomeFragment", "Events geladen: " + events.size());
-        // Wenn liste sihc ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
-          eventAdapter.setEvents(events);
+    //observeTasks(); //hat noch nen fehler
 
-        });
-
-
-
-       newEventButton.setOnClickListener(v-> {
-           Log.d("HomeFragment", "Button wurde geklickt");
-
-      /*     FragmentManager fragmentManager=getParentFragmentManager();
-           FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
-           EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
-           fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
-           fragmentTransaction.addToBackStack(null);
-           fragmentTransaction.commit();
-*/
-
-   EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
-    eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
-           requireActivity().getSupportFragmentManager()
-                   .beginTransaction()
-                   .replace(R.id.fragment_container, eventCreationFragment) // dein Container-Layout im Activity
-                   .addToBackStack(null) // ermöglicht "Zurück"-Navigation
-                   .commit();
-
-        });
-
+        onNewEventButtonClick();
 
 
         return view;
@@ -123,6 +95,22 @@ public class HomeFragment extends Fragment implements EventClickListener {
 
     public void observeEvents() {
 
+        eventViewModel.getUpcomingEventsForUser().observe(getViewLifecycleOwner(), events -> {
+            Log.d("HomeFragment", "Events geladen: " + events.size());
+            // Wenn liste sihc ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
+            eventAdapter.setEvents(events);
+
+        });
+
+    }
+
+    public void observeTasks() {
+        taskViewModel.getEventTasks().observe(getViewLifecycleOwner(), tasks -> {
+            Log.d("HomeFragment", "Tasks geladen: " + tasks.size());
+            // Wenn liste sich ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
+            taskAdapter.setTasks(tasks);
+
+        });
     }
 
     public void onDetailsButtonClick(Event event) {
@@ -136,10 +124,51 @@ public class HomeFragment extends Fragment implements EventClickListener {
 
     }
 
-    public void createNewEvent(){
 
-    }
+private void onNewEventButtonClick(){
+    newEventButton.setOnClickListener(v-> {
+        Log.d("HomeFragment", "Button wurde geklickt");
 
+      /*     FragmentManager fragmentManager=getParentFragmentManager();
+           FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
+           EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+           fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
+           fragmentTransaction.addToBackStack(null);
+           fragmentTransaction.commit();
+*/
 
+        EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+        eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
+        requireActivity().getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, eventCreationFragment) // Container-Layout im Activity
+                .addToBackStack(null) // ermöglicht "Zurück"-Navigation
+                .commit();
+
+    });
+
+}
+private void setUpEventViewModel(){
+
+    AppDataBase dataBase=AppDataBase.getDatabase(requireContext());
+    repository=new Repository(dataBase);
+
+    ViewModelProvider.Factory factory=new GenericViewModelFactory(requireActivity().getApplication(),repository,currentUserId);
+    //Daten überleben Lebenszyklus des fragmentes
+    eventViewModel=new ViewModelProvider(this,factory).get(EventViewModel.class);
+}
+private void setUpRecyclerView(){
+    //RecylcerView- Adapter initialisieren und setzen
+    eventAdapter=new EventAdapter(new ArrayList<>(),this); //New ArrayList
+    eventList.setLayoutManager(new LinearLayoutManager(getContext(),LinearLayoutManager.HORIZONTAL,false));
+    eventList.setAdapter(eventAdapter);
+
+}
+
+private void setUpViews(View view){
+
+    eventList=view.findViewById(R.id.eventList);
+    newEventButton=view.findViewById(R.id.floatingActionButton);
+}
 
 }
