@@ -99,16 +99,16 @@ public class HomeFragment extends Fragment {
        newEventButton.setOnClickListener(v-> {
            Log.d("HomeFragment", "Button wurde geklickt");
 
-           FragmentManager fragmentManager=getParentFragmentManager();
+      /*     FragmentManager fragmentManager=getParentFragmentManager();
            FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
            EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
            fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
            fragmentTransaction.addToBackStack(null);
            fragmentTransaction.commit();
+*/
 
-
-  //  EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
-  //  eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
+   EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+    eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
 
 
 

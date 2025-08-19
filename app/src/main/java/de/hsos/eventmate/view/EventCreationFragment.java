@@ -38,8 +38,12 @@ public class EventCreationFragment extends DialogFragment {
     private Button saveButton;
     private Button datePickerButton;
     private Button timePickerButton;
+    private Button closeButton;
 
-    private TextView resultTextViewDateTime;
+    private TextView resultTextViewTime;
+    private TextView resultTextViewDate;
+
+   private Calendar selectedDateTime;
 
    //private ParticipantSelector participantSelector?
 
@@ -49,6 +53,14 @@ public EventCreationFragment(EventViewModel eventViewModel){
 
 }
 
+
+@Override
+public void onStart(){
+
+    super.onStart();
+    getDialog().getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT);
+
+}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -62,6 +74,7 @@ public EventCreationFragment(EventViewModel eventViewModel){
         locationInput = view.findViewById(R.id.locationInput);
        // assignmentType = view.findViewById(R.id.assignmentType);
         saveButton = view.findViewById(R.id.save_button);
+        closeButton=view.findViewById(R.id.closeButton);
 
     datePickerButton.setOnClickListener(new View.OnClickListener() {
         @Override
@@ -78,6 +91,13 @@ public EventCreationFragment(EventViewModel eventViewModel){
         });
 
 
+    closeButton.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            dismiss();
+        }
+    });
+
         saveButton.setOnClickListener(v -> {
 
 
@@ -88,7 +108,7 @@ public EventCreationFragment(EventViewModel eventViewModel){
               int currentUserId=1;
            //    Event event=new Event.Builder(title,datePicker,location,assignmentType,currentUserId).build();
               //  eventViewModel.createEvent(event);
-               dismiss();
+               dismiss(); //evtl nicht benötigt, dann erbt die klasse einfach von fragment
             }else{
                 titleInput.setError("Titel darf nicht leer sein");
             }
@@ -107,7 +127,7 @@ public EventCreationFragment(EventViewModel eventViewModel){
 
     DatePickerDialog datePickerDialog=new DatePickerDialog(requireContext(), (view, year1, monthOfYear, dayOfMonth) -> {
     String dateString=dayOfMonth+"."+(monthOfYear+1)+"."+year1;
-    resultTextViewDateTime.setText("Ausgewähltes Datum"+dateString);
+    resultTextViewDate.setText("Ausgewähltes Datum"+dateString);
             },year,month,day);
 
     datePickerDialog.show();
@@ -122,7 +142,7 @@ public EventCreationFragment(EventViewModel eventViewModel){
        int minute=calendar.get(Calendar.MINUTE);
        TimePickerDialog timePickerDialog=new TimePickerDialog(requireContext(), (view, hourOfDay, minute1) -> {
            String timeString=String.format("%02d:%02d",hourOfDay,minute1);
-           resultTextViewDateTime.setText("Ausgewählte Uhrzeit"+timeString);
+           resultTextViewTime.setText("Ausgewählte Uhrzeit"+timeString);
            },hour,minute,true);
        timePickerDialog.show();
        }

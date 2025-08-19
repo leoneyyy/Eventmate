@@ -23,7 +23,7 @@ import de.hsos.eventmate.model.Event;
  *To use a RecyclerView, you need to create an adapter and define the ViewHolder.
  * VErantwortlich dafür, dass Event Objekte aus dem View Model in die einzelnen Listeneinträge umzuwandeln
  */
-
+/*Lisa*/
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
@@ -84,7 +84,7 @@ if(events != null){
             holder.progressTextView.setText(String.valueOf(event.getProgress()));
             holder.progressBar.setProgress(event.getProgress());
 
-            holder.membersLayout.removeAllViews();
+            //holder.membersLayout.removeAllViews();
             List<String> avatarUrls = event.getMemberAvatarUrls();
             int maxAvatars = Math.min(avatarUrls.size(), 3);
 
