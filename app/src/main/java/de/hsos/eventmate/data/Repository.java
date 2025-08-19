@@ -45,6 +45,10 @@ public class Repository {
     public void updateUser(User user){}
     void deleteUser(User user){}
 
+    public LiveData<User> getUserById(Integer userId){
+        return userDao.getUserById(userId);
+    }
+
     // Event-spezifische Methoden (Lisa)
 
     //Gibt alle Events für einen User zurück
@@ -53,7 +57,7 @@ public class Repository {
     }
 
     //Gibt einzelnes Event zurück
-    LiveData<Event> getEvent(Integer eventID){
+    public LiveData<Event> getEvent(Integer eventID){
     return eventDao.getEventById(eventID);
     }
 

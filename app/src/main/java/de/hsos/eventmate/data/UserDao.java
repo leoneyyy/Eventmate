@@ -13,7 +13,7 @@ import de.hsos.eventmate.model.User;
 public interface UserDao {
 
     @Query("SELECT * FROM users WHERE userId = :userId LIMIT 1")
-    LiveData<User> getUserById(String userId);
+    LiveData<User> getUserById(Integer userId);
 
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     void insertUser(User user);

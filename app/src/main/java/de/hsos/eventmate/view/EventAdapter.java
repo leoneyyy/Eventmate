@@ -28,11 +28,17 @@ import de.hsos.eventmate.model.Event;
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
     private List<Event> events;
+    private EventClickListener eventClickListener;
 
 
-    public EventAdapter(List<Event> events) {
-if(events != null){
-        this.events = events;}
+    public EventAdapter(List<Event> events, EventClickListener eventClickListener) {
+if(events != null) {
+    this.events = events;
+}else{
+    this.events= Collections.emptyList();
+}
+this.eventClickListener=eventClickListener;
+
     }
 
     public EventViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -118,6 +124,16 @@ if(events != null){
             } else {
                 holder.moreMembersTextView.setVisibility(View.GONE);
             }
+
+
+            holder.viewDetailsButton.setOnClickListener(v -> {
+                if (eventClickListener != null) {
+                eventClickListener.onDetailsButtonClick(event);
+
+                }
+
+            });
+
         }
 
 

@@ -75,6 +75,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="Fortschritt"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:textStyle="bold">
+
+            </TextView>
+            <ProgressBar
+                android:id="@+id/progressBar2"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="Event Mitglieder"
                 android:textSize="20sp"
                 android:textColor="@color/black"
@@ -129,21 +144,47 @@
                     tools:src="@tools:sample/avatars" />
 
 
-                <TextView
-                    android:id="@+id/more_members"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="8dp"
-                    android:text="+2 mehr"
-                    android:textAlignment="center"
-                    android:textColor="#090909"
-                    android:textSize="14sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/add_participant_button"
+                    style="@style/Widget.Material3.Button.IconButton.Filled"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="-8dp"
+                    android:text="+"
+                    android:textSize="6sp">
+
+                </com.google.android.material.button.MaterialButton>
+
+                <ImageButton
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/rounded_add_circle_24"
+                    android:background="@color/light_blue">
+
+                </ImageButton>
 
 
             </LinearLayout>
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aufgabenliste"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:textStyle="bold">
 
+            </TextView>
+
+
+
+
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/task_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
 
 
