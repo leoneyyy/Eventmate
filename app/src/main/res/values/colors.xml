@@ -4,4 +4,13 @@
     <color name="white">#FFFFFFFF</color>
     <color name="dark_blue">#3A4C7A</color>
     <color name="light_blue">#4F65A0</color>
+    <color name="light_gray">#F0F0F0</color>
+    <color name="red">#FF0000</color>
+    <color name="primary">#3A4C7A</color>
+    <color name="primary_dark">#2A3C5A</color>
+    <color name="primary_light">#4F65A0</color>
+    <color name="secondary">#FF9800</color>
+    <color name="secondary_dark">#C66900</color>
+    <color name="secondary_light">#FFB74D</color>
+    <color name="accent">#FF4081</color>
 </resources>
