@@ -27,7 +27,7 @@ import android.content.Context;
                 Task.class,
                 Message.class
         },
-        version = 3,
+        version = 4,
         exportSchema = false
 )
 @TypeConverters({Converters.class}) // Hier können weitere TypeConverter hinzugefügt werden
