@@ -16,21 +16,29 @@ import java.util.concurrent.Future;
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.User;
 
-//benötigt keinen zugriff auf die db->viewmodel statt androidviewmodel
-public class EventDetailViewModel extends ViewModel {
+
+public class EventDetailViewModel extends AndroidViewModel {
     private final Repository repository;
-    private final MutableLiveData<Event> event = new MutableLiveData<>();
+    private final LiveData<Event> event;
+    private final LiveData<List<Task>> eventTasks;
 
     private final ExecutorService executorService;
 
     private final MutableLiveData<String> participantStatusMessage = new MutableLiveData<>();
 
-    public EventDetailViewModel(Repository repository) {
-
-        this.repository = repository;
+    public EventDetailViewModel( Application application, Integer eventId)  {
+    super(application);
+       AppDataBase appDataBase = AppDataBase.getDatabase(application);
+       repository = new Repository(appDataBase);
         this.executorService= Executors.newSingleThreadExecutor();
+
+        //Lade Event mit Tasks
+        event = repository.getEventById(eventId);
+        eventTasks = repository.getAllTasks(eventId);
+
 
 
     }
@@ -70,13 +78,24 @@ public void addParticipant(int userId, int eventId){
     public void removeParticipantFromEvent(int userId, int eventId) {
         repository.removeParticipantFromEvent(userId, eventId);
     }
-    private void loadEvent(int eventId) {
 
-    }
     //Beobachtet Änderungen am Event in der DB, wird über LiveData direkt an die Benutzeroberfläche übergeben
     public LiveData<Event> getEvent() {
         return event;
 
+
+    }
+    public LiveData<List<Task>> getEventTasks() {
+        return eventTasks;
+    }
+    public void updateTask(Task task) {
+        repository.saveTask(task);
+    }
+    public void deleteTask(Task task) {
+        repository.deleteTask(task);
+    }
+    public LiveData<String> getParticipantStatusMessage() {
+        return participantStatusMessage;
 
     }
 }

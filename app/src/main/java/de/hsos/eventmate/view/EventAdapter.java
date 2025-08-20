@@ -89,13 +89,13 @@ this.eventClickListener=eventClickListener;
 
         if(events!=null&&position<events.size()) {
             Event event = events.get(position);
-            holder.eventTitelTextView.setText(event.getTitle());
+          holder.eventTitelTextView.setText(event.getTitle());
             holder.subtitelTextView.setText(event.getDateTime().toString());
 
             holder.progressTextView.setText(String.valueOf(event.getProgress()));
             holder.progressBar.setProgress(event.getProgress());
 
-            //holder.membersLayout.removeAllViews();
+            holder.membersLayout.removeAllViews();
             List<String> avatarUrls = event.getMemberAvatarUrls();
             int maxAvatars = Math.min(avatarUrls.size(), 3);
 
@@ -158,6 +158,9 @@ this.eventClickListener=eventClickListener;
         this.events = events;
         notifyDataSetChanged();
     }
+    private void initializeEventCards(){
 
+
+    }
 
 }

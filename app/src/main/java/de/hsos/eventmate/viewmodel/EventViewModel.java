@@ -24,6 +24,9 @@ public class EventViewModel extends AndroidViewModel {
     private MutableLiveData<Boolean> operationStatus = new MutableLiveData<>();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private MutableLiveData<String> participantStatusMessage=new MutableLiveData<>();
+
+    private MutableLiveData<Date> selectedDate = new MutableLiveData<>();
+    private MutableLiveData<List<Event>> eventsForSelectedDate = new MutableLiveData<>();
     public EventViewModel(Application application, Integer userId,Repository repository) {
         super(application);
         AppDataBase database = AppDataBase.getDatabase(application);
@@ -60,11 +63,13 @@ public class EventViewModel extends AndroidViewModel {
     public LiveData<Boolean>getOperationStatus(){
         return operationStatus;
     }
-    private MutableLiveData<Date> selectedDate = new MutableLiveData<>();
-    private MutableLiveData<List<Event>> eventsForSelectedDate = new MutableLiveData<>();
+
 
     public void setSelectedDate(Date date) {
         selectedDate.setValue(date);
+    }
+    public LiveData<Date> getSelectedDate() {
+        return selectedDate;
     }
 
     public void loadEventsForDate(Date date) {

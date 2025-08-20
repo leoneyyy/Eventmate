@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
-
+//Für die normalen ViewModels
 public class GenericViewModelFactory implements ViewModelProvider.Factory {
 
     private final Repository repository;
@@ -25,6 +25,7 @@ public class GenericViewModelFactory implements ViewModelProvider.Factory {
         this.repository = repository;
         this.userID = userID;
         this.creators=new HashMap<>();
+
 
         creators.put(EventViewModel.class, () -> new EventViewModel(application,userID,repository));
 

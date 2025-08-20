@@ -31,13 +31,11 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     }
     public void onBindViewHolder(TaskViewHolder holder, int position) {
 
-        /*if(tasks!=null&&position<tasks.size()) {
+        if(tasks!=null&&position<tasks.size()) {
             Task task = tasks.get(position);
-            holder.eventName.setText(task.getEventName());
-            holder.taskDescription.setText(task.getDescription());
-            holder.day.setText(task.getDay());
-            holder.time.setText(task.getTime());
-        }*/
+            //holder.eventName.setText(task.getEventId());
+
+        }
 
     }
     //innere class

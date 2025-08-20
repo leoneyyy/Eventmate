@@ -59,7 +59,7 @@ public class Repository {
     }
 
     //Gibt einzelnes Event zurück
-    public LiveData<Event> getEvent(Integer eventID){
+    public LiveData<Event> getEventById(Integer eventID){
     return eventDao.getEventById(eventID);
     }
 
