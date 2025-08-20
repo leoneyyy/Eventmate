@@ -1,4 +1,6 @@
 package de.hsos.eventmate.view;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -6,6 +8,8 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Switch;
+
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,6 +25,8 @@ public class ProfileFragment extends Fragment {
     private Switch notificationSwitch;
     private Switch calendarSyncSwitch;
     private TextView totalEventsCount;
+
+    private SharedPreferences prefs;
 
     @Nullable
     @Override
@@ -52,11 +58,18 @@ public class ProfileFragment extends Fragment {
         // You can set a profile image here
         // profileImage.setImageResource(R.drawable.profile_avatar);
 
-        // Setup switch listeners
+        SharedPreferences prefs = requireContext().getSharedPreferences("settings", Context.MODE_PRIVATE);
+
+        boolean darkModeEnabled = prefs.getBoolean("dark_mode", false);
+        darkModeSwitch.setOnCheckedChangeListener(null);
+        darkModeSwitch.setChecked(darkModeEnabled);
+        handleDarkModeToggle(darkModeEnabled);
+
         darkModeSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // Handle dark mode toggle
             handleDarkModeToggle(isChecked);
         });
+
+
 
         notificationSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             // Handle notification toggle
@@ -69,9 +82,7 @@ public class ProfileFragment extends Fragment {
         });
 
         // Set initial switch states
-        darkModeSwitch.setChecked(false); // Darkmode: AUS
-        notificationSwitch.setChecked(true); // Benachrichtigungen: Aktiv
-        calendarSyncSwitch.setChecked(true); // Kalender-SYNC: Aktiv
+
     }
 
     private void setupEventStatistics() {
@@ -80,13 +91,17 @@ public class ProfileFragment extends Fragment {
     }
 
     private void handleDarkModeToggle(boolean isEnabled) {
-        // Implement dark mode functionality
-        // This could involve changing the app theme or storing preference
         if (isEnabled) {
-            // Enable dark mode
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         } else {
-            // Disable dark mode
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         }
+
+        requireContext()
+                .getSharedPreferences("settings", Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean("dark_mode", isEnabled)
+                .apply();
     }
 
     private void handleNotificationToggle(boolean isEnabled) {
