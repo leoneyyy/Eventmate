@@ -28,6 +28,7 @@ import de.hsos.eventmate.model.Event;
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
     private List<Event> events;
+
     private EventClickListener eventClickListener;
 
 

@@ -59,6 +59,15 @@ public class EventDetailFragment extends Fragment {
 
     }
 
+
+    public void onCreate(Bundle savedInstanceState){
+        super.onCreate(savedInstanceState);
+        if(getArguments() != null){
+            eventId = getArguments().getInt("EVENT_ID");
+        }
+    }
+
+
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.event_details_fragment, container, false);
 
@@ -88,9 +97,9 @@ initializeViewModels(eventId);
 // observeViewModels();
         return view;
     }
-/*
+
 public void onViewCreated(View view, Bundle savedInstanceState){
-    if(actionBar != null){
+  /*  if(actionBar != null){
         ActionBar actionBar =((MainActivity) requireActivity()).getSupportActionBar();
         actionBar.setTitle("Event Details");
         //zurück pfeil
@@ -99,8 +108,16 @@ public void onViewCreated(View view, Bundle savedInstanceState){
 
     ImageView profileIcon = view.findViewById(R.id.profile_icon);
     ImageView notificationIcon = view.findViewById(R.id.notification_icon);
+
+   */
+
+    if(eventId != null){
+        String eventTitle="dies ist ein Test";
+        taskAdapter.setEventTitle(eventTitle);
+//laden
+    }
 }
-*/
+
     private void initializeViewModels(Integer eventId){
         EventDetailViewModelFactory factory=new EventDetailViewModelFactory(eventId,requireActivity().getApplication());
         eventDetailViewModel=new ViewModelProvider(this,factory).get(EventDetailViewModel.class);

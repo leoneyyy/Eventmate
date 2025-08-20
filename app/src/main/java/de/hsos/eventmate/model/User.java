@@ -44,6 +44,9 @@ public class User {
         this.calendarSyncEnabled = false; // Default value
     }
 
+    public User(String trim) {
+    }
+
     // Getter
     public int getUserId() {
         return userId;

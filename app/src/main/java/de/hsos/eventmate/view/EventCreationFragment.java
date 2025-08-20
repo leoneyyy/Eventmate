@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.viewmodel.EventCreationViewModel;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 
 import androidx.fragment.app.DialogFragment;
@@ -27,17 +28,22 @@ import java.util.Calendar;
 public class EventCreationFragment extends DialogFragment {
 
     private EventViewModel eventViewModel;
+    private EventCreationViewModel eventCreationViewModel;
+
     private EditText titleInput;
     private EditText descriptionInput;
-    private DatePicker datePicker;
-    private TimePicker timePicker;
+
 
     private EditText locationInput;
+    private EditText participantInput;
+    private EditText taskInput;
     private Spinner assignmentType;
 
     private Button saveButton;
     private Button datePickerButton;
     private Button timePickerButton;
+    private Button addParticipantButton;
+    private Button addTaskButton;
     private Button closeButton;
 
     private TextView resultTextViewTime;
@@ -84,7 +90,12 @@ public class EventCreationFragment extends DialogFragment {
         descriptionInput = view.findViewById(R.id.descriptionInput);
         datePickerButton = view.findViewById(R.id.datePickerButton);
         timePickerButton = view.findViewById(R.id.timePickerButton);
+        addParticipantButton = view.findViewById(R.id.addParticipantButton);
+        addTaskButton = view.findViewById(R.id.addTaskButton);
         locationInput = view.findViewById(R.id.locationInput);
+        participantInput = view.findViewById(R.id.participantInput);
+        taskInput = view.findViewById(R.id.taskInput);
+
         // assignmentType = view.findViewById(R.id.assignmentType);
         saveButton = view.findViewById(R.id.save_button);
         closeButton = view.findViewById(R.id.closeButton);
@@ -119,6 +130,19 @@ public class EventCreationFragment extends DialogFragment {
             public void onClick(View v) {
                 saveEvent();
             }
+        });
+
+        addParticipantButton.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                addParticipantToList();
+            }
+        });
+
+            addTaskButton.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    addTaskToList();
+                }
+
         });
 
 
@@ -163,10 +187,40 @@ public class EventCreationFragment extends DialogFragment {
         timePickerDialog.show();
     }
 
+    private void addParticipantToList() {
+    String participant = participantInput.getText().toString().trim();
+    if (!participant.isEmpty()) {
+        eventCreationViewModel.addParticipant(participant);
+    }
+    participantInput.setText("");
+
+    }
+
+    private void addTaskToList() {
+        String task = taskInput.getText().toString().trim();
+        if (!task.isEmpty()) {
+            eventCreationViewModel.addTask(task);
+        }
+        taskInput.setText("");
+    }
+
     private void saveEvent() {
+        //ToDo:
+//Logik muss in das eventviewmodel
+        /* eventViewMddel.updateTitle(titleInput.getText().toString());
+        eventViewMddel.updateDescription(descriptionInput.getText().toString());
+        eventViewMddel.updateLocation(locationInput.getText().toString());
+         eventViewModel.createEvent(event);
+
+        dismiss();
+
+        * */
         String title = titleInput.getText().toString().trim();
         String description = descriptionInput.getText().toString().trim();
         String location = locationInput.getText().toString().trim();
+        String participant = participantInput.getText().toString().trim();
+        String task = taskInput.getText().toString().trim();
+
 
         if (title.isEmpty()) {
             titleInput.setError("Titel darf nicht leer sein");
@@ -184,15 +238,15 @@ public class EventCreationFragment extends DialogFragment {
                 "yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
                 .format(selectedDateTime.getTime());
 
-        Event event = new Event.Builder(title, dateTimeString, location, "Allgemein", 1).build();
+        Event event = new Event.Builder(title, dateTimeString, location, "Allgemein", 1)
+                .description(description)
+                .build();
 
         eventViewModel.createEvent(event);
 
         dismiss();
     }
 
-// Und stelle sicher, dass der saveButton die richtige Methode aufruft:
-// In onCreateView(), ändere den saveButton.setOnClickListener zu:
 
 
 }

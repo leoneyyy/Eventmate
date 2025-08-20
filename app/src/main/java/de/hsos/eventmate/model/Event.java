@@ -2,11 +2,14 @@ package de.hsos.eventmate.model;
 
 
 import androidx.room.Entity;
+import androidx.room.TypeConverters;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity(tableName = "events")
+// Speicherung von Listen ermöglichen
+@TypeConverters({TaskConverter.class})
 public class Event {
 
     @androidx.room.PrimaryKey(autoGenerate = true)
@@ -23,6 +26,8 @@ public class Event {
     int creatorId;
 
     List<Integer> participantIds;
+
+    List<Task> tasks;
 
     String description;
 
@@ -51,6 +56,7 @@ public class Event {
         private String description;
         private List<String> tags;
         private String colorCode;
+        private List<Task> tasks;
 
         public Builder(String title, String dateTime, String location, String assignmentType, int creatorId) {
             this.title = title;
@@ -75,9 +81,14 @@ public class Event {
             this.colorCode = colorCode;
             return this;
         }
+        public Builder tasks(List<Task> tasks) {
+            this.tasks = tasks;
+            return this;
+        }
         public Event build() {
             return new Event(this);
         }
+
 
     }
 
@@ -91,6 +102,7 @@ public class Event {
         this.description = builder.description;
         this.tags = builder.tags;
         this.colorCode = builder.colorCode;
+        this.tasks = builder.tasks;
     }
         /*
     public Event( String title, String dateTime, String location, String assignmentType, int creatorId) {
@@ -186,11 +198,11 @@ public class Event {
         this.colorCode = colorCode;
     }
 
-    void addParticipantId(Integer participantId) {
-        if (this.participantIds == null) {
-            this.participantIds = new ArrayList<>();
-        }
-        this.participantIds.add(participantId);
+    public List<Task> getTasks() {
+        return tasks;
+    }
+    public void setTasks(List<Task> tasks) {
+        this.tasks = tasks;
     }
 
 

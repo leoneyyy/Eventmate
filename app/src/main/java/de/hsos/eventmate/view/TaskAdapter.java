@@ -16,13 +16,17 @@ import de.hsos.eventmate.model.Task;
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
     private List<Task> tasks;
-
+    private String eventTitle;
 
     public TaskAdapter(List<Task> tasks) {
         if(tasks != null){
         this.tasks = tasks;}
     }
 
+    public void setEventTitle(String eventTitle) {
+        this.eventTitle = eventTitle;
+        notifyDataSetChanged();
+    }
     @Override
     public TaskViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.task_item, parent, false);
@@ -33,7 +37,12 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         if(tasks!=null&&position<tasks.size()) {
             Task task = tasks.get(position);
-            //holder.eventName.setText(task.getEventId());
+            if(eventTitle!=null && !eventTitle.isEmpty()){
+            holder.eventName.setText(eventTitle);
+
+            }else {
+
+            }
 
         }
 

@@ -235,6 +235,7 @@
 
 
                     <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/participantInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
@@ -244,7 +245,7 @@
 
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/add_participant_button"
+                    android:id="@+id/addParticipantButton"
                     style="@style/Widget.Material3.Button.IconButton.Filled"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
@@ -283,6 +284,7 @@
 
 
                     <com.google.android.material.textfield.TextInputEditText
+                      android:id="@+id/taskInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="20dp"
@@ -292,7 +294,7 @@
 
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/add_task_button"
+                    android:id="@+id/addTaskButton"
                     style="@style/Widget.Material3.Button.IconButton.Filled"
                     android:layout_width="45dp"
                     android:layout_height="45dp"

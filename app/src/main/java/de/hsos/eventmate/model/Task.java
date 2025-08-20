@@ -21,8 +21,14 @@ public Task(){}
 
 /* Die taskId wird von Room automatisch generiert.*/
 
-    public Task(Integer eventId, String description) {
+   public Task(Integer eventId, String description) {
         this.eventId = eventId;
+        this.description = description;
+        this.assignedToUserId = null;
+        this.isCompleted = false;
+    }
+@Ignore
+    public Task(String description) {
         this.description = description;
         this.assignedToUserId = null;
         this.isCompleted = false;
