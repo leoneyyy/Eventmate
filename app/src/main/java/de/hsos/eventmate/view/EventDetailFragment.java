@@ -1,176 +1,201 @@
+// Package and imports remain the same, but you will need to import your generated binding class.
+// For a layout named "event_details_fragment.xml", the class will be EventDetailsFragmentBinding.
 package de.hsos.eventmate.view;
 
-import static androidx.databinding.DataBindingUtil.setContentView;
-
-import android.app.ActionBar;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 
 import de.hsos.eventmate.R;
+import de.hsos.eventmate.databinding.DateTimeCardBinding;
+import de.hsos.eventmate.databinding.EventDetailsFragmentBinding; // Import the generated binding class
 import de.hsos.eventmate.model.Event;
-import de.hsos.eventmate.viewmodel.ChatViewModel;
 import de.hsos.eventmate.viewmodel.EventDetailViewModel;
 import de.hsos.eventmate.viewmodel.EventDetailViewModelFactory;
-import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
 
 public class EventDetailFragment extends Fragment {
-    private EventViewModel eventViewModel;
-    private TaskViewModel taskViewModel;
+
+    // --- Best Practice: Use a constant for the argument key ---
+    private static final String ARG_EVENT_ID = "EVENT_ID";
+
+    // --- Improvement: Use View Binding ---
+    // This replaces all your TextView, RecyclerView, etc. member variables.
+    private EventDetailsFragmentBinding binding;
+
     private EventDetailViewModel eventDetailViewModel;
-
-    private ChatViewModel chatViewModel;
-
-    private TextView eventTitle;
-    private TextView eventDescription; //Date, time, tasks, location etc
-    private TextView taskTitle;
-    private TextView taskDescription;
-
-    private Button distributeTasks;
-
-    private RecyclerView participantList;
-    private RecyclerView taskList;
-
     private TaskAdapter taskAdapter;
     private Integer eventId;
 
-    // private RecyclerView chatMessages;
+    private final SimpleDateFormat inputSdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
 
+    // --- Efficiency: Create date formatter once ---
+    private final SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
 
-
-
-    //Leerer Konstruktor für Fragmentmanager
-
-    public EventDetailFragment(){
-
+    // Public no-argument constructor is still required
+    public EventDetailFragment() {
     }
 
 
-    public void onCreate(Bundle savedInstanceState){
+
+    // --- Best Practice: Use a static newInstance factory method to pass arguments ---
+    public static EventDetailFragment newInstance(int eventId) {
+        EventDetailFragment fragment = new EventDetailFragment();
+        Bundle args = new Bundle();
+        args.putInt(ARG_EVENT_ID, eventId);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if(getArguments() != null){
-            eventId = getArguments().getInt("EVENT_ID");
+        // Get arguments here, it's safer
+        if (getArguments() != null) {
+            eventId = getArguments().getInt(ARG_EVENT_ID, -1);
+        } else {
+            eventId = -1;
         }
     }
 
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = EventDetailsFragmentBinding.inflate(inflater, container, false);
 
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.event_details_fragment, container, false);
+        // 2. Zustand prüfen und ViewModel initialisieren
+        if (eventId == -1) {
+            Log.e("EventDetailFragment", "Ungültige EventID erhalten.");
+            // Optional: Hier eine Fehlermeldung anzeigen oder zurücknavigieren
+        } else {
+            Log.d("EventDetailFragment", "EventID erhalten: " + eventId);
 
+            // 3. ViewModel initialisieren, BEVOR Sie sie beobachten
+            initializeViewModel(eventId);
 
-        eventDescription = view.findViewById(R.id.description_text);
-        taskList = view.findViewById(R.id.task_list);
-        participantList = view.findViewById(R.id.participant_list);
+            // 4. Dann die UI-Komponenten und Observer initialisieren
+            setUpTaskList();
+            observeViewModel();
 
-
-        View cardLayoutDueDate = view.findViewById(R.id.dueDate);
-        View cardLayoutTasksLeft = view.findViewById(R.id.tasksLeft);
-
-        initalizeCardViews(cardLayoutDueDate,cardLayoutTasksLeft);
-
-        Bundle arguments = getArguments();
-        if(arguments != null&&arguments.containsKey("EVENT_ID")){
-            eventId = arguments.getInt("EVENT_ID",-1);
-            if(eventId == -1){
-                Log.e("EventDetailFragment", "Ungültiger EventID erhalten: " + eventId);
-            }else{
-                Log.d("EventDetailFragment", "EventID erhalten: " + eventId);
-            }
+            // Initialisierung der CardViews mit den Platzhaltern
+            initializeCardViews();
         }
 
-initializeViewModels(eventId);
-//setupTaskList
-// observeViewModels();
-        return view;
+        // Die Root-View zurückgeben
+        return binding.getRoot();
     }
 
-public void onViewCreated(View view, Bundle savedInstanceState){
-//Toolbar anpassen
-    if(getActivity() instanceof MainActivity){
-        MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.updateToolbar("Event Details", R.drawable.notifications);
-    }
-}
-
-    private void initializeViewModels(Integer eventId){
-        EventDetailViewModelFactory factory=new EventDetailViewModelFactory(eventId,requireActivity().getApplication());
-        eventDetailViewModel=new ViewModelProvider(this,factory).get(EventDetailViewModel.class);
-
-
-        //eventViewModel=new ViewModelProvider(requireActivity()).get(EventViewModel.class);
-        //taskViewModel=new ViewModelProvider(requireActivity()).get(TaskViewModel.class);
-
-    }
-
-
-    private void initalizeCardViews(View cardLayoutDueDate, View cardLayoutTasksLeft){
-        if(cardLayoutDueDate != null && cardLayoutTasksLeft != null){
-            setUpCardView(cardLayoutDueDate,"Datum","14.10.2003",R.drawable.calendar_month_24px);
-            setUpCardView(cardLayoutTasksLeft,"Aufgaben","23 tasks left",R.drawable.assignment);
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        // It's good practice to interact with the Activity's UI in onViewCreated
+        if (getActivity() instanceof MainActivity) {
+            MainActivity mainActivity = (MainActivity) getActivity();
+            mainActivity.updateToolbar("Event Details", R.drawable.notifications);
         }
     }
-    public EventDetailFragment(Event event){
 
+    // --- Housekeeping: Clean up the binding reference to prevent memory leaks ---
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 
-    public void loadEventData(){
-
+    private void initializeViewModel(Integer eventId) {
+        EventDetailViewModelFactory factory = new EventDetailViewModelFactory(eventId, requireActivity().getApplication());
+        eventDetailViewModel = new ViewModelProvider(this, factory).get(EventDetailViewModel.class);
     }
 
+    // No need to pass views anymore, as they are accessible via the binding object
+    private void initializeCardViews() {
+        setUpCardView(binding.dueDate, "Datum", "Datum fehlt", R.drawable.calendar_month_24px);
+        setUpCardView(binding.tasksLeft, "Aufgaben", "Aufgaben fehlen", R.drawable.assignment);
+    }
 
-private void observeViewModels(){
-
-        //Eventdaten des eventDetailfragment beobachten und updaten
+    private void observeViewModel() {
+        // Event data observer
 
         eventDetailViewModel.getEvent().observe(getViewLifecycleOwner(), event -> {
-            if(event != null){
-            Log.d("eventdetailfragment", "Event geladen: " + event.getTitle());
-            eventTitle.setText(event.getTitle());
-            eventDescription.setText(event.getDescription());}
+            if (event != null && binding != null) {
+                Log.d("EventDetailFragment", "Event geladen: " + event.getTitle());
 
-            //jetzt die cards laden
+                binding.eventTitle.setText(event.getTitle());
+                binding.descriptionText.setText(event.getDescription());
+                binding.locationText.setText(event.getLocation());
+
+                String dateString;
+                Date eventDate = null; // Variable, um das geparste Datum zu speichern
+
+                // Prüfen, ob der String nicht null oder leer ist
+                if (event.getDateTime() != null && !event.getDateTime().isEmpty()) {
+                    try {
+                        // Parsen des Strings in ein Date-Objekt
+                        eventDate = inputSdf.parse(event.getDateTime());
+                    } catch (ParseException e) {
+                        Log.e("EventDetailFragment", "Datum-String konnte nicht geparst werden: " + event.getDateTime(), e);
+                    }
+                }
+
+                // Wenn das Parsen erfolgreich war, das Datum formatieren
+                if (eventDate != null) {
+                    dateString = sdf.format(eventDate);
+                } else {
+                    // Wenn der String null, leer oder nicht parsbar war
+                    dateString = "Kein Datum festgelegt";
+                }
+                // ---- ENDE DES KORRIGIERTEN BEREICHS ----
+
+                setUpCardView(binding.dueDate, "Datum", dateString, R.drawable.calendar_month_24px);
+
+                String tasksLeftText = event.getTasks().size() + " Aufgaben";
+                setUpCardView(binding.tasksLeft, "Aufgaben", tasksLeftText, R.drawable.assignment);
+            }
         });
-        //Aufgabenlisten observer
-         eventDetailViewModel.getEventTasks().observe(getViewLifecycleOwner(), tasks -> {
-            Log.d("eventdetailfragment", "Tasks geladen: " + tasks.size());
-            taskAdapter.setTasks(tasks);
+
+        // Task list observer
+        eventDetailViewModel.getEventTasks().observe(getViewLifecycleOwner(), tasks -> {
+            if (tasks != null) {
+                Log.d("EventDetailFragment", "Tasks geladen: " + tasks.size());
+                taskAdapter.setTasks(tasks);
+            }
         });
-        }
-
-private void setUpTaskList(){
-        taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
-        taskAdapter=new TaskAdapter(new ArrayList<>());
-        taskList.setAdapter(taskAdapter);
-
-}
-    private void setUpCardView(View cardLayout,String title, String subtitle, int iconResource ){
-        CardView cardView = cardLayout.findViewById(R.id.card_View);
-        TextView cardTitle = cardLayout.findViewById(R.id.card_title);
-        TextView cardSubtitle = cardLayout.findViewById(R.id.card_subtitle);
-        ImageView cardIcon = cardLayout.findViewById(R.id.card_icon);
-
-        if(title != null&& subtitle != null&& cardIcon != null){
-            cardTitle.setText(title);
-            cardSubtitle.setText(subtitle);
-            cardIcon.setImageResource(iconResource);
-        }
     }
 
+    private void setUpTaskList() {
+        // Access RecyclerView through binding object
+        binding.taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
+        taskAdapter = new TaskAdapter(new ArrayList<>());
+        binding.taskList.setAdapter(taskAdapter);
+    }
 
-
+    // Note: This helper now takes the included layout's binding object if you are using <include> tags with binding.
+    // For simplicity, I am assuming the CardViews are directly in the fragment layout.
+    // The View parameter can be kept if you are including the layout.
+    private void setUpCardView(DateTimeCardBinding cardBinding, String title, String subtitle, int iconResource) {
+        // This helper remains largely the same, but it's cleaner to use View Binding
+        // on the included layout itself if possible.
+        if (cardBinding != null) {
+            cardBinding.cardTitle.setText(title);
+            cardBinding.cardSubtitle.setText(subtitle);
+            cardBinding.cardIcon.setImageResource(iconResource);
+        }
+    }
 }
-

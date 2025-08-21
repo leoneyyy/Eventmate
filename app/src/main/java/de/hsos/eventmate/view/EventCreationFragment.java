@@ -264,6 +264,14 @@ public class EventCreationFragment extends DialogFragment {
         eventCreationViewModel.updateParticipants(eventCreationViewModel.getParticipants().getValue());
         eventCreationViewModel.updateTasks(eventCreationViewModel.getTasks().getValue());
 
+        if (selectedDateTime != null) {
+            eventCreationViewModel.updateDateTime(selectedDateTime.getTime());
+        } else {
+            // Wenn kein Datum ausgewählt wurde, wird eine Fehlermeldung angezeigt
+            resultTextViewDate.setText("Bitte Datum & Uhrzeit wählen");
+            return;
+        }
+
         eventCreationViewModel.createEvent();
 
         dismiss();

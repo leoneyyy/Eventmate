@@ -114,11 +114,13 @@ public class HomeFragment extends Fragment implements EventClickListener {
     }
 
     public void onDetailsButtonClick(Event event) {
-
+        int selectedEventId = event.getEventId();
         FragmentManager fragmentManager=getParentFragmentManager();
         FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
-      EventDetailFragment eventDetailFragment=new EventDetailFragment(event);
-        fragmentTransaction.replace(R.id.fragment_container,eventDetailFragment);
+      EventDetailFragment eventDetailFragment= EventDetailFragment.newInstance(selectedEventId);
+
+        Log.d("HomeFragment", "onDetailsButtonClick: "+event.getEventId());
+       fragmentTransaction.replace(R.id.fragment_container,eventDetailFragment);
         fragmentTransaction.addToBackStack(null);
         fragmentTransaction.commit();
 

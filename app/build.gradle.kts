@@ -16,6 +16,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    viewBinding{
+        enable = true
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -45,11 +49,17 @@ dependencies {
     //implementation(libs.fragment)
     //implementation(libs.recyclerview)
     implementation(libs.firebase.crashlytics.buildtools)
+    implementation(libs.recyclerview)
+    implementation(libs.junit.junit)
+    implementation(libs.core)
+    implementation(libs.ext.junit)
     testImplementation(libs.junit)
     implementation("androidx.recyclerview:recyclerview:1.3.0")
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
     annotationProcessor(libs.room.compiler)
+
+
 
     //externe Biblothek für circle images
     implementation("de.hdodenhof:circleimageview:3.1.0")
