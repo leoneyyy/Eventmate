@@ -41,7 +41,7 @@
             app:srcCompat="@drawable/icon_profile_placeholder2" />
 
         <TextView
-            android:id="@+id/textView"
+            android:id="@+id/toolbarTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Übersicht"
@@ -55,7 +55,7 @@
            />
 
         <ImageView
-            android:id="@+id/nav_notifications"
+            android:id="@+id/icon_right"
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:layout_marginTop="8dp"

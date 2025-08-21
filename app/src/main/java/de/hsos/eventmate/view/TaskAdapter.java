@@ -39,6 +39,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             Task task = tasks.get(position);
             if(eventTitle!=null && !eventTitle.isEmpty()){
             holder.eventName.setText(eventTitle);
+            holder.taskDescription.setText(task.getDescription());
+            holder.checkBox.setChecked(task.isCompleted());
 
             }else {
 
@@ -74,7 +76,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         }
 
 
-        public void intializeTask(){
+        private void intializeTask(){
             checkBox = itemView.findViewById(R.id.checkBox);
             eventName = itemView.findViewById(R.id.assignedEventName);
             taskDescription = itemView.findViewById(R.id.task_description);

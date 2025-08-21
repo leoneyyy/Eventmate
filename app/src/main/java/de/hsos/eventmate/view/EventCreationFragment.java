@@ -12,15 +12,19 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TimePicker;
+import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 
 import de.hsos.eventmate.R;
+import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.EventCreationViewModel;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 
 import androidx.fragment.app.DialogFragment;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 
 import java.util.Calendar;
 
@@ -53,11 +57,15 @@ public class EventCreationFragment extends DialogFragment {
 
     //private ParticipantSelector participantSelector?
 
-
     public EventCreationFragment(EventViewModel eventViewModel) {
         this.eventViewModel = eventViewModel;
 
     }
+
+    public EventCreationFragment() {
+
+    }
+
 
 
     @Override
@@ -81,6 +89,21 @@ public class EventCreationFragment extends DialogFragment {
 
     }
 
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        ViewModelProvider.Factory factory = new ViewModelProvider.Factory() {
+            @Override
+            public <T extends ViewModel> T create(Class<T> modelClass) {
+                if (modelClass.isAssignableFrom(EventCreationViewModel.class)) {
+                    return (T) new EventCreationViewModel(Repository.getInstance(requireContext()));
+                }
+                throw new IllegalArgumentException("Unbekannte ViewModel Klasse");
+
+            }
+        };
+        eventCreationViewModel = new ViewModelProvider(this, factory).get(EventCreationViewModel.class);
+    }
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -102,6 +125,8 @@ public class EventCreationFragment extends DialogFragment {
 
         resultTextViewDate = view.findViewById(R.id.resultTextViewDate);
         resultTextViewTime = view.findViewById(R.id.resultTextViewTime);
+
+        observeViewModel();
 
         datePickerButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -204,17 +229,46 @@ public class EventCreationFragment extends DialogFragment {
         taskInput.setText("");
     }
 
+    private void observeViewModel() {
+       eventCreationViewModel.error.observe(getViewLifecycleOwner(), errorMessage -> {
+           if (errorMessage != null) {
+               switch (errorMessage) {
+                   case "Titel darf nicht leer sein":
+                       titleInput.setError(errorMessage);
+                       break;
+                   case "Bitte wählen sie ein Datum":
+                       resultTextViewDate.setText(errorMessage);
+                       Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_SHORT).show();
+                       break;
+                       default:
+                       Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_SHORT).show();
+                       break;
+
+               }
+           }
+       });
+
+       //Daten aus den LiveData Objekten des eventCreationViewModel beobachten
+       eventCreationViewModel.getTitle().observe(getViewLifecycleOwner(), title -> {
+           if (title != null) {
+               titleInput.setText(title);
+           }
+       });
+    }
     private void saveEvent() {
         //ToDo:
 //Logik muss in das eventviewmodel
-        /* eventViewMddel.updateTitle(titleInput.getText().toString());
-        eventViewMddel.updateDescription(descriptionInput.getText().toString());
-        eventViewMddel.updateLocation(locationInput.getText().toString());
-         eventViewModel.createEvent(event);
+        eventCreationViewModel.updateTitle(titleInput.getText().toString());
+        eventCreationViewModel.updateDescription(descriptionInput.getText().toString());
+        eventCreationViewModel.updateLocation(locationInput.getText().toString());
+        eventCreationViewModel.updateParticipants(eventCreationViewModel.getParticipants().getValue());
+        eventCreationViewModel.updateTasks(eventCreationViewModel.getTasks().getValue());
+
+        eventCreationViewModel.createEvent();
 
         dismiss();
 
-        * */
+        /*
         String title = titleInput.getText().toString().trim();
         String description = descriptionInput.getText().toString().trim();
         String location = locationInput.getText().toString().trim();
@@ -244,7 +298,7 @@ public class EventCreationFragment extends DialogFragment {
 
         eventViewModel.createEvent(event);
 
-        dismiss();
+        dismiss();*/
     }
 
 

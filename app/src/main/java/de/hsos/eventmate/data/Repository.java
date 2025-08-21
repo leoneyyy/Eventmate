@@ -1,5 +1,6 @@
 package de.hsos.eventmate.data;
 
+import android.content.Context;
 import android.util.Log;
 
 import androidx.lifecycle.LiveData;
@@ -28,6 +29,7 @@ public class Repository {
     private final GroupDao groupDao;
     private final TaskDao taskDao;
     private final MessageDao messageDao;
+    private static Repository instance;
 
     private final ExecutorService executorService; // ExecutorService für Asynchrone Datenbankoperationen
 
@@ -40,6 +42,15 @@ public class Repository {
 
         executorService= Executors.newSingleThreadExecutor();
     }
+public static synchronized Repository getInstance(Context context){
+        if (instance == null) {
+            AppDataBase appDataBase = AppDataBase.getDatabase(context);
+            instance = new Repository(appDataBase);
+        }
+            return instance;
+
+
+}
     LiveData<List<User>> getAllUsers(){
     return null;
     }

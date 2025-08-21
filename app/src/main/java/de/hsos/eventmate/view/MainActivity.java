@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,14 +25,18 @@ import de.hsos.eventmate.viewmodel.TaskViewModel;
 import de.hsos.eventmate.viewmodel.UserViewModel;
 
 public class MainActivity extends AppCompatActivity {
- UserViewModel userViewModel;
- EventViewModel eventViewModel;
+ private UserViewModel userViewModel;
+ private EventViewModel eventViewModel;
 
  TaskViewModel taskViewModel;
 
  ChatViewModel chatViewModel;
 
  GroupViewModel groupViewModel;
+
+ private ImageView toolBarIcon;
+ private TextView toolBarTitle;
+
 
 
 
@@ -44,10 +49,13 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
         ImageView ivProfile = findViewById(R.id.imageView);
 
+        //Toolbar
+    toolBarIcon = findViewById(R.id.icon_right);
+    toolBarTitle = findViewById(R.id.toolbarTitle);
 
         if(savedInstanceState == null){
             //Lade erstes Fragment, wenn die activity gestartet wird
-            loadFragment(new HomeFragment());
+            loadFragment(new HomeFragment(),"Home",R.drawable.notifications);
         }
 
         //Listener für Buttomnavigation Alternative zu switch-case
@@ -62,19 +70,29 @@ public class MainActivity extends AppCompatActivity {
         //commit() führt die Transaktion aus und zeigt das Fragment
         bottomNavigationView.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
+            String toolbarTitle = "";
+            int toolbarIcon = 0;
 
             if (item.getItemId() == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
+                toolbarTitle="Home";
+                toolbarIcon=R.drawable.home_24px;
             } else if (item.getItemId() == R.id.nav_calender) {
                selectedFragment = new CalenderFragment();
+               toolbarTitle="Kalender";
+                toolbarIcon=R.drawable.calendar_month_24px;
             } else if (item.getItemId() == R.id.nav_tasks) {
                 selectedFragment = new TaskFragment();
+                toolbarTitle="Aufgaben";
+                toolbarIcon=R.drawable.user_solid_full;
             } else if (item.getItemId() == R.id.nav_profile) {
                 selectedFragment = new ProfileFragment();
+                toolbarTitle="Profil";
+                toolbarIcon=R.drawable.user_solid_full;
             }
 
             if (selectedFragment != null) {
-                loadFragment(selectedFragment);
+                loadFragment(selectedFragment,toolbarTitle,toolbarIcon);
                 return true;
             }
             return false;
@@ -93,16 +111,26 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-    private void loadFragment(Fragment fragment) {
+    private void loadFragment(Fragment fragment, String title, int icon) {
 //Fragmentmanager ist für die Verwaltung von Fragmenten innerhalb einer activity zuständig
      FragmentManager fragmentManager= getSupportFragmentManager();
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
                 fragmentTransaction.replace(R.id.fragment_container, fragment);
                 fragmentTransaction.addToBackStack(null);// um zum borherigen  fragment zurück zu navigieren
                 fragmentTransaction.commit();
+
+                updateToolbar(title,icon);
     }
 
 
+    void updateToolbar(String title, int icon) {
+        if(toolBarTitle != null) {
+            toolBarTitle.setText(title);
+        }
+        if(toolBarIcon != null) {
+            toolBarIcon.setImageResource(icon);
+        }
+    }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.toolbar_icons, menu);

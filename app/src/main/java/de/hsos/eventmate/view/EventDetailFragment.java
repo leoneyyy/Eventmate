@@ -74,8 +74,8 @@ public class EventDetailFragment extends Fragment {
 
         eventDescription = view.findViewById(R.id.description_text);
         taskList = view.findViewById(R.id.task_list);
-        //participantList = view.findViewById(R.id.);
-        //chatMessages = view.findViewById(R.id.chat_messages);
+        participantList = view.findViewById(R.id.participant_list);
+
 
         View cardLayoutDueDate = view.findViewById(R.id.dueDate);
         View cardLayoutTasksLeft = view.findViewById(R.id.tasksLeft);
@@ -99,22 +99,10 @@ initializeViewModels(eventId);
     }
 
 public void onViewCreated(View view, Bundle savedInstanceState){
-  /*  if(actionBar != null){
-        ActionBar actionBar =((MainActivity) requireActivity()).getSupportActionBar();
-        actionBar.setTitle("Event Details");
-        //zurück pfeil
-        actionBar.setDisplayHomeAsUpEnabled(true);
-    }
-
-    ImageView profileIcon = view.findViewById(R.id.profile_icon);
-    ImageView notificationIcon = view.findViewById(R.id.notification_icon);
-
-   */
-
-    if(eventId != null){
-        String eventTitle="dies ist ein Test";
-        taskAdapter.setEventTitle(eventTitle);
-//laden
+//Toolbar anpassen
+    if(getActivity() instanceof MainActivity){
+        MainActivity mainActivity = (MainActivity) getActivity();
+        mainActivity.updateToolbar("Event Details", R.drawable.notifications);
     }
 }
 
