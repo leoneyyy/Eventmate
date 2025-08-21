@@ -76,11 +76,11 @@ public class MainActivity extends AppCompatActivity {
             if (item.getItemId() == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
                 toolbarTitle="Home";
-                toolbarIcon=R.drawable.home_24px;
+                toolbarIcon=R.drawable.outline_close_24;
             } else if (item.getItemId() == R.id.nav_calender) {
                selectedFragment = new CalenderFragment();
                toolbarTitle="Kalender";
-                toolbarIcon=R.drawable.calendar_month_24px;
+                toolbarIcon=R.drawable.outline_arrow_back;
             } else if (item.getItemId() == R.id.nav_tasks) {
                 selectedFragment = new TaskFragment();
                 toolbarTitle="Aufgaben";
