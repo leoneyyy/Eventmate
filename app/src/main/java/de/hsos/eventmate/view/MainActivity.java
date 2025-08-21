@@ -2,15 +2,11 @@ package de.hsos.eventmate.view;
 
 import android.os.Bundle;
 import android.view.Menu;
-import android.view.MenuItem;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -34,7 +30,8 @@ public class MainActivity extends AppCompatActivity {
 
  GroupViewModel groupViewModel;
 
- private ImageView toolBarIcon;
+ private ImageView toolBarIconRight;
+ private ImageView toolBarIconLeft;
  private TextView toolBarTitle;
 
 
@@ -47,15 +44,17 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
-        ImageView ivProfile = findViewById(R.id.imageView);
+
 
         //Toolbar
-    toolBarIcon = findViewById(R.id.icon_right);
+    toolBarIconRight = findViewById(R.id.icon_right);
     toolBarTitle = findViewById(R.id.toolbarTitle);
+        toolBarIconLeft = findViewById(R.id.icon_left);
+
 
         if(savedInstanceState == null){
             //Lade erstes Fragment, wenn die activity gestartet wird
-            loadFragment(new HomeFragment(),"Home",R.drawable.notifications);
+            loadFragment(new HomeFragment(),"Home",R.drawable.notifications,R.drawable.icon_profile_placeholder2);
         }
 
         //Listener für Buttomnavigation Alternative zu switch-case
@@ -71,34 +70,36 @@ public class MainActivity extends AppCompatActivity {
         bottomNavigationView.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
             String toolbarTitle = "";
-            int toolbarIcon = 0;
+            int toolbarIconright = 0;
+            int toolbarIconleft = 0;
 
             if (item.getItemId() == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
                 toolbarTitle="Home";
-                toolbarIcon=R.drawable.outline_close_24;
+                toolbarIconright=R.drawable.outline_close_24;
+                toolbarIconleft=R.drawable.icon_profile_placeholder2;
             } else if (item.getItemId() == R.id.nav_calender) {
                selectedFragment = new CalenderFragment();
                toolbarTitle="Kalender";
-                toolbarIcon=R.drawable.outline_arrow_back;
+                toolbarIconright=R.drawable.outline_arrow_back;
             } else if (item.getItemId() == R.id.nav_tasks) {
                 selectedFragment = new TaskFragment();
                 toolbarTitle="Aufgaben";
-                toolbarIcon=R.drawable.user_solid_full;
+                toolbarIconright=R.drawable.user_solid_full;
             } else if (item.getItemId() == R.id.nav_profile) {
                 selectedFragment = new ProfileFragment();
                 toolbarTitle="Profil";
-                toolbarIcon=R.drawable.user_solid_full;
+                toolbarIconright=R.drawable.user_solid_full;
             }
 
             if (selectedFragment != null) {
-                loadFragment(selectedFragment,toolbarTitle,toolbarIcon);
+                loadFragment(selectedFragment,toolbarTitle,toolbarIconright, toolbarIconleft);
                 return true;
             }
             return false;
         });
 
-        ivProfile.setOnClickListener(v -> {
+        toolBarIconLeft.setOnClickListener(v -> {
 
             bottomNavigationView.setSelectedItemId(R.id.nav_profile);
         });
@@ -111,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-    private void loadFragment(Fragment fragment, String title, int icon) {
+    private void loadFragment(Fragment fragment, String title, int iconRight, int iconLeft) {
 //Fragmentmanager ist für die Verwaltung von Fragmenten innerhalb einer activity zuständig
      FragmentManager fragmentManager= getSupportFragmentManager();
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
@@ -119,17 +120,22 @@ public class MainActivity extends AppCompatActivity {
                 fragmentTransaction.addToBackStack(null);// um zum borherigen  fragment zurück zu navigieren
                 fragmentTransaction.commit();
 
-                updateToolbar(title,icon);
+                updateToolbar(title,iconRight,iconLeft);
     }
 
 
-    void updateToolbar(String title, int icon) {
+    void updateToolbar(String title, int iconRight, int iconLeft) {
         if(toolBarTitle != null) {
             toolBarTitle.setText(title);
         }
-        if(toolBarIcon != null) {
-            toolBarIcon.setImageResource(icon);
+
+        if(toolBarIconRight != null) {
+            toolBarIconRight.setImageResource(iconRight);
         }
+        if(toolBarIconLeft != null) {
+            toolBarIconLeft.setImageResource(iconLeft);
+        }
+
     }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
