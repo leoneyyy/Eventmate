@@ -49,9 +49,11 @@ dependencies {
     //implementation(libs.fragment)
     //implementation(libs.recyclerview)
     implementation(libs.firebase.crashlytics.buildtools)
-    implementation(libs.recyclerview)
-    implementation(libs.junit.junit)
-    implementation(libs.core)
+
+    //implementation(libs.junit.junit)
+
+    //implementation(libs.recyclerview)
+    //implementation(libs.core)
     implementation(libs.ext.junit)
     testImplementation(libs.junit)
     implementation("androidx.recyclerview:recyclerview:1.3.0")
@@ -71,4 +73,5 @@ dependencies {
 
     //implementaion von Json für typeconverter für Room
     implementation("com.google.code.gson:gson:2.10.1")
+
 }

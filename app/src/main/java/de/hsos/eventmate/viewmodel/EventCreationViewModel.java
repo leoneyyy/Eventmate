@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import de.hsos.eventmate.data.Repository;
@@ -131,5 +132,8 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
                 .build();
        repository.saveEvent(event);
         dismissEvent.setValue(true);
+    }
+
+    public void updateDateTime(Date time) {
     }
 }

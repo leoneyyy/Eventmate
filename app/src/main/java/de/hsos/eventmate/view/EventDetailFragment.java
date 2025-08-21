@@ -106,7 +106,7 @@ public class EventDetailFragment extends Fragment {
         // It's good practice to interact with the Activity's UI in onViewCreated
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
-            mainActivity.updateToolbar("Event Details", R.drawable.notifications);
+            mainActivity.updateToolbar("Event Details", R.drawable.notifications,R.drawable.outline_arrow_back);
         }
     }
 
