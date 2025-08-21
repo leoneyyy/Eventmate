@@ -4,9 +4,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import java.net.HttpCookie;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
@@ -105,35 +107,37 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
     //Erstellt EventObjket mit allen gesammelten daten und speichert sie in der db
 
     public void createEvent() {
-    //Überprüfung der daten und event objekt erstellen
-        if (title.getValue() == null || title.getValue().trim().isEmpty()) {
+
+        if (title.getValue() == null || title.getValue().isEmpty()) {
             error_.setValue("Titel darf nicht leer sein");
             return;
         }
-        //Man braucht erst die participants in der DB
-        /*
-        if (participants.getValue() == null || participants.getValue().isEmpty()) {
-            error_.setValue("Mindestens einen Teilnehmer muss ausgewählt werden");
-            return;
-        }*/
-        if(selectedDateTime.getValue() == null){
+
+        if (selectedDateTime == null) {
             error_.setValue("Bitte wählen sie ein Datum");
             return;
-
         }
 
         String dateTimeString = new java.text.SimpleDateFormat(
                 "yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
-                .format(selectedDateTime.getValue().getTime());
+                .format(Objects.requireNonNull(selectedDateTime.getValue()).getTime());
 
         Event event = new Event.Builder(title.getValue(), dateTimeString, location.getValue(), "Allgemein", 1)
                 .description(description.getValue())
-                .tasks(tasks.getValue())
                 .build();
-       repository.saveEvent(event);
+
+
+        repository.saveEvent(event);
         dismissEvent.setValue(true);
+
+
     }
 
     public void updateDateTime(Date time) {
+        selectedDateTime.setValue(time);
+    }
+
+    public Date getDateTime() {
+        return selectedDateTime.getValue();
     }
 }

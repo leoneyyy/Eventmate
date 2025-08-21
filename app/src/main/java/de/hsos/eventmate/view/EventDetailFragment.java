@@ -41,6 +41,7 @@ public class EventDetailFragment extends Fragment {
 
     private EventDetailViewModel eventDetailViewModel;
     private TaskAdapter taskAdapter;
+    private RecyclerView taskList;
     private Integer eventId;
 
     private final SimpleDateFormat inputSdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
