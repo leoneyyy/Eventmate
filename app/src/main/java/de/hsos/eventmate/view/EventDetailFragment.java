@@ -1,5 +1,4 @@
-// Package and imports remain the same, but you will need to import your generated binding class.
-// For a layout named "event_details_fragment.xml", the class will be EventDetailsFragmentBinding.
+
 package de.hsos.eventmate.view;
 
 import android.os.Bundle;
@@ -26,7 +25,7 @@ import java.util.Locale;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.databinding.DateTimeCardBinding;
-import de.hsos.eventmate.databinding.EventDetailsFragmentBinding; // Import the generated binding class
+import de.hsos.eventmate.databinding.EventDetailsFragmentBinding;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.EventDetailViewModel;
 import de.hsos.eventmate.viewmodel.EventDetailViewModelFactory;
@@ -34,11 +33,10 @@ import de.hsos.eventmate.viewmodel.TaskViewModel;
 
 public class EventDetailFragment extends Fragment {
 
-    // --- Best Practice: Use a constant for the argument key ---
+
     private static final String ARG_EVENT_ID = "EVENT_ID";
 
-    // --- Improvement: Use View Binding ---
-    // This replaces all your TextView, RecyclerView, etc. member variables.
+
     private EventDetailsFragmentBinding binding;
 
     private EventDetailViewModel eventDetailViewModel;
@@ -47,7 +45,7 @@ public class EventDetailFragment extends Fragment {
 
     private final SimpleDateFormat inputSdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
 
-    // --- Efficiency: Create date formatter once ---
+
     private final SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
 
     // Public no-argument constructor is still required
@@ -56,7 +54,7 @@ public class EventDetailFragment extends Fragment {
 
 
 
-    // --- Best Practice: Use a static newInstance factory method to pass arguments ---
+
     public static EventDetailFragment newInstance(int eventId) {
         EventDetailFragment fragment = new EventDetailFragment();
         Bundle args = new Bundle();
@@ -80,21 +78,21 @@ public class EventDetailFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = EventDetailsFragmentBinding.inflate(inflater, container, false);
 
-        // 2. Zustand prüfen und ViewModel initialisieren
+
         if (eventId == -1) {
             Log.e("EventDetailFragment", "Ungültige EventID erhalten.");
-            // Optional: Hier eine Fehlermeldung anzeigen oder zurücknavigieren
+
         } else {
             Log.d("EventDetailFragment", "EventID erhalten: " + eventId);
 
-            // 3. ViewModel initialisieren, BEVOR Sie sie beobachten
+
             initializeViewModel(eventId);
 
-            // 4. Dann die UI-Komponenten und Observer initialisieren
+
             setUpTaskList();
             observeViewModel();
 
-            // Initialisierung der CardViews mit den Platzhaltern
+
             initializeCardViews();
         }
 
@@ -154,14 +152,14 @@ public class EventDetailFragment extends Fragment {
                     }
                 }
 
-                // Wenn das Parsen erfolgreich war, das Datum formatieren
+
                 if (eventDate != null) {
                     dateString = sdf.format(eventDate);
                 } else {
-                    // Wenn der String null, leer oder nicht parsbar war
+
                     dateString = "Kein Datum festgelegt";
                 }
-                // ---- ENDE DES KORRIGIERTEN BEREICHS ----
+
 
                 setUpCardView(binding.dueDate, "Datum", dateString, R.drawable.calendar_month_24px);
 
