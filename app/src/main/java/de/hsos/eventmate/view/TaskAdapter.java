@@ -8,6 +8,7 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import de.hsos.eventmate.R;
@@ -18,9 +19,14 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     private List<Task> tasks;
     private String eventTitle;
 
-    public TaskAdapter(List<Task> tasks) {
+    public TaskAdapter(List<Task> tasks, String eventTitle) {
         if(tasks != null){
         this.tasks = tasks;}
+        else {
+            this.tasks = new ArrayList<>();
+
+        }
+        this.eventTitle = eventTitle;
     }
 
     public void setEventTitle(String eventTitle) {
@@ -43,6 +49,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             holder.checkBox.setChecked(task.isCompleted());
 
             }else {
+                holder.eventName.setText("Kein Event Titel");
+
 
             }
 
@@ -89,7 +97,10 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     }
     @Override
     public int getItemCount() {
-        return tasks.size();
+        if(tasks!=null){
+            return tasks.size();
+        }
+       return 0;
     }
 
     public void setTasks(List<Task> tasks) {

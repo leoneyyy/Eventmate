@@ -124,6 +124,7 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
 
         Event event = new Event.Builder(title.getValue(), dateTimeString, location.getValue(), "Allgemein", 1)
                 .description(description.getValue())
+                .tasks(tasks.getValue())
                 .build();
 
 

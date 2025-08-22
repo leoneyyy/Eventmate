@@ -140,6 +140,10 @@ public class EventDetailFragment extends Fragment {
                 binding.descriptionText.setText(event.getDescription());
                 binding.locationText.setText(event.getLocation());
 
+                if(taskAdapter!=null){
+                    taskAdapter.setEventTitle(event.getTitle());
+                }
+
                 String dateString;
                 Date eventDate = null; // Variable, um das geparste Datum zu speichern
 
@@ -181,16 +185,13 @@ public class EventDetailFragment extends Fragment {
     private void setUpTaskList() {
         // Access RecyclerView through binding object
         binding.taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
-        taskAdapter = new TaskAdapter(new ArrayList<>());
+        taskAdapter = new TaskAdapter(new ArrayList<>(),"event.getTitle()");
         binding.taskList.setAdapter(taskAdapter);
     }
 
-    // Note: This helper now takes the included layout's binding object if you are using <include> tags with binding.
-    // For simplicity, I am assuming the CardViews are directly in the fragment layout.
-    // The View parameter can be kept if you are including the layout.
+
     private void setUpCardView(DateTimeCardBinding cardBinding, String title, String subtitle, int iconResource) {
-        // This helper remains largely the same, but it's cleaner to use View Binding
-        // on the included layout itself if possible.
+
         if (cardBinding != null) {
             cardBinding.cardTitle.setText(title);
             cardBinding.cardSubtitle.setText(subtitle);

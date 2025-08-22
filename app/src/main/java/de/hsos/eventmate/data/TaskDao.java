@@ -41,6 +41,6 @@ public interface TaskDao {
     //sondern sofort den akktuellen Wert zurückliefern
     //geeignet für Berechnungen und entscheidungen, Synchron, im Repository
 
-    @Query("SELECT * FROM tasks WHERE eventId = :eventID")
-    List<Task> getTasksForEventBlocking(Integer eventID);
+    @Query("SELECT * FROM tasks WHERE eventId = :eventId")
+    List<Task> getTasksForEventBlocking(Integer eventId);
 }
