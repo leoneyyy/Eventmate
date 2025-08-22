@@ -44,7 +44,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
     private TaskViewModel taskViewModel;
 
     private RecyclerView eventList;
-    private FloatingActionButton newEventButton;
+   private FloatingActionButton newEventButton;
 
 
     private EventAdapter eventAdapter;
@@ -87,7 +87,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
 
     //observeTasks(); //hat noch nen fehler
 
-        onNewEventButtonClick();
+       onNewEventButtonClick();
 
 
         return view;
@@ -127,29 +127,8 @@ public class HomeFragment extends Fragment implements EventClickListener {
     }
 
 
-private void onNewEventButtonClick(){
-    newEventButton.setOnClickListener(v-> {
-        Log.d("HomeFragment", "Button wurde geklickt");
 
-      /*     FragmentManager fragmentManager=getParentFragmentManager();
-           FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
-           EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
-           fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
-           fragmentTransaction.addToBackStack(null);
-           fragmentTransaction.commit();
-*/
-
-        EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
-        eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
-        requireActivity().getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.fragment_container, eventCreationFragment) // Container-Layout im Activity
-                .addToBackStack(null) // ermöglicht "Zurück"-Navigation
-                .commit();
-
-    });
-
-}
+//new event button
 private void setUpEventViewModel(){
 
     AppDataBase dataBase=AppDataBase.getDatabase(requireContext());
@@ -167,10 +146,33 @@ private void setUpRecyclerView(){
 
 }
 
+    private void onNewEventButtonClick(){
+        newEventButton.setOnClickListener(v-> {
+            Log.d("HomeFragment", "Button wurde geklickt");
+
+            FragmentManager fragmentManager=getParentFragmentManager();
+            FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
+            EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+            fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
+            fragmentTransaction.addToBackStack(null);
+            fragmentTransaction.commit();
+
+
+      /*  EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+        eventCreationFragment.show(getParentFragmentManager(), "EventCreationFragment");
+        requireActivity().getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, eventCreationFragment) // Container-Layout im Activity
+                .addToBackStack(null) // ermöglicht "Zurück"-Navigation
+                .commit();
+*/
+        });
+
+    }
 private void setUpViews(View view){
 
     eventList=view.findViewById(R.id.eventList);
-    newEventButton=view.findViewById(R.id.floatingActionButton);
+   newEventButton=view.findViewById(R.id.floatingActionButton);
 }
 
 }

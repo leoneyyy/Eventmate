@@ -1,8 +1,11 @@
 package de.hsos.eventmate.view;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -13,6 +16,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.viewmodel.ChatViewModel;
@@ -34,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
  private ImageView toolBarIconRight;
  private ImageView toolBarIconLeft;
  private TextView toolBarTitle;
+ private FloatingActionButton newEventButton;
 
 
 
@@ -42,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+       setContentView(R.layout.activity_main);
 
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
 
@@ -51,11 +56,12 @@ public class MainActivity extends AppCompatActivity {
     toolBarIconRight = findViewById(R.id.icon_right);
     toolBarTitle = findViewById(R.id.toolbarTitle);
         toolBarIconLeft = findViewById(R.id.icon_left);
+        newEventButton=findViewById(R.id.floatingActionButton);
 
 
         if(savedInstanceState == null){
             //Lade erstes Fragment, wenn die activity gestartet wird
-            loadFragment(new HomeFragment(),"Home",R.drawable.notifications,R.drawable.icon_profile_placeholder2);
+            loadFragment(new HomeFragment(),"Home",0,R.drawable.icon_profile_placeholder2);
         }
 
         //Listener für Buttomnavigation Alternative zu switch-case
@@ -78,22 +84,22 @@ public class MainActivity extends AppCompatActivity {
             if (item.getItemId() == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
                 toolbarTitle="Home";
-                toolbarIconright=R.drawable.outline_close_24;
+                toolbarIconright=0;
                 toolbarIconleft=R.drawable.icon_profile_placeholder2;
             } else if (item.getItemId() == R.id.nav_calender) {
                selectedFragment = new CalenderFragment();
                toolbarTitle="Kalender";
-                toolbarIconright=R.drawable.outline_arrow_back;
+                toolbarIconright=0;
                 toolbarIconleft=0;
             } else if (item.getItemId() == R.id.nav_tasks) {
                 selectedFragment = new TaskFragment();
                 toolbarTitle="Aufgaben";
-                toolbarIconright=R.drawable.user_solid_full;
+                toolbarIconright=0;
                 toolbarIconleft=0;
             } else if (item.getItemId() == R.id.nav_profile) {
                 selectedFragment = new ProfileFragment();
                 toolbarTitle="Profil";
-                toolbarIconright=R.drawable.user_solid_full;
+                toolbarIconright=0;
                 toolbarIconleft=0;
             }
 
@@ -107,7 +113,6 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-
     }
 
 
@@ -115,7 +120,8 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-    private void loadFragment(Fragment fragment, String title, int iconRight, int iconLeft) {
+
+                         private void loadFragment(Fragment fragment, String title, int iconRight, int iconLeft) {
 //Fragmentmanager ist für die Verwaltung von Fragmenten innerhalb einer activity zuständig
      FragmentManager fragmentManager= getSupportFragmentManager();
                 FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
@@ -155,4 +161,22 @@ public class MainActivity extends AppCompatActivity {
     public void setUpNavigation(){
 
     }
+/*
+    private void onNewEventButtonClick(){
+        newEventButton.setOnClickListener(v-> {
+            Log.d("HomeFragment", "Button wurde geklickt");
+
+            FragmentManager fragmentManager=getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
+            EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
+            fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
+            fragmentTransaction.addToBackStack(null);
+            fragmentTransaction.commit();
+
+
+
+        });
+
+    }
+*/
 }

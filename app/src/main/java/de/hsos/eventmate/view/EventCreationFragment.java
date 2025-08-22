@@ -17,6 +17,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import de.hsos.eventmate.R;
@@ -31,7 +32,7 @@ import java.util.Date;
  * Fragment for creating a new event.
  * This fragment handles user input and communicates with the ViewModel.
  */
-public class EventCreationFragment extends DialogFragment {
+public class EventCreationFragment extends Fragment {
 
     private EventCreationViewModel eventCreationViewModel;
     private EventViewModel eventViewModel;
@@ -69,16 +70,22 @@ public class EventCreationFragment extends DialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         // It's good practice to interact with the Activity's UI in onViewCreated
+
+    }
+
+    public void onResume(){
+
+        super.onResume();
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
             mainActivity.updateToolbar("Event erstellen", 0,R.drawable.outline_close_24);
             mainActivity.setToolBarLeftIcon(v -> {
                 getParentFragmentManager().popBackStack();
                 mainActivity.updateToolbar("Home", 0,R.drawable.icon_profile_placeholder2);
+
             });
         }
     }
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -228,6 +235,10 @@ public class EventCreationFragment extends DialogFragment {
 
         // Die Logik für die Erstellung wird nun komplett in der ViewModel ausgeführt.
         eventCreationViewModel.createEvent();
-        dismiss(); //die logik dafür eig in das viewmodel
+    if(getParentFragmentManager().getBackStackEntryCount()>0){
+        getParentFragmentManager().popBackStack();
+    }
+
+        //dismiss(); //die logik dafür eig in das viewmodel
     }
 }

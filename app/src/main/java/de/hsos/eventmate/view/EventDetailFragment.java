@@ -110,7 +110,7 @@ public class EventDetailFragment extends Fragment {
             mainActivity.updateToolbar("Event Details", R.drawable.more,R.drawable.outline_arrow_back);
             mainActivity.setToolBarLeftIcon(v -> {
 getParentFragmentManager().popBackStack();
-                mainActivity.updateToolbar("Home", R.drawable.notifications,R.drawable.icon_profile_placeholder2);
+                mainActivity.updateToolbar("Home",0,R.drawable.icon_profile_placeholder2);
             });
             //Logik onClickListener für rechtes icon
         }
