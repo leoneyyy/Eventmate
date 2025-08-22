@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -113,7 +114,30 @@ getParentFragmentManager().popBackStack();
                 mainActivity.updateToolbar("Home",0,R.drawable.icon_profile_placeholder2);
             });
             //Logik onClickListener für rechtes icon
+            mainActivity.setToolBarRightIcon(v -> {
+                PopupMenu popupMenu = new PopupMenu(this.getContext(), v);
+                popupMenu.getMenuInflater().inflate(R.menu.event_options_menu, popupMenu.getMenu());
+
+                popupMenu.setOnMenuItemClickListener(item -> {
+                    int id=item.getItemId();
+                    if(id==R.id.action_edit_event){
+                        //Edit event
+                        return true;
+                    }else if(id==R.id.action_delete_event){
+                        //Delete event
+
+                        return true;
+                    }
+
+                    return false;
+                });
+popupMenu.show();
+            });
+
         }
+    }
+
+    private void deleteEvent() {
     }
 
     // --- Housekeeping: Clean up the binding reference to prevent memory leaks ---

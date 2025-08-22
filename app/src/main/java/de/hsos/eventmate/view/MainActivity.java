@@ -1,11 +1,8 @@
 package de.hsos.eventmate.view;
 
 import android.os.Bundle;
-import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -80,6 +77,7 @@ public class MainActivity extends AppCompatActivity {
             int toolbarIconright = 0;
             int toolbarIconleft = 0;
             View.OnClickListener leftIconClickListener = null;
+            View.OnClickListener rightIconClickListener = null;
 
             if (item.getItemId() == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
@@ -106,6 +104,7 @@ public class MainActivity extends AppCompatActivity {
             if (selectedFragment != null) {
                 loadFragment(selectedFragment,toolbarTitle,toolbarIconright, toolbarIconleft);
                 setToolBarLeftIcon(leftIconClickListener);
+                setToolBarRightIcon(rightIconClickListener);
                 return true;
             }
             return false;
@@ -137,6 +136,11 @@ public class MainActivity extends AppCompatActivity {
             toolBarIconLeft.setOnClickListener(leftIconClickListener);
         }
     }
+    void setToolBarRightIcon(View.OnClickListener rightIconClickListener) {
+        if(toolBarIconRight != null) {
+            toolBarIconRight.setOnClickListener(rightIconClickListener);
+        }
+    }
 
     void updateToolbar(String title, int iconRight, int iconLeft) {
         if(toolBarTitle != null) {
@@ -153,7 +157,7 @@ public class MainActivity extends AppCompatActivity {
     }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.toolbar_icons, menu);
+        getMenuInflater().inflate(R.menu.event_options_menu, menu);
         return true;
 
     }

@@ -84,6 +84,7 @@ public class EventCreationFragment extends Fragment {
                 mainActivity.updateToolbar("Home", 0,R.drawable.icon_profile_placeholder2);
 
             });
+
         }
     }
     @Override

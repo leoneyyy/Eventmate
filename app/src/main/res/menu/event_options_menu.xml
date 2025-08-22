@@ -3,14 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/nav_calender"
+        android:id="@+id/action_edit_event"
         android:icon="@drawable/calendar_month_24px"
-        android:title="Kalender"
+        android:title="Event bearbeiten"
         app:showAsAction="always"/>
     <item
-        android:id="@+id/nav_notifications"
+        android:id="@+id/action_delete_event"
         android:icon="@drawable/notifications"
-        android:title="notifications"
+        android:title="Event löschen"
         app:showAsAction="always" />
 
 </menu>
