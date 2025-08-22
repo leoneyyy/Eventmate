@@ -2,6 +2,7 @@ package de.hsos.eventmate.view;
 
 import android.os.Bundle;
 import android.view.Menu;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -72,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
             String toolbarTitle = "";
             int toolbarIconright = 0;
             int toolbarIconleft = 0;
+            View.OnClickListener leftIconClickListener = null;
 
             if (item.getItemId() == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
@@ -82,27 +84,28 @@ public class MainActivity extends AppCompatActivity {
                selectedFragment = new CalenderFragment();
                toolbarTitle="Kalender";
                 toolbarIconright=R.drawable.outline_arrow_back;
+                toolbarIconleft=0;
             } else if (item.getItemId() == R.id.nav_tasks) {
                 selectedFragment = new TaskFragment();
                 toolbarTitle="Aufgaben";
                 toolbarIconright=R.drawable.user_solid_full;
+                toolbarIconleft=0;
             } else if (item.getItemId() == R.id.nav_profile) {
                 selectedFragment = new ProfileFragment();
                 toolbarTitle="Profil";
                 toolbarIconright=R.drawable.user_solid_full;
+                toolbarIconleft=0;
             }
 
             if (selectedFragment != null) {
                 loadFragment(selectedFragment,toolbarTitle,toolbarIconright, toolbarIconleft);
+                setToolBarLeftIcon(leftIconClickListener);
                 return true;
             }
             return false;
         });
 
-        toolBarIconLeft.setOnClickListener(v -> {
 
-            bottomNavigationView.setSelectedItemId(R.id.nav_profile);
-        });
 
 
     }
@@ -123,6 +126,11 @@ public class MainActivity extends AppCompatActivity {
                 updateToolbar(title,iconRight,iconLeft);
     }
 
+    void setToolBarLeftIcon(View.OnClickListener leftIconClickListener) {
+        if(toolBarIconLeft != null) {
+            toolBarIconLeft.setOnClickListener(leftIconClickListener);
+        }
+    }
 
     void updateToolbar(String title, int iconRight, int iconLeft) {
         if(toolBarTitle != null) {

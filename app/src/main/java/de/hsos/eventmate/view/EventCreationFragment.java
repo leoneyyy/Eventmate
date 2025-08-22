@@ -14,6 +14,8 @@ import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
@@ -64,6 +66,19 @@ public class EventCreationFragment extends DialogFragment {
         // Required empty public constructor
     }
 
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        // It's good practice to interact with the Activity's UI in onViewCreated
+        if (getActivity() instanceof MainActivity) {
+            MainActivity mainActivity = (MainActivity) getActivity();
+            mainActivity.updateToolbar("Event erstellen", 0,R.drawable.outline_close_24);
+            mainActivity.setToolBarLeftIcon(v -> {
+                getParentFragmentManager().popBackStack();
+                mainActivity.updateToolbar("Home", 0,R.drawable.icon_profile_placeholder2);
+            });
+        }
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -96,7 +111,7 @@ public class EventCreationFragment extends DialogFragment {
         addParticipantButton = view.findViewById(R.id.addParticipantButton);
         addTaskButton = view.findViewById(R.id.addTaskButton);
         saveButton = view.findViewById(R.id.save_button);
-        closeButton = view.findViewById(R.id.closeButton);
+
 
         resultTextViewDate = view.findViewById(R.id.resultTextViewDate);
         resultTextViewTime = view.findViewById(R.id.resultTextViewTime);
@@ -106,7 +121,7 @@ public class EventCreationFragment extends DialogFragment {
 
         datePickerButton.setOnClickListener(v -> showDatePickerDialog());
         timePickerButton.setOnClickListener(v -> showTimePickerDialog());
-        closeButton.setOnClickListener(v -> dismiss());
+
         saveButton.setOnClickListener(v -> saveEvent());
         addParticipantButton.setOnClickListener(v -> addParticipantToList());
         addTaskButton.setOnClickListener(v -> addTaskToList());
