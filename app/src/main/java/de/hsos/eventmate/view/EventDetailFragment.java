@@ -1,6 +1,7 @@
 
 package de.hsos.eventmate.view;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -127,6 +128,7 @@ getParentFragmentManager().popBackStack();
                         return true;
                     }else if(id==R.id.action_delete_event){
                         //Delete event
+                        deleteEventWithConfirmation();
 
                         return true;
                     }
@@ -139,7 +141,20 @@ popupMenu.show();
         }
     }
 
-    private void deleteEvent() {
+    private void deleteEventWithConfirmation() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Event löschen")
+                .setMessage("Soll das Event wirklich gelöscht werden?")
+                .setPositiveButton("Ja", (dialog, which) -> {
+                    // Lösche das Event
+                    eventDetailViewModel.deleteEvent(eventId);
+                    getParentFragmentManager().popBackStack();
+                })
+                .setNegativeButton("Nein", (dialog, which) -> {
+                    dialog.dismiss();
+                })
+                .show();
+
     }
 
     // --- Housekeeping: Clean up the binding reference to prevent memory leaks ---

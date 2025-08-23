@@ -93,8 +93,9 @@ this.eventClickListener=eventClickListener;
           holder.eventTitelTextView.setText(event.getTitle());
             holder.subtitelTextView.setText(event.getDateTime().toString());
 
-            holder.progressTextView.setText(String.valueOf(event.getProgress()));
-            holder.progressBar.setProgress(event.getProgress());
+            holder.progressTextView.setText((event.getProgress())+"%");
+            //holder.progressBar.setProgress(event.getProgress());
+            holder.progressBar.setProgress(30);
 
             holder.membersLayout.removeAllViews();
             List<String> avatarUrls = event.getMemberAvatarUrls();

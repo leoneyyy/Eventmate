@@ -38,6 +38,10 @@ void updateEvent(Event event);
 @Delete
 void deleteEvent(Event event);
 
+
+@Query("DELETE FROM events WHERE eventId = :eventId")
+void deleteEvent(Integer eventId);
+
     @Query("SELECT * FROM events WHERE dateTime LIKE :selectedDate || '%'")
     List<Event> getEventsForDate(String selectedDate);
 
@@ -46,4 +50,7 @@ Event getEventByIdBlocking(Integer eventID);
 
     @Query("SELECT * FROM events WHERE eventId = :eventId LIMIT 1")
     Event getEventByIdSync(Integer eventId);
+
+
+
 }

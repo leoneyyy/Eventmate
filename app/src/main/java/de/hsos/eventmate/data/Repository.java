@@ -99,6 +99,9 @@ public static synchronized Repository getInstance(Context context){
     public void deleteEvent(Event event){
     executorService.execute(() -> eventDao.deleteEvent(event));
     }
+    public void deleteEvent(Integer eventId){
+        executorService.execute(() -> eventDao.deleteEvent(eventId));
+    }
 
 
     public Future<Boolean> addParticipantToEvent(Integer eventId, Integer userId) {

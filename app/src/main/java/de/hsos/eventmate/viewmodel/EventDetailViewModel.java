@@ -4,26 +4,24 @@ import android.app.Application;
 
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
-import de.hsos.eventmate.model.User;
 
 
 public class EventDetailViewModel extends AndroidViewModel {
     private final Repository repository;
     private final LiveData<Event> event;
     private final LiveData<List<Task>> eventTasks;
+    private MediatorLiveData<Integer>progressPercentage = new MediatorLiveData<>();
 
     private final ExecutorService executorService;
 
@@ -39,8 +37,28 @@ public class EventDetailViewModel extends AndroidViewModel {
         event = repository.getEventById(eventId);
         eventTasks = repository.getAllTasks(eventId);
 
+        progressPercentage.addSource(eventTasks,tasks->calculateProgressInPercentage(tasks));
 
 
+
+    }
+
+    private void calculateProgressInPercentage(List<Task> tasks)  {
+    if(tasks!=null||!tasks.isEmpty()) {
+        int totalTasks = tasks.size();
+        int completedTasks = 0;
+        for (Task task : tasks) {
+            if (task.isCompleted()) {
+                completedTasks++;
+            }
+        }
+        int progressPercentageValue =(int) ((completedTasks/(double)totalTasks) * 100) ;
+        progressPercentage.postValue(progressPercentageValue);
+
+    }
+    }
+    public LiveData<Integer> getProgressPercentage() {
+        return progressPercentage;
     }
 
     /*
@@ -96,6 +114,15 @@ public void addParticipant(int userId, int eventId){
     }
     public LiveData<String> getParticipantStatusMessage() {
         return participantStatusMessage;
+
+    }
+
+    //Eventuell in EventViewModel verlagern
+    public void deleteEvent(Integer eventId) {
+        repository.deleteEvent(eventId);
+
+        //Logik um änderung der UI mitzuteilen
+
 
     }
 }

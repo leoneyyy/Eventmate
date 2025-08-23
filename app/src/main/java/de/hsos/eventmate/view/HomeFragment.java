@@ -36,7 +36,6 @@ import de.hsos.eventmate.viewmodel.TaskViewModel;
  * Home Fragment zeigt eine Liste der anstehenden Events an: Es ermöglicht dem Benutzer
  * die Events zu sehen und ein neues Event zu erstellen
  * */
-
 /*Lisa*/
 public class HomeFragment extends Fragment implements EventClickListener {
 
