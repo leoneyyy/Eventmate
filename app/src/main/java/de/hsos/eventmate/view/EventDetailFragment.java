@@ -211,7 +211,7 @@ popupMenu.show();
     private void setUpTaskList() {
         // Access RecyclerView through binding object
         binding.taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
-        taskAdapter = new TaskAdapter(new ArrayList<>(),"event.getTitle()");
+        taskAdapter = new TaskAdapter(new ArrayList<>(),"ㅤ");
         binding.taskList.setAdapter(taskAdapter);
     }
 
