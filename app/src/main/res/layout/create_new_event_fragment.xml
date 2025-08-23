@@ -272,18 +272,22 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/assignmentTypeGroup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:layout_marginBottom="20dp">
+                    android:layout_marginBottom="20dp"
+                    app:singleSelection="true">
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/zufällig"
+                        android:id="@+id/random"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:layout_weight="1"
-                        android:text="zufällig">
+                        android:text="zufaellig"
+                        android:checkable="true"
+                        android:checked="true">
 
                     </com.google.android.material.button.MaterialButton>
 
@@ -293,6 +297,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:layout_weight="1"
+                        android:checkable="true"
                         android:text="Selbstauswahl">
 
                     </com.google.android.material.button.MaterialButton>
@@ -304,6 +309,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:layout_weight="1"
+                        android:checkable="true"
                         android:text="zuteilen">
 
                     </com.google.android.material.button.MaterialButton>

@@ -19,6 +19,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButtonToggleGroup;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -52,6 +54,7 @@ public class EventDetailFragment extends Fragment {
 
 
     private final SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
+
 
     // Public no-argument constructor is still required
     public EventDetailFragment() {
@@ -99,6 +102,7 @@ public class EventDetailFragment extends Fragment {
 
 
             initializeCardViews();
+
         }
 
         // Die Root-View zurückgeben

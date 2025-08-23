@@ -4,11 +4,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import java.net.HttpCookie;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
@@ -26,7 +26,10 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
  private final MutableLiveData<String> error_ = new MutableLiveData<>();//Schreibbare Version
     private final MutableLiveData<Boolean> dismissEvent = new MutableLiveData<>();
 
+private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
+
  public final LiveData<String>error=error_; //Nur lesbare Version
+
 
 
 
@@ -117,12 +120,40 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
             error_.setValue("Bitte wählen sie ein Datum");
             return;
         }
+        //Zuweisung der Aufgaben
+        String finalAssignmentType = assignmentType.getValue();
+        if(finalAssignmentType==null|| finalAssignmentType.isEmpty()){
+            finalAssignmentType="random"; //Default Wert
+        }
+        List<Task> tasksToAssign=tasks.getValue();
+        List<User> participantsToAssign=participants.getValue();
+        if(finalAssignmentType.equals("random")) {
+            if (tasksToAssign != null &&participantsToAssign!=null||!participants.getValue().isEmpty()) {
+                Random random = new Random();
+                for(Task task:tasksToAssign){
+
+                    Integer assignedUser = participantsToAssign.get(random.nextInt(participantsToAssign.size())).getUserId();
+                   task.setAssignedToUserId(assignedUser);
+                }
+            }
+
+        } else if (finalAssignmentType.equals("SelfSelection")) {
+            if (tasksToAssign != null ) {
+                for(Task task:tasksToAssign){
+                    task.setAssignedToUserId(null);//noch nicht zugewiesen (erst im nachhinein)
+                }
+            }
+
+        } else if (finalAssignmentType.equals("assign")) {
+
+            
+        }
 
         String dateTimeString = new java.text.SimpleDateFormat(
                 "yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
                 .format(Objects.requireNonNull(selectedDateTime.getValue()).getTime());
 
-        Event event = new Event.Builder(title.getValue(), dateTimeString, location.getValue(), "Allgemein", 1)
+        Event event = new Event.Builder(title.getValue(), dateTimeString, location.getValue(), finalAssignmentType, 1)
                 .description(description.getValue())
                 .tasks(tasks.getValue())
                 .build();
@@ -130,6 +161,7 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
 
         repository.saveEvent(event);
         dismissEvent.setValue(true);
+        //Erflogsmeldung nach erstellung
 
 
     }
@@ -140,5 +172,19 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
 
     public Date getDateTime() {
         return selectedDateTime.getValue();
+    }
+
+    public void updateAssignmentType(String assignmentType) {
+        this.assignmentType.setValue(assignmentType);
+    }
+
+    private void clearData() {
+        title.setValue(null);
+        description.setValue(null);
+        location.setValue(null);
+        selectedDateTime.setValue(null);
+        participants.setValue(null);
+        tasks.setValue(null);
+        assignmentType.setValue(null);
     }
 }

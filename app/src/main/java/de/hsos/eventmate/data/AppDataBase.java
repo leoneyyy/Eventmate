@@ -18,6 +18,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import android.app.Application;
 import android.content.Context;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 
 @Database(
         entities = {
@@ -34,13 +37,19 @@ import android.content.Context;
 public abstract class AppDataBase extends RoomDatabase {
 
     private static volatile AppDataBase INSTANCE;
-
+    private static final int NUMBER_OF_THREADS = 4;
+    static final ExecutorService databaseWriteExecutor =
+            Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
 
     abstract UserDao userDao();
+
     abstract EventDao eventDao();
+
     abstract GroupDao groupDao();
+
     abstract TaskDao taskDao();
+
     abstract MessageDao messageDao();
 
     //Erstellt und gibt die Singleton-Instanz der Datenbank zurück
@@ -52,17 +61,10 @@ public abstract class AppDataBase extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(
                                     context.getApplicationContext(),
                                     AppDataBase.class,
-                                    "event_database"  // Name der Datenbank
+                                    "event_database"
                             )
-                            // Optional: Erlaubt Main Thread Queries (nur für Testing!)
-                            // .allowMainThreadQueries()
-
-                            // Optional: Fallback to destructive migration (Daten gehen verloren!)
                             .fallbackToDestructiveMigration()
-
-                            // Optional: Pre-populate Database
-                            // .addCallback(roomDatabaseCallback)
-
+                            .addCallback(roomDatabaseCallback) // Hinzufügen des Callbacks
                             .build();
                 }
             }
@@ -70,25 +72,43 @@ public abstract class AppDataBase extends RoomDatabase {
         return INSTANCE;
     }
 
-    // Optional: Database Callback für Initialisierung
     private static RoomDatabase.Callback roomDatabaseCallback = new RoomDatabase.Callback() {
         @Override
         public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
-            // Hier könntest du Initial-Daten einfügen
-            // z.B. Standard-User, Test-Daten etc.
+            // Der Code, der die Fehler verursacht hat, muss hier eingefügt werden.
+            databaseWriteExecutor.execute(() -> {
+                UserDao userDao = INSTANCE.userDao();
+
+                // Reserviere den ersten Nutzer mit der festen ID 1
+                User me = new User.Builder("Ich", "ich@example.com")
+                        .userId(1)
+                        .build();
+                userDao.insertUser(me);
+
+                // Vorgeferigte User für die Tests
+                User user2 = new User.Builder("Joseph", "joseph@example.com").build();
+                User user3 = new User.Builder("Max", "max@example.com").build();
+                User user4 = new User.Builder("Julia", "julia@example.com").build();
+                User user5 = new User.Builder("Peter", "peter@example.com").build();
+                User user6 = new User.Builder("Anna", "anna@example.com").build();
+
+
+                userDao.insertUser(user2);
+                userDao.insertUser(user3);
+                userDao.insertUser(user4);
+                userDao.insertUser(user5);
+                userDao.insertUser(user6);
+            });
         }
 
         @Override
         public void onOpen(@NonNull SupportSQLiteDatabase db) {
             super.onOpen(db);
-            // Wird jedes Mal ausgeführt, wenn DB geöffnet wird
         }
     };
 
-    // Optional: Database zerstören (für Testing)
     public static void destroyInstance() {
         INSTANCE = null;
     }
-
 }

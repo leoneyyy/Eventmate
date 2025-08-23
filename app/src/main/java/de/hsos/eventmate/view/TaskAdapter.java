@@ -51,7 +51,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             holder.checkBox.setChecked(task.isCompleted());
 //            holder.day.setText(task.getDay());
 //            holder.time.setText(task.getTime());
-//            holder.assignedTo.setText("Zugewiesen an: " + task.getAssignedTo());
+//       holder.assignedTo.setText("Zugewiesen an: " + task.getAssignedTo());
 //            holder.colorCode.setBackgroundColor(task.getColorCode());
 
             }else {
@@ -98,7 +98,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 //            day = itemView.findViewById(R.id.day);
 //            time = itemView.findViewById(R.id.time);
 //            colorCode = itemView.findViewById(R.id.colorCode);
-//            assignedTo = itemView.findViewById(R.id.assignedTo);
+        //  assignedTo = itemView.findViewById(R.id.assignedTo);
 
         }
     }

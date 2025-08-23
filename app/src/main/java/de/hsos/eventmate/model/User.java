@@ -32,6 +32,13 @@ public class User {
     boolean notificationsEnabled;
     boolean calendarSyncEnabled;
 
+    public User() {
+
+    }
+
+
+
+/*
     public User(int userId, String username, String email) {
         this.userId = userId;
         this.username = username;
@@ -42,9 +49,74 @@ public class User {
         this.darkModeEnabled = false; // Default value
         this.notificationsEnabled = true; // Default value
         this.calendarSyncEnabled = false; // Default value
-    }
+    }*/
 
     public User(String trim) {
+    }
+    private User(Builder builder){
+        this.username = builder.username;
+        this.email = builder.email;
+        this.profilePictureUrl = builder.profilePictureUrl;
+        this.friendIds = builder.friendIds;
+        this.groupIds = builder.groupIds;
+        this.darkModeEnabled = builder.darkModeEnabled;
+        this.notificationsEnabled = builder.notificationsEnabled;
+        this.calendarSyncEnabled = builder.calendarSyncEnabled;
+
+    }
+
+    public static class Builder{
+
+        private String username;
+        private String email;
+
+        //Optional
+        private String profilePictureUrl;
+        private List<Integer> friendIds;
+        private List<Integer> groupIds;
+        private boolean darkModeEnabled;
+        private boolean notificationsEnabled;
+        private boolean calendarSyncEnabled;
+        private int userId;
+
+        public Builder(String username, String email) {
+            this.username = username;
+            this.email = email;
+        }
+        public Builder userId(int id) {
+            this.userId = id;
+            return this;
+        }
+        public Builder profilePictureUrl(String profilePictureUrl) {
+            this.profilePictureUrl = profilePictureUrl;
+            return this;
+        }
+        public Builder friendIds(List<Integer> friendIds) {
+            this.friendIds = friendIds;
+            return this;
+        }
+        public Builder groupIds(List<Integer> groupIds) {
+            this.groupIds = groupIds;
+            return this;
+        }
+        public Builder darkModeEnabled(boolean darkModeEnabled) {
+            this.darkModeEnabled = darkModeEnabled;
+            return this;
+        }
+        public Builder notificationsEnabled(boolean notificationsEnabled) {
+            this.notificationsEnabled = notificationsEnabled;
+            return this;
+        }
+        public Builder calendarSyncEnabled(boolean calendarSyncEnabled) {
+            this.calendarSyncEnabled = calendarSyncEnabled;
+            return this;
+        }
+        public User build() {
+            return new User(this);
+        }
+
+
+
     }
 
     // Getter

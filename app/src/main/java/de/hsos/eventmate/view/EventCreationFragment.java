@@ -7,19 +7,19 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.TimePicker;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.google.android.material.button.MaterialButtonToggleGroup;
+
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.viewmodel.EventCreationViewModel;
@@ -53,6 +53,7 @@ public class EventCreationFragment extends Fragment {
 
     private TextView resultTextViewDate;
     private TextView resultTextViewTime;
+    private MaterialButtonToggleGroup assignmentTypeGroup;
 
 
 
@@ -124,6 +125,8 @@ public class EventCreationFragment extends Fragment {
         resultTextViewDate = view.findViewById(R.id.resultTextViewDate);
         resultTextViewTime = view.findViewById(R.id.resultTextViewTime);
 
+        assignmentTypeGroup = view.findViewById(R.id.assignmentTypeGroup);
+
         // Observers for live data from the ViewModel
         observeViewModel();
 
@@ -133,6 +136,24 @@ public class EventCreationFragment extends Fragment {
         saveButton.setOnClickListener(v -> saveEvent());
         addParticipantButton.setOnClickListener(v -> addParticipantToList());
         addTaskButton.setOnClickListener(v -> addTaskToList());
+       assignmentTypeGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+           if (isChecked) {
+             String assignmentType="";
+             if (checkedId == R.id.random) {
+                 assignmentType = "random";
+             } else if (checkedId == R.id.assign) {
+                 assignmentType = "assign";
+             } else if(checkedId == R.id.selfSelection) {
+                 assignmentType = "SelfSelection";
+
+             }
+             else {
+                //
+             }
+             eventCreationViewModel.updateAssignmentType(assignmentType);
+
+           }
+       });
 
         return view;
     }
