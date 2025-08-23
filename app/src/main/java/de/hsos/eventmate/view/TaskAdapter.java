@@ -44,12 +44,16 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         if(tasks!=null&&position<tasks.size()) {
             Task task = tasks.get(position);
             if(eventTitle!=null && !eventTitle.isEmpty()){
-            holder.eventName.setText(eventTitle);
-            holder.taskDescription.setText(task.getDescription());
+            holder.titleTextView.setText(eventTitle);
+            holder.descriptionTextView.setText(task.getDescription());
             holder.checkBox.setChecked(task.isCompleted());
+//            holder.day.setText(task.getDay());
+//            holder.time.setText(task.getTime());
+//            holder.assignedTo.setText("Zugewiesen an: " + task.getAssignedTo());
+//            holder.colorCode.setBackgroundColor(task.getColorCode());
 
             }else {
-                holder.eventName.setText("Kein Event Titel");
+                holder.titleTextView.setText("Kein Event Titel");
 
 
             }
@@ -62,36 +66,37 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     class TaskViewHolder extends RecyclerView.ViewHolder {
 
        public CheckBox checkBox;
-       TextView eventName;
+       TextView titleTextView;
 
-       TextView taskDescription;
+       TextView descriptionTextView;
 
-       TextView day;
-
-       TextView time;
-
-       View colorCode;
-
-       TextView assignedTo;
+//       TextView day;
+//
+//       TextView time;
+//
+//       View colorCode;
+//
+//       TextView assignedTo;
 
 
 
 
         public TaskViewHolder(View itemView) {
             super(itemView);
-
             intializeTask();
+
         }
 
 
         private void intializeTask(){
-            checkBox = itemView.findViewById(R.id.checkBox);
-            eventName = itemView.findViewById(R.id.assignedEventName);
-            taskDescription = itemView.findViewById(R.id.task_description);
-            day = itemView.findViewById(R.id.day);
-            time = itemView.findViewById(R.id.time);
-            colorCode = itemView.findViewById(R.id.colorCode);
-            assignedTo = itemView.findViewById(R.id.assignedTo);
+            checkBox = itemView.findViewById(R.id.task_checkbox);
+
+            titleTextView = itemView.findViewById(R.id.task_title_textview);
+            descriptionTextView = itemView.findViewById(R.id.task_description_textview);
+//            day = itemView.findViewById(R.id.day);
+//            time = itemView.findViewById(R.id.time);
+//            colorCode = itemView.findViewById(R.id.colorCode);
+//            assignedTo = itemView.findViewById(R.id.assignedTo);
 
         }
     }

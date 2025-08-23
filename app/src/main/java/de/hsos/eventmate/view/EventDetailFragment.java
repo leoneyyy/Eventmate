@@ -22,12 +22,14 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.databinding.DateTimeCardBinding;
 import de.hsos.eventmate.databinding.EventDetailsFragmentBinding;
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.viewmodel.EventDetailViewModel;
 import de.hsos.eventmate.viewmodel.EventDetailViewModelFactory;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
@@ -169,46 +171,41 @@ popupMenu.show();
                 binding.descriptionText.setText(event.getDescription());
                 binding.locationText.setText(event.getLocation());
 
-                if(taskAdapter!=null){
-                    taskAdapter.setEventTitle(event.getTitle());
-                }
-
                 String dateString;
-                Date eventDate = null; // Variable, um das geparste Datum zu speichern
-
-                // Prüfen, ob der String nicht null oder leer ist
+                Date eventDate = null;
                 if (event.getDateTime() != null && !event.getDateTime().isEmpty()) {
                     try {
-                        // Parsen des Strings in ein Date-Objekt
                         eventDate = inputSdf.parse(event.getDateTime());
                     } catch (ParseException e) {
                         Log.e("EventDetailFragment", "Datum-String konnte nicht geparst werden: " + event.getDateTime(), e);
                     }
                 }
 
-
                 if (eventDate != null) {
                     dateString = sdf.format(eventDate);
                 } else {
-
                     dateString = "Kein Datum festgelegt";
                 }
 
-
                 setUpCardView(binding.dueDate, "Datum", dateString, R.drawable.calendar_month_24px);
 
-                String tasksLeftText = event.getTasks().size() + " Aufgaben";
+                // 1. Hole die Tasks aus dem Event-Objekt
+                List<Task> tasks = event.getTasks(); // Annahme: event.getTasks() gibt List<Task> zurück
+
+                // 2. Aktualisiere die CardView mit der korrekten Anzahl
+                String tasksLeftText = tasks.size() + " Aufgaben";
                 setUpCardView(binding.tasksLeft, "Aufgaben", tasksLeftText, R.drawable.assignment);
+
+                // 3. (***DIE WICHTIGE ÄNDERUNG***)
+                //    Gib dieselbe Liste direkt an den TaskAdapter weiter
+                if (taskAdapter != null) {
+                    Log.d("EventDetailFragment", "Adapter wird aktualisiert mit: " + tasks.size() + " Tasks.");
+                    taskAdapter.setTasks(tasks);
+                }
             }
         });
 
-        // Task list observer
-        eventDetailViewModel.getEventTasks().observe(getViewLifecycleOwner(), tasks -> {
-            if (tasks != null) {
-                Log.d("EventDetailFragment", "Tasks geladen: " + tasks.size());
-                taskAdapter.setTasks(tasks);
-            }
-        });
+
     }
 
     private void setUpTaskList() {
