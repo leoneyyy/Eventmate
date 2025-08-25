@@ -49,7 +49,6 @@ public class EventCreationFragment extends Fragment {
     private Button timePickerButton;
     private Button addParticipantButton;
     private Button addTaskButton;
-    private Button closeButton;
 
     private TextView resultTextViewDate;
     private TextView resultTextViewTime;
@@ -80,9 +79,11 @@ public class EventCreationFragment extends Fragment {
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
             mainActivity.updateToolbar("Event erstellen", 0,R.drawable.outline_close_24);
+            mainActivity.showFab(false);
             mainActivity.setToolBarLeftIcon(v -> {
                 getParentFragmentManager().popBackStack();
                 mainActivity.updateToolbar("Home", 0,R.drawable.icon_profile_placeholder2);
+                mainActivity.showFab(true);
 
             });
 
@@ -108,24 +109,8 @@ public class EventCreationFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.create_new_event_fragment, container, false);
+initalizeViews(view);
 
-        titleInput = view.findViewById(R.id.titleInput);
-        descriptionInput = view.findViewById(R.id.descriptionInput);
-        locationInput = view.findViewById(R.id.locationInput);
-        participantInput = view.findViewById(R.id.participantInput);
-        taskInput = view.findViewById(R.id.taskInput);
-
-        datePickerButton = view.findViewById(R.id.datePickerButton);
-        timePickerButton = view.findViewById(R.id.timePickerButton);
-        addParticipantButton = view.findViewById(R.id.addParticipantButton);
-        addTaskButton = view.findViewById(R.id.addTaskButton);
-        saveButton = view.findViewById(R.id.save_button);
-
-
-        resultTextViewDate = view.findViewById(R.id.resultTextViewDate);
-        resultTextViewTime = view.findViewById(R.id.resultTextViewTime);
-
-        assignmentTypeGroup = view.findViewById(R.id.assignmentTypeGroup);
 
         // Observers for live data from the ViewModel
         observeViewModel();
@@ -158,7 +143,28 @@ public class EventCreationFragment extends Fragment {
         return view;
     }
 
-    private void showDatePickerDialog() {
+    private void initalizeViews(View view) {
+
+        titleInput = view.findViewById(R.id.titleInput);
+        descriptionInput = view.findViewById(R.id.descriptionInput);
+        locationInput = view.findViewById(R.id.locationInput);
+        participantInput = view.findViewById(R.id.participantInput);
+        taskInput = view.findViewById(R.id.taskInput);
+
+        datePickerButton = view.findViewById(R.id.datePickerButton);
+        timePickerButton = view.findViewById(R.id.timePickerButton);
+        addParticipantButton = view.findViewById(R.id.addParticipantButton);
+        addTaskButton = view.findViewById(R.id.addTaskButton);
+        saveButton = view.findViewById(R.id.save_button);
+
+
+        resultTextViewDate = view.findViewById(R.id.resultTextViewDate);
+        resultTextViewTime = view.findViewById(R.id.resultTextViewTime);
+
+        assignmentTypeGroup = view.findViewById(R.id.assignmentTypeGroup);
+    }
+
+    void showDatePickerDialog() {
         final Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);
         int month = calendar.get(Calendar.MONTH);
@@ -180,7 +186,7 @@ public class EventCreationFragment extends Fragment {
         datePickerDialog.show();
     }
 
-    private void showTimePickerDialog() {
+    void showTimePickerDialog() {
         final Calendar calendar = Calendar.getInstance();
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
         int minute = calendar.get(Calendar.MINUTE);

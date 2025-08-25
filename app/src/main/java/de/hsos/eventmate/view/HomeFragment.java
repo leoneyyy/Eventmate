@@ -86,7 +86,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
 
     //observeTasks(); //hat noch nen fehler
 
-       onNewEventButtonClick();
+       //onNewEventButtonClick();
 
 
         return view;
@@ -144,7 +144,7 @@ private void setUpRecyclerView(){
     eventList.setAdapter(eventAdapter);
 
 }
-
+/*
     private void onNewEventButtonClick(){
         newEventButton.setOnClickListener(v-> {
             Log.d("HomeFragment", "Button wurde geklickt");
@@ -164,10 +164,10 @@ private void setUpRecyclerView(){
                 .replace(R.id.fragment_container, eventCreationFragment) // Container-Layout im Activity
                 .addToBackStack(null) // ermöglicht "Zurück"-Navigation
                 .commit();
-*/
-        });
 
-    }
+        });//hier auch auskommenteren
+
+    }*/
 private void setUpViews(View view){
 
     eventList=view.findViewById(R.id.eventList);

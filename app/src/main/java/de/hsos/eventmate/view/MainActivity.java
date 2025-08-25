@@ -1,6 +1,7 @@
 package de.hsos.eventmate.view;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.View;
 import android.widget.ImageView;
@@ -84,21 +85,25 @@ public class MainActivity extends AppCompatActivity {
                 toolbarTitle="Home";
                 toolbarIconright=0;
                 toolbarIconleft=R.drawable.icon_profile_placeholder2;
+                showFab(true);
             } else if (item.getItemId() == R.id.nav_calender) {
                selectedFragment = new CalenderFragment();
                toolbarTitle="Kalender";
                 toolbarIconright=0;
                 toolbarIconleft=0;
+               showFab(true);
             } else if (item.getItemId() == R.id.nav_tasks) {
                 selectedFragment = new TaskFragment();
                 toolbarTitle="Aufgaben";
                 toolbarIconright=0;
                 toolbarIconleft=0;
+                showFab(true);
             } else if (item.getItemId() == R.id.nav_profile) {
                 selectedFragment = new ProfileFragment();
                 toolbarTitle="Profil";
                 toolbarIconright=0;
                 toolbarIconleft=0;
+              showFab(false);
             }
 
             if (selectedFragment != null) {
@@ -109,7 +114,7 @@ public class MainActivity extends AppCompatActivity {
             }
             return false;
         });
-
+        onNewEventButtonClick();
 
 
     }
@@ -162,25 +167,45 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    public void showFab(boolean show) {
+        if (newEventButton != null) {
+            newEventButton.setVisibility(show ? View.VISIBLE : View.GONE);
+        }
+    }
+
+
     public void setUpNavigation(){
 
     }
-/*
+
     private void onNewEventButtonClick(){
         newEventButton.setOnClickListener(v-> {
-            Log.d("HomeFragment", "Button wurde geklickt");
+            Log.d("MainActivity", "Button wurde geklickt");
+            Fragment currentFragment=getSupportFragmentManager().findFragmentById(R.id.fragment_container);
 
-            FragmentManager fragmentManager=getSupportFragmentManager();
-            FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
-            EventCreationFragment eventCreationFragment=new EventCreationFragment(eventViewModel);
-            fragmentTransaction.replace(R.id.fragment_container,eventCreationFragment);
-            fragmentTransaction.addToBackStack(null);
-            fragmentTransaction.commit();
+            if(currentFragment instanceof TaskFragment) {
 
+                FragmentManager fragmentManager = getSupportFragmentManager();
+                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+               TaskCreationFragment taskCreationFragment = new TaskCreationFragment(taskViewModel);
+                fragmentTransaction.replace(R.id.fragment_container, taskCreationFragment);
+                fragmentTransaction.addToBackStack(null);
+                fragmentTransaction.commit();
 
+            }
+            else{
+
+                FragmentManager fragmentManager = getSupportFragmentManager();
+                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                EventCreationFragment eventCreationFragment = new EventCreationFragment(eventViewModel);
+                fragmentTransaction.replace(R.id.fragment_container, eventCreationFragment);
+                fragmentTransaction.addToBackStack(null);
+                fragmentTransaction.commit();
+
+            }
 
         });
 
     }
-*/
+
 }

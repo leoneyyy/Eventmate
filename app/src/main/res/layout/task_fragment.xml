@@ -10,6 +10,7 @@
 
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/taskList"
         android:layout_width="409dp"
         android:layout_height="889dp"
         tools:layout_editor_absoluteX="1dp"

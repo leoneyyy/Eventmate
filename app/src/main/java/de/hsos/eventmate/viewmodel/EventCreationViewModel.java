@@ -120,9 +120,9 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
             error_.setValue("Bitte wählen sie ein Datum");
             return;
         }
-        //Zuweisung der Aufgaben
+     //Zuweisung der Aufgaben
         String finalAssignmentType = assignmentType.getValue();
-        if(finalAssignmentType==null|| finalAssignmentType.isEmpty()){
+       /* if(finalAssignmentType==null|| finalAssignmentType.isEmpty()){
             finalAssignmentType="random"; //Default Wert
         }
         List<Task> tasksToAssign=tasks.getValue();
@@ -148,7 +148,7 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
             
         }
-
+*/
         String dateTimeString = new java.text.SimpleDateFormat(
                 "yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
                 .format(Objects.requireNonNull(selectedDateTime.getValue()).getTime());
