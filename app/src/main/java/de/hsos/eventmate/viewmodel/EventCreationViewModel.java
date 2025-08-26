@@ -82,6 +82,11 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
     //Wird von EventCreationFragment aufgerufen
     public void addTask(String task) {
+
+        if (task == null || task.trim().isEmpty()) {
+            return;
+        }
+
         List<Task> currentTasks = tasks.getValue();
         if (currentTasks != null&& !task.trim().isEmpty()) {
             currentTasks.add(new Task(task.trim()));
@@ -95,6 +100,9 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
     }
 
     public void addParticipant(String participant) {
+        if (participant == null || participant.trim().isEmpty()) {
+            return;
+        }
         List<User> currentParticipants = participants.getValue();
         if (currentParticipants != null&& !participant.trim().isEmpty()) {
             currentParticipants.add(new User(participant.trim()));
@@ -116,11 +124,26 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
             return;
         }
 
-        if (selectedDateTime == null) {
+        if (selectedDateTime == null || selectedDateTime.getValue() == null) {
             error_.setValue("Bitte wählen sie ein Datum");
             return;
         }
-     //Zuweisung der Aufgaben
+
+        if (location.getValue() == null || location.getValue().isEmpty()) {
+            error_.setValue("Ort darf nicht leer sein");
+            return;
+        }
+
+        if (description.getValue() == null || description.getValue().isEmpty()) {
+            error_.setValue("Beschreibung darf nicht leer sein");
+            return;
+        }
+        if (assignmentType.getValue() == null || assignmentType.getValue().isEmpty()) {
+            error_.setValue("Bitte wählen sie eine Zuweisungsart");
+            return;
+        }
+
+        //Zuweisung der Aufgaben
         String finalAssignmentType = assignmentType.getValue();
        /* if(finalAssignmentType==null|| finalAssignmentType.isEmpty()){
             finalAssignmentType="random"; //Default Wert
@@ -157,8 +180,11 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
                 .description(description.getValue())
                 .tasks(tasks.getValue())
                 .build();
-
-
+        if (repository == null) {
+            error_.setValue("Fehler beim Erstellen des Events");
+            return;
+        }
+        Log.d("TEST", "saveEvent wird aufgerufen");
         repository.saveEvent(event);
         dismissEvent.setValue(true);
         //Erflogsmeldung nach erstellung

@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.testImplementation
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -15,6 +17,14 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true // Wichtig für einige Android-Klassen
+    }
+
+
+
+
 
     viewBinding{
         enable = true
@@ -44,6 +54,18 @@ dependencies {
     implementation(libs.room.common.jvm)
     implementation(libs.room.runtime)
     implementation(libs.adapters)
+    testImplementation("junit:junit:4.13.2")
+// Mockito Kern
+    testImplementation("org.mockito:mockito-core:5.12.0")
+// Für das Mocken von finalen Klassen/Kotlin (wenn dein Repository in Kotlin ist)
+    testImplementation("org.mockito:mockito-inline:5.2.0")
+// Absolute Pflicht für LiveData und ViewModel Tests
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+// Wenn du Koroutinen verwendest
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.1")
+
+
+
 
     implementation("com.google.code.gson:gson:2.10.1")
     //implementation(libs.fragment)
