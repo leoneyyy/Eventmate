@@ -61,17 +61,7 @@ public Task(){}
         isCompleted = completed;
     }
 
-    public Integer assignToUser(Integer userId) {
-        this.assignedToUserId = userId;
-        return this.assignedToUserId;
-    }
-    public boolean markAsCompleted() {
-        this.isCompleted = true;
-        return true;
-    }
-    public String updateDescription(String newDescription) {
-        this.description = newDescription;
-        return this.description;
-    }
+
+
 
 }

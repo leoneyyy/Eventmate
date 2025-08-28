@@ -10,12 +10,10 @@ import androidx.room.TypeConverters;
 import de.hsos.eventmate.model.Converters;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.User;
-import de.hsos.eventmate.model.Group;
 import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.Message;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-import android.app.Application;
 import android.content.Context;
 
 import java.util.concurrent.ExecutorService;
@@ -26,11 +24,11 @@ import java.util.concurrent.Executors;
         entities = {
                 User.class,
                 Event.class,
-                Group.class,
+                //Group.class,
                 Task.class,
                 Message.class
         },
-        version = 4,
+        version = 5,
         exportSchema = false
 )
 @TypeConverters({Converters.class}) // Hier können weitere TypeConverter hinzugefügt werden
@@ -46,7 +44,6 @@ public abstract class AppDataBase extends RoomDatabase {
 
     abstract EventDao eventDao();
 
-    abstract GroupDao groupDao();
 
     abstract TaskDao taskDao();
 

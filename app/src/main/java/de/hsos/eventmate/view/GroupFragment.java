@@ -7,19 +7,14 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.PopupMenu;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.google.android.material.button.MaterialButtonToggleGroup;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -31,13 +26,13 @@ import java.util.Locale;
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.databinding.DateTimeCardBinding;
 import de.hsos.eventmate.databinding.EventDetailsFragmentBinding;
-import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
-import de.hsos.eventmate.viewmodel.EventDetailViewModel;
-import de.hsos.eventmate.viewmodel.EventDetailViewModelFactory;
-import de.hsos.eventmate.viewmodel.TaskViewModel;
+import de.hsos.eventmate.view.task.OnTaskUpdateListener;
+import de.hsos.eventmate.view.task.TaskAdapter;
+import de.hsos.eventmate.viewmodel.GroupViewModel;
+import de.hsos.eventmate.viewmodel.GroupViewModelFactory;
 
-public class EventDetailFragment extends Fragment {
+public class GroupFragment extends Fragment implements OnTaskUpdateListener {
 
 
     private static final String ARG_EVENT_ID = "EVENT_ID";
@@ -45,7 +40,7 @@ public class EventDetailFragment extends Fragment {
 
     private EventDetailsFragmentBinding binding;
 
-    private EventDetailViewModel eventDetailViewModel;
+    private GroupViewModel eventDetailViewModel;
     private TaskAdapter taskAdapter;
     private RecyclerView taskList;
     private Integer eventId;
@@ -57,14 +52,14 @@ public class EventDetailFragment extends Fragment {
 
 
     // Public no-argument constructor is still required
-    public EventDetailFragment() {
+    public GroupFragment() {
     }
 
 
 
 
-    public static EventDetailFragment newInstance(int eventId) {
-        EventDetailFragment fragment = new EventDetailFragment();
+    public static GroupFragment newInstance(int eventId) {
+        GroupFragment fragment = new GroupFragment();
         Bundle args = new Bundle();
         args.putInt(ARG_EVENT_ID, eventId);
         fragment.setArguments(args);
@@ -169,8 +164,8 @@ popupMenu.show();
     }
 
     private void initializeViewModel(Integer eventId) {
-        EventDetailViewModelFactory factory = new EventDetailViewModelFactory(eventId, requireActivity().getApplication());
-        eventDetailViewModel = new ViewModelProvider(this, factory).get(EventDetailViewModel.class);
+        GroupViewModelFactory factory = new GroupViewModelFactory(eventId, requireActivity().getApplication());
+        eventDetailViewModel = new ViewModelProvider(this, factory).get(GroupViewModel.class);
     }
 
     // No need to pass views anymore, as they are accessible via the binding object
@@ -223,6 +218,15 @@ popupMenu.show();
                 }
             }
         });
+        eventDetailViewModel.getProgressPercentage().observe(getViewLifecycleOwner(), percentage -> {
+            if (percentage != null) {
+                // Die ProgressBar auf den neuen Wert setzen
+                binding.progressBar.setProgress(percentage);
+
+
+               binding.progressHeading.setText(percentage + "%");
+            }
+        });
 
 
     }
@@ -242,5 +246,11 @@ popupMenu.show();
             cardBinding.cardSubtitle.setText(subtitle);
             cardBinding.cardIcon.setImageResource(iconResource);
         }
+    }
+
+    @Override
+    public void onTaskCompletedChanged(Task task) {
+
+        eventDetailViewModel.updateTask(task);
     }
 }

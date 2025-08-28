@@ -3,51 +3,127 @@ package de.hsos.eventmate.viewmodel;
 import android.app.Application;
 
 import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
+import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
-import de.hsos.eventmate.model.Group;
-import de.hsos.eventmate.model.Message;
+import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.model.Task;
+
 
 public class GroupViewModel extends AndroidViewModel {
+    private final Repository repository;
+    private final LiveData<Event> event;
+    private final LiveData<List<Task>> eventTasks;
+    private MediatorLiveData<Integer>progressPercentage = new MediatorLiveData<>();
 
-    Repository repository;
+    private final ExecutorService executorService;
 
-    MutableLiveData<List<Group>> userGroups;
+    private final MutableLiveData<String> participantStatusMessage = new MutableLiveData<>();
 
-    public GroupViewModel(Application application) {
-        super(application);
-    }
-/*
-   public void loadGroupsForUser(String userId) {
-        // Load groups for the given user ID
-        userGroups = (MutableLiveData<List<Group>>) repository.getGroupsForUser(userId);
-    }
+    public GroupViewModel(Application application, Integer eventId)  {
+    super(application);
+       AppDataBase appDataBase = AppDataBase.getDatabase(application);
+       repository = new Repository(appDataBase);
+        this.executorService= Executors.newSingleThreadExecutor();
 
-    public void createGroup(Group group) {
-        // Create a new group
-        repository.insertGroup(group);
-    }
+        //Lade Event mit Tasks
+        event = repository.getEventById(eventId);
+        eventTasks = repository.getAllTasks(eventId);
 
-    public void updateGroup(Group group) {
-        // Update an existing group
-        repository.updateGroup(group);
-    }
+        progressPercentage.addSource(eventTasks,tasks->calculateProgressInPercentage(tasks));
 
-    public void deleteGroup(Group group) {
-        // Delete a group
-        repository.deleteGroup(group);
+
+
     }
 
-    public void addMemberToGroup(String groupId, String userId) {
-        // Add a member to the group
-        repository.addMemberToGroup(groupId, userId);
-    }
-    public void removeMemberFromGroup(String groupId, String userId) {
-        // Remove a member from the group
-        repository.removeMemberFromGroup(groupId, userId);
-    }*/
+    private void calculateProgressInPercentage(List<Task> tasks)  {
+    if(tasks!=null||!tasks.isEmpty()) {
+        int totalTasks = tasks.size();
+        int completedTasks = 0;
+        for (Task task : tasks) {
+            if (task.isCompleted()) {
+                completedTasks++;
+            }
+        }
+        int progressPercentageValue =(int) ((completedTasks/(double)totalTasks) * 100) ;
+        progressPercentage.postValue(progressPercentageValue);
 
+    }
+    }
+    public LiveData<Integer> getProgressPercentage() {
+        return progressPercentage;
+    }
+
+    /*
+public void addParticipant(int userId, int eventId){
+    Future<Boolean> future = repository.addParticipantToEvent(userId, eventId);
+    executorService.execute(() -> {
+        try {
+            boolean success = future.get();
+            if (success) {
+                Event currentEvent = repository.getEvent(eventId);
+                if (currentEvent != null) {
+                   List<Integer> participants = currentEvent.getParticipantIds();
+                  if (participants == null) {
+                      participants = new ArrayList<>();
+                  }
+                  User newParticipant = repository.getUserById(userId);
+                  if (newParticipant!=null && !participants.contains(userId)) {
+                      participants.add(newParticipant.getUserId());
+                      currentEvent.setParticipantIds(participants);
+                      repository.saveEvent(currentEvent);
+                      event.postValue(currentEvent);
+                  }
+                }
+                participantStatusMessage.postValue("Teilnahme erfolgreich hinzugefügt");
+            } else {
+                participantStatusMessage.postValue("Fehler beim Hinzufügen der Teilnehmer");
+            }
+        } catch (Exception e) {
+            participantStatusMessage.postValue("Fehler aufgetreten: " + e.getMessage());
+        }
+    });
+}
+
+*/
+    public void removeParticipantFromEvent(int userId, int eventId) {
+        repository.removeParticipantFromEvent(userId, eventId);
+    }
+
+    //Beobachtet Änderungen am Event in der DB, wird über LiveData direkt an die Benutzeroberfläche übergeben
+    public LiveData<Event> getEvent() {
+        return event;
+
+
+    }
+
+    public LiveData<List<Task>> getEventTasks() {
+        return eventTasks;
+    }
+    public void updateTask(Task task) {
+        repository.saveTask(task);
+    }
+    public void deleteTask(Task task) {
+        repository.deleteTask(task);
+    }
+    public LiveData<String> getParticipantStatusMessage() {
+        return participantStatusMessage;
+
+    }
+
+    //Eventuell in EventViewModel verlagern
+    public void deleteEvent(Integer eventId) {
+        repository.deleteEvent(eventId);
+
+        //Logik um änderung der UI mitzuteilen
+
+
+    }
 }

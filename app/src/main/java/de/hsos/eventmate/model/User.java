@@ -144,15 +144,15 @@ public class User {
         return groupIds;
     }
 
-    public boolean isDarkModeEnabled() {
+    public boolean getDarkModeEnabled() {
         return darkModeEnabled;
     }
 
-    public boolean isNotificationsEnabled() {
+    public boolean getNotificationsEnabled() {
         return notificationsEnabled;
     }
 
-    public boolean isCalendarSyncEnabled() {
+    public boolean getCalendarSyncEnabled() {
         return calendarSyncEnabled;
     }
 
@@ -194,20 +194,8 @@ public class User {
     }
 
     // Business Methods
-    public void updateProfile(String username, String email, String profilePictureUrl) {
-        this.username = username;
-        this.email = email;
-        this.profilePictureUrl = profilePictureUrl;
-    }
 
 
-    public void toggleDarkMode() { this.darkModeEnabled = !this.darkModeEnabled; }
-    public void toggleNotifications() { this.notificationsEnabled = !this.notificationsEnabled; }
-    public void toggleCalendarSync() { this.calendarSyncEnabled = !this.calendarSyncEnabled; }
-    public void addFriend(Integer friendId) { if(friendIds != null) friendIds.add(friendId); }
-    public void removeFriend(Integer friendId) { if(friendIds != null) friendIds.remove(friendId); }
-    public void addGroup(Integer groupId) { if(groupIds != null) groupIds.add(groupId); }
-    public void removeGroup(Integer groupId) { if(groupIds != null) groupIds.remove(groupId); }
 
 }
 

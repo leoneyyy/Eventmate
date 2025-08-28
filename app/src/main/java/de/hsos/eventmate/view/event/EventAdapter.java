@@ -1,4 +1,4 @@
-package de.hsos.eventmate.view;
+package de.hsos.eventmate.view.event;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -8,16 +8,15 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import com.bumptech.glide.Glide;
 
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.Collections;
 import java.util.List;
 
-import de.hdodenhof.circleimageview.CircleImageView;
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.viewmodel.GroupViewModel;
 
 /**
  *To use a RecyclerView, you need to create an adapter and define the ViewHolder.
@@ -30,6 +29,9 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     private List<Event> events;
 
     private EventClickListener eventClickListener;
+    private GroupViewModel eventDetailViewModel;
+
+
 
 
     public EventAdapter(List<Event> events, EventClickListener eventClickListener) {
@@ -64,6 +66,7 @@ this.eventClickListener=eventClickListener;
 
 
 
+
         public EventViewHolder(View itemView)   {
             super(itemView);
 
@@ -93,11 +96,14 @@ this.eventClickListener=eventClickListener;
           holder.eventTitelTextView.setText(event.getTitle());
             holder.subtitelTextView.setText(event.getDateTime().toString());
 
-            holder.progressTextView.setText((event.getProgress())+"%");
-            //holder.progressBar.setProgress(event.getProgress());
-            holder.progressBar.setProgress(30);
+           // int progress = event.getProgress();
+           // int progress = eventDetailViewModel.getProgressPercentage().getValue();
+            //holder.progressTextView.setText(progress+"%");
 
-            holder.membersLayout.removeAllViews();
+            //holder.progressBar.setProgress(event.getProgress());
+            //holder.progressBar.setProgress(progress);
+
+            /*holder.membersLayout.removeAllViews();
             List<String> avatarUrls = event.getMemberAvatarUrls();
             int maxAvatars = Math.min(avatarUrls.size(), 3);
 
@@ -130,7 +136,7 @@ this.eventClickListener=eventClickListener;
                 holder.moreMembersTextView.setVisibility(View.VISIBLE);
             } else {
                 holder.moreMembersTextView.setVisibility(View.GONE);
-            }
+            }*/
 
 
             holder.viewDetailsButton.setOnClickListener(v -> {

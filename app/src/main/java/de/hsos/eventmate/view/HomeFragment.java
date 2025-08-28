@@ -5,12 +5,10 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
-import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,15 +16,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Supplier;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.view.event.EventAdapter;
+import de.hsos.eventmate.view.event.EventClickListener;
+import de.hsos.eventmate.view.task.TaskAdapter;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
@@ -116,7 +113,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
         int selectedEventId = event.getEventId();
         FragmentManager fragmentManager=getParentFragmentManager();
         FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
-      EventDetailFragment eventDetailFragment= EventDetailFragment.newInstance(selectedEventId);
+      GroupFragment eventDetailFragment= GroupFragment.newInstance(selectedEventId);
 
         Log.d("HomeFragment", "onDetailsButtonClick: "+event.getEventId());
        fragmentTransaction.replace(R.id.fragment_container,eventDetailFragment);

@@ -104,18 +104,7 @@ public class Event {
         this.colorCode = builder.colorCode;
         this.tasks = builder.tasks;
     }
-        /*
-    public Event( String title, String dateTime, String location, String assignmentType, int creatorId) {
-        this.title = title;
-        this.dateTime = dateTime;
-        this.location = location;
-        this.assignmentType = assignmentType;
-        this.creatorId = creatorId; // Default value, should be set later
-        this.participantIds =new ArrayList<>(); // Initialize with null or an empty list if preferred
-        this.description = ""; // Default empty description
-        this.tags = new ArrayList<>(); // Initialize with null or an empty list if preferred
-        this.colorCode = "#FFFFFF"; // Default color code, can be changed later
-    }*/
+
 
 
 

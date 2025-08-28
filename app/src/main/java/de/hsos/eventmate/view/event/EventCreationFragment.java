@@ -1,4 +1,4 @@
-package de.hsos.eventmate.view;
+package de.hsos.eventmate.view.event;
 
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
@@ -22,6 +22,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.data.Repository;
+import de.hsos.eventmate.view.MainActivity;
 import de.hsos.eventmate.viewmodel.EventCreationViewModel;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 
@@ -164,7 +165,7 @@ initalizeViews(view);
         assignmentTypeGroup = view.findViewById(R.id.assignmentTypeGroup);
     }
 
-    void showDatePickerDialog() {
+    public void showDatePickerDialog() {
         final Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);
         int month = calendar.get(Calendar.MONTH);
@@ -186,7 +187,7 @@ initalizeViews(view);
         datePickerDialog.show();
     }
 
-    void showTimePickerDialog() {
+    public void showTimePickerDialog() {
         final Calendar calendar = Calendar.getInstance();
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
         int minute = calendar.get(Calendar.MINUTE);

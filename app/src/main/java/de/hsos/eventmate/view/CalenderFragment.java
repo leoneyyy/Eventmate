@@ -1,6 +1,5 @@
 package de.hsos.eventmate.view;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -26,6 +25,8 @@ import java.util.Locale;
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.view.event.EventAdapter;
+import de.hsos.eventmate.view.event.EventClickListener;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 

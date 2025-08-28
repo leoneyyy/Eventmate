@@ -17,9 +17,11 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import de.hsos.eventmate.R;
+import de.hsos.eventmate.view.event.EventCreationFragment;
+import de.hsos.eventmate.view.task.TaskCreationFragment;
+import de.hsos.eventmate.view.task.TaskFragment;
 import de.hsos.eventmate.viewmodel.ChatViewModel;
 import de.hsos.eventmate.viewmodel.EventViewModel;
-import de.hsos.eventmate.viewmodel.GroupViewModel;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
 import de.hsos.eventmate.viewmodel.UserViewModel;
 
@@ -31,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
 
  ChatViewModel chatViewModel;
 
- GroupViewModel groupViewModel;
+ //GroupViewModel groupViewModel;
 
  private ImageView toolBarIconRight;
  private ImageView toolBarIconLeft;
@@ -136,18 +138,18 @@ public class MainActivity extends AppCompatActivity {
                 updateToolbar(title,iconRight,iconLeft);
     }
 
-    void setToolBarLeftIcon(View.OnClickListener leftIconClickListener) {
+  public void setToolBarLeftIcon(View.OnClickListener leftIconClickListener) {
         if(toolBarIconLeft != null) {
             toolBarIconLeft.setOnClickListener(leftIconClickListener);
         }
     }
-    void setToolBarRightIcon(View.OnClickListener rightIconClickListener) {
+  public  void setToolBarRightIcon(View.OnClickListener rightIconClickListener) {
         if(toolBarIconRight != null) {
             toolBarIconRight.setOnClickListener(rightIconClickListener);
         }
     }
 
-    void updateToolbar(String title, int iconRight, int iconLeft) {
+   public void updateToolbar(String title, int iconRight, int iconLeft) {
         if(toolBarTitle != null) {
             toolBarTitle.setText(title);
         }

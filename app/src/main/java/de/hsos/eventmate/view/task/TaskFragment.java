@@ -1,4 +1,4 @@
-package de.hsos.eventmate.view;
+package de.hsos.eventmate.view.task;
 /*Lisa*/
 import android.os.Bundle;
 import android.util.Log;

@@ -1,4 +1,4 @@
-package de.hsos.eventmate.view;
+package de.hsos.eventmate.view.task;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -6,12 +6,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
 import de.hsos.eventmate.R;
+import de.hsos.eventmate.view.MainActivity;
+import de.hsos.eventmate.view.event.EventCreationFragment;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
 
 public class TaskCreationFragment extends Fragment {

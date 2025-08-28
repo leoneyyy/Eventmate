@@ -10,13 +10,11 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import de.hsos.eventmate.model.Event;
-import de.hsos.eventmate.model.Group;
 import de.hsos.eventmate.model.Message;
 import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.User;
@@ -26,7 +24,7 @@ public class Repository {
 
     private final UserDao userDao;
     private final EventDao eventDao;
-    private final GroupDao groupDao;
+
     private final TaskDao taskDao;
     private final MessageDao messageDao;
     private static Repository instance;
@@ -36,7 +34,7 @@ public class Repository {
     public Repository(AppDataBase appDataBase){
         userDao = appDataBase.userDao();
         eventDao = appDataBase.eventDao();
-        groupDao = appDataBase.groupDao();
+    
         taskDao = appDataBase.taskDao();
         messageDao = appDataBase.messageDao();
 
@@ -147,7 +145,7 @@ public static synchronized Repository getInstance(Context context){
 
 
     // Group-spezifische Methoden
-    LiveData<List<Group>> getAllGroups(){
+  /*  LiveData<List<Group>> getAllGroups(){
         return null;
     }
     LiveData<List<Group>> getGroupsForUser(int userId){
@@ -160,7 +158,7 @@ public static synchronized Repository getInstance(Context context){
 
     }
     public void deleteGroup(Group group){}
-
+*/
     // Task-spezifische Methoden (Lisa)
     //Alle Tasks eines Events
    public LiveData<List<Task>> getAllTasks(Integer eventId){

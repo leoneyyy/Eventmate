@@ -1,4 +1,4 @@
-package de.hsos.eventmate.view;
+package de.hsos.eventmate.view.task;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +17,7 @@ import de.hsos.eventmate.model.Task;
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
     private List<Task> tasks;
+    private OnTaskUpdateListener listener;
     private String eventTitle;
 
     public TaskAdapter(List<Task> tasks, String eventTitle) {
@@ -87,6 +88,14 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             super(itemView);
             intializeTask();
 
+            checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                int position = getBindingAdapterPosition();
+                Task currentTask = tasks.get(position);
+                currentTask.setCompleted(isChecked);
+                listener.onTaskCompletedChanged(currentTask);
+
+
+        });
         }
 
 

@@ -1,4 +1,4 @@
-package de.hsos.eventmate.view;
+package de.hsos.eventmate.view.event;
 
 import de.hsos.eventmate.model.Event;
 
