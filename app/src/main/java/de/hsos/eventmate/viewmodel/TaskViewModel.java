@@ -11,22 +11,26 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import de.hsos.eventmate.data.AppDataBase;
+import de.hsos.eventmate.data.ITaskRepository;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
 
 public class TaskViewModel extends AndroidViewModel {
-   private Repository repository;
+ //  private Repository repository;
+    private ITaskRepository taskRepository;
    private LiveData<List<Task>> eventTasks;
    private Integer eventID;
    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
-    public TaskViewModel(Application application, Integer eventID) {
+    public TaskViewModel(Application application, Integer eventID, ITaskRepository repository) {
      super(application);
      this.eventID = eventID;
-     AppDataBase database = AppDataBase.getDatabase(application);
-     repository = new Repository(database);
-     eventTasks = repository.getAllTasks(eventID);
+     this.taskRepository = repository;
+
+    // AppDataBase database = AppDataBase.getDatabase(application);
+    // repository = new Repository(database);
+     eventTasks = taskRepository.getAllTasks(eventID);
 
     }
     public LiveData<List<Task>> getEventTasks() {
@@ -37,24 +41,27 @@ public class TaskViewModel extends AndroidViewModel {
     public void createTask( String description){
 
      Task task = new Task(this.eventID, description);
-     repository.saveTask(task);
+     taskRepository.saveTask(task);
 
 
     }
 
     public void deleteTask(Task task){
-     repository.deleteTask(task);
+     taskRepository.deleteTask(task);
     }
 
     public void markTaskCompleted(Task task) {
      task.setCompleted(true);
-     repository.saveTask(task);
+     taskRepository.saveTask(task);
     }
    public  void assignTask(Task task, Integer userID){
      task.setAssignedToUserId(userID);
-     repository.saveTask(task);
+     taskRepository.saveTask(task);
+   }
+   public void updateTask(Task task){
+        taskRepository.saveTask(task);
    }
     public void distributeTaskRandomly(Integer eventID) {
-     repository.distributeTaskRandomly(eventID);
+    // taskRepository.distributeTaskRandomly(eventID);
     }
 }

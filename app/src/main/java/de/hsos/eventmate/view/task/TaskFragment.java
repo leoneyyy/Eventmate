@@ -59,7 +59,16 @@ public class TaskFragment extends Fragment {
         taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
         taskAdapter = new TaskAdapter(new ArrayList<>(),"Deine Aufgabenㅤ");
         taskList.setAdapter(taskAdapter);
+
+        taskAdapter.setOnTaskUpdateListener(task -> {
+            taskViewModel.markTaskCompleted(task);
+        });
+
+        // Beobachten, wenn sich die DB-Daten ändern
+
     }
+
+
 
    /* private void observeTasksForUser() {
         taskViewModel.getCombinedTasks().observe(getViewLifecycleOwner(), combindedTasks -> {

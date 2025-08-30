@@ -123,12 +123,12 @@ bindData(holder,position);
             holder.eventTitelTextView.setText(event.getTitle());
             holder.subtitelTextView.setText(event.getDateTime().toString());
 
-            // int progress = event.getProgress();
-            // int progress = eventDetailViewModel.getProgressPercentage().getValue();
-            //holder.progressTextView.setText(progress+"%");
+            int progress = event.getProgress();
 
-            //holder.progressBar.setProgress(event.getProgress());
-            //holder.progressBar.setProgress(progress);
+            holder.progressTextView.setText(progress+"%");
+
+
+            holder.progressBar.setProgress(progress);
 
             /*holder.membersLayout.removeAllViews();
             List<String> avatarUrls = event.getMemberAvatarUrls();

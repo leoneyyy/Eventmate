@@ -8,7 +8,7 @@ import androidx.room.Ignore;
 public class Task {
 
     @androidx.room.PrimaryKey(autoGenerate = true)
-   public int taskId;
+   public Integer taskId;
     public Integer eventId;
     String description;
 
@@ -34,9 +34,10 @@ public Task(){}
         this.isCompleted = false;
     }
 
-    public int getTaskId() {
+    public Integer getTaskId() {
         return taskId;
     }
+
     public Integer getEventId() {
         return eventId;
     }

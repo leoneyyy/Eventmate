@@ -31,6 +31,8 @@ import de.hsos.eventmate.view.task.OnTaskUpdateListener;
 import de.hsos.eventmate.view.task.TaskAdapter;
 import de.hsos.eventmate.viewmodel.GroupViewModel;
 import de.hsos.eventmate.viewmodel.GroupViewModelFactory;
+import de.hsos.eventmate.viewmodel.TaskViewModel;
+import de.hsos.eventmate.viewmodel.TaskViewModelFactory;
 
 public class GroupFragment extends Fragment implements OnTaskUpdateListener {
 
@@ -40,10 +42,11 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
 
     private EventDetailsFragmentBinding binding;
 
-    private GroupViewModel eventDetailViewModel;
+    private GroupViewModel groupViewModel;
     private TaskAdapter taskAdapter;
     private RecyclerView taskList;
     private Integer eventId;
+    private TaskViewModel taskViewModel;
 
     private final SimpleDateFormat inputSdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
 
@@ -153,7 +156,7 @@ popupMenu.show();
                 .setMessage("Soll das Event wirklich gelöscht werden?")
                 .setPositiveButton("Ja", (dialog, which) -> {
                     // Lösche das Event
-                    eventDetailViewModel.deleteEvent(eventId);
+                    groupViewModel.deleteEvent(eventId);
                     getParentFragmentManager().popBackStack();
                 })
                 .setNegativeButton("Nein", (dialog, which) -> {
@@ -172,7 +175,10 @@ popupMenu.show();
 
     private void initializeViewModel(Integer eventId) {
         GroupViewModelFactory factory = new GroupViewModelFactory(eventId, requireActivity().getApplication());
-        eventDetailViewModel = new ViewModelProvider(this, factory).get(GroupViewModel.class);
+        groupViewModel = new ViewModelProvider(this, factory).get(GroupViewModel.class);
+
+        TaskViewModelFactory taskfactory = new TaskViewModelFactory(requireActivity().getApplication(), 1);
+        taskViewModel = new ViewModelProvider(this, taskfactory).get(TaskViewModel.class);
     }
 
     // No need to pass views anymore, as they are accessible via the binding object
@@ -184,7 +190,7 @@ popupMenu.show();
     private void observeViewModel() {
         // Event data observer
 
-        eventDetailViewModel.getEvent().observe(getViewLifecycleOwner(), event -> {
+        groupViewModel.getEvent().observe(getViewLifecycleOwner(), event -> {
             if (event != null && binding != null) {
                 Log.d("EventDetailFragment", "Event geladen: " + event.getTitle());
 
@@ -225,13 +231,13 @@ popupMenu.show();
                 }
             }
         });
-        eventDetailViewModel.getProgressPercentage().observe(getViewLifecycleOwner(), percentage -> {
+        groupViewModel.getProgressPercentage().observe(getViewLifecycleOwner(), percentage -> {
             if (percentage != null) {
                 // Die ProgressBar auf den neuen Wert setzen
                 binding.progressBar.setProgress(percentage);
 
 
-               binding.progressHeading.setText(percentage + "%");
+               binding.progressHeading.setText(3 + "%");
             }
         });
 
@@ -243,6 +249,11 @@ popupMenu.show();
         binding.taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
         taskAdapter = new TaskAdapter(new ArrayList<>(),"ㅤ");
         binding.taskList.setAdapter(taskAdapter);
+
+        taskAdapter.setOnTaskUpdateListener(task -> {
+          //  taskViewModel.markTaskCompleted(task);
+            taskAdapter.setOnTaskUpdateListener(this);
+        });
     }
 
 
@@ -258,6 +269,6 @@ popupMenu.show();
     @Override
     public void onTaskCompletedChanged(Task task) {
 
-        eventDetailViewModel.updateTask(task);
+        groupViewModel.updateTask(task);
     }
 }

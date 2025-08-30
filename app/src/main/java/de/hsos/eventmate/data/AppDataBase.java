@@ -28,7 +28,7 @@ import java.util.concurrent.Executors;
                 Task.class,
                 Message.class
         },
-        version = 5,
+        version = 6,
         exportSchema = false
 )
 @TypeConverters({Converters.class}) // Hier können weitere TypeConverter hinzugefügt werden

@@ -29,6 +29,10 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         }
         this.eventTitle = eventTitle;
     }
+    public void setOnTaskUpdateListener(OnTaskUpdateListener listener) {
+        this.listener = listener;
+    }
+
 
     public void setEventTitle(String eventTitle) {
         this.eventTitle = eventTitle;
@@ -55,6 +59,15 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 //       holder.assignedTo.setText("Zugewiesen an: " + task.getAssignedTo());
 //            holder.colorCode.setBackgroundColor(task.getColorCode());
 
+                holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                 //   int position = getBindingAdapterPosition();
+                    //Task currentTask = tasks.get(position);
+                    task.setCompleted(isChecked);
+                    if(listener!=null) {
+                        listener.onTaskCompletedChanged(task);
+                    }
+
+                });
             }else {
                 holder.titleTextView.setText("Kein Event Titel");
 
@@ -88,14 +101,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             super(itemView);
             intializeTask();
 
-            checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                int position = getBindingAdapterPosition();
-                Task currentTask = tasks.get(position);
-                currentTask.setCompleted(isChecked);
-                listener.onTaskCompletedChanged(currentTask);
 
-
-        });
         }
 
 
@@ -118,6 +124,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         }
        return 0;
     }
+
 
     public void setTasks(List<Task> tasks) {
         this.tasks = tasks;

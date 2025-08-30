@@ -18,12 +18,15 @@ public class GenericViewModelFactory implements ViewModelProvider.Factory {
     private final Application application;
     private final Integer userID;
 
+
+
     private final Map<Class<? extends ViewModel>, Supplier<ViewModel>> creators;
 
     public GenericViewModelFactory(Application application, Repository repository,Integer userID) {
         this.application = application;
         this.repository = repository;
         this.userID = userID;
+
         this.creators=new HashMap<>();
 
 

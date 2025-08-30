@@ -54,7 +54,7 @@ public static synchronized Repository getInstance(Context context){
     }
     public void insertUser(User user){}
     public void updateUser(User user){}
-    public void deleteUser(User user){}
+     public void deleteUser(User user){}
 
     public LiveData<User> getUserById(Integer userId){
         return userDao.getUserById(userId);

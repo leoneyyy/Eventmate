@@ -121,29 +121,7 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
     public void createEvent() {
 
-        if (title.getValue() == null || title.getValue().isEmpty()) {
-            error_.setValue("Titel darf nicht leer sein");
-            return;
-        }
 
-        if (selectedDateTime == null || selectedDateTime.getValue() == null) {
-            error_.setValue("Bitte wählen sie ein Datum");
-            return;
-        }
-
-        if (location.getValue() == null || location.getValue().isEmpty()) {
-            error_.setValue("Ort darf nicht leer sein");
-            return;
-        }
-
-        if (description.getValue() == null || description.getValue().isEmpty()) {
-            error_.setValue("Beschreibung darf nicht leer sein");
-            return;
-        }
-        if (assignmentType.getValue() == null || assignmentType.getValue().isEmpty()) {
-            error_.setValue("Bitte wählen sie eine Zuweisungsart");
-            return;
-        }
 
         //Zuweisung der Aufgaben
         String finalAssignmentType = assignmentType.getValue();
@@ -192,6 +170,33 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
         //Erflogsmeldung nach erstellung
 
 
+    }
+
+    private boolean eventIsValid() {
+        if (title.getValue() == null || title.getValue().isEmpty()) {
+            error_.setValue("Titel darf nicht leer sein");
+            return false;
+        }
+
+        if (selectedDateTime == null || selectedDateTime.getValue() == null) {
+            error_.setValue("Bitte wählen sie ein Datum");
+            return false;
+        }
+
+      /*  if (location.getValue() == null || location.getValue().isEmpty()) {
+            error_.setValue("Ort darf nicht leer sein");
+            return;
+        }
+
+        if (description.getValue() == null || description.getValue().isEmpty()) {
+            error_.setValue("Beschreibung darf nicht leer sein");
+            return;
+        }*/
+        if (assignmentType.getValue() == null || assignmentType.getValue().isEmpty()) {
+            error_.setValue("Bitte wählen sie eine Zuweisungsart");
+            return false;
+        }
+        return true;
     }
 
     public void updateDateTime(Date time) {

@@ -8,12 +8,13 @@ import androidx.lifecycle.ViewModel;
 import java.io.Closeable;
 import java.util.List;
 
+import de.hsos.eventmate.data.IUserRepository;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.User;
 
 public class UserViewModel extends ViewModel {
 
-    private Repository repository;
+    private IUserRepository UserRepository;
 
     private MutableLiveData<List<User>> currentUser;
 
@@ -30,7 +31,7 @@ public class UserViewModel extends ViewModel {
                 .build();
 
 
-        repository.updateUser(user);
+        UserRepository.updateUser(user);
     }
 
 

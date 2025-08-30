@@ -1,5 +1,13 @@
 package de.hsos.eventmate.viewmodel;
 
+/**
+ * Das GroupViewModel kümmert sich um die Details eines einzelnen Events.
+ * Wenn ein Nutzer ein Event aus der Liste auswählt, wird dieses ViewModel
+ * aktiv. Es lädt die spezifischen Event-Details und die dazugehörigen Tasks,
+ * um sie in einer Detailansicht anzuzeigen. Es ist auch für die Berechnung des Fortschritts
+ * dieses einen Events verantwortlich.
+ */
+
 import android.app.Application;
 
 import androidx.lifecycle.AndroidViewModel;
@@ -59,7 +67,7 @@ public class GroupViewModel extends AndroidViewModel {
     }
 
     private void calculateProgressInPercentage(List<Task> tasks)  {
-    if(tasks!=null||!tasks.isEmpty()) {
+    if(tasks!=null&&!tasks.isEmpty()) {
         int totalTasks = tasks.size();
         int completedTasks = 0;
         for (Task task : tasks) {
@@ -70,6 +78,8 @@ public class GroupViewModel extends AndroidViewModel {
         int progressPercentageValue =(int) ((completedTasks/(double)totalTasks) * 100) ;
         progressPercentage.postValue(progressPercentageValue);
 
+    }else{
+        progressPercentage.postValue(0);
     }
     }
     public LiveData<Integer> getProgressPercentage() {
