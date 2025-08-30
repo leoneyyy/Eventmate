@@ -1,3 +1,4 @@
+//Leon
 package de.hsos.eventmate.view;
 
 import android.os.Bundle;
@@ -38,6 +39,14 @@ public class CalenderFragment extends Fragment implements EventClickListener {
 
     private TextView selectedDateText;
 
+
+    /** onCreateView
+     * Initialisiert die View des Fragments, setzt die ViewModel, RecyclerView, Listener und Observer auf
+     * @param inflater LayoutInflater zum Inflaten der View
+     * @param container Container ViewGroup
+     * @param savedInstanceState Gespeicherter Zustand
+     * @return Die erstellte View
+     **/
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_calendar, container, false);
 
@@ -77,26 +86,34 @@ public class CalenderFragment extends Fragment implements EventClickListener {
         eventViewModel = new ViewModelProvider(requireActivity(), factory).get(EventViewModel.class);
     }
 
+    /** RecyclerView Setup
+     * Initialisiert den RecyclerView mit einem LinearLayoutManager und setzt den EventAdapter
+     *
+     **/
     private void setupRecyclerView() {
         eventAdapter = new EventAdapter(new ArrayList<>(), this);
         dailyEventsList.setLayoutManager(new LinearLayoutManager(getContext()));
         dailyEventsList.setAdapter(eventAdapter);
     }
 
+    /** Observer Setup
+     * Beobachtet Änderungen in den Events für das ausgewählte Datum und aktualisiert den Adapter entsprechend
+     **/
+
     public void observeCalendarEvents() {
         // Events für den ausgewählten Tag beobachten
         eventViewModel.getEventsForSelectedDate().observe(getViewLifecycleOwner(), events -> {
-            Log.d("CalenderFragment", "Events erhalten: " + (events != null ? events.size() : 0));
             if (events != null && !events.isEmpty()) {
                 eventAdapter.setEvents(events);
-                Log.d("CalenderFragment", "Events gesetzt in Adapter: " + events.size());
             } else {
                 eventAdapter.setEvents(new ArrayList<>());
-                Log.d("CalenderFragment", "Keine Events für das Datum");
             }
         });
     }
 
+    /** Listener Setup
+     * Setzt den OnDateChangeListener für die CalendarView, um auf Datumsauswahlen zu reagieren
+     **/
     private void setupListeners() {
         calendar.setOnDateChangeListener((view, year, month, dayOfMonth) -> {
             Calendar selectedDate = Calendar.getInstance();
@@ -111,6 +128,13 @@ public class CalenderFragment extends Fragment implements EventClickListener {
         });
     }
 
+
+    /** Datumsauswahl Handler
+     * Wird aufgerufen, wenn ein Datum in der CalendarView ausgewählt wird
+     * Informiert das ViewModel über die Änderung und lädt die Events für das ausgewählte Datum
+     *
+     * @param time Das ausgewählte Datum
+     **/
     public void onDateSelected(Date time) {
         // Debug-Ausgabe
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
@@ -128,6 +152,9 @@ public class CalenderFragment extends Fragment implements EventClickListener {
         }
     }
 
+    /** Events aktualisieren
+     * Lädt die Events für das aktuell ausgewählte Datum neu
+     **/
     public void refreshEvents() {
         if (eventViewModel != null) {
             Date currentDate = new Date(); // oder das aktuell ausgewählte Datum
@@ -135,6 +162,12 @@ public class CalenderFragment extends Fragment implements EventClickListener {
         }
     }
 
+    /** Event Click Handler
+     * Wird aufgerufen, wenn ein Event in der Liste angeklickt wird
+     * Aktuell noch nicht implementiert
+     *
+     * @param event Das angeklickte Event
+     **/
     @Override
     public void onDetailsButtonClick(Event event) {
 

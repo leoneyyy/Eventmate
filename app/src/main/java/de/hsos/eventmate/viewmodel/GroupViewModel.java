@@ -53,6 +53,11 @@ public class GroupViewModel extends AndroidViewModel {
 
     }
 
+
+     public void updateEvent(Event event) {
+        eventRepo.saveEvent(event);
+    }
+
     private void calculateProgressInPercentage(List<Task> tasks)  {
     if(tasks!=null||!tasks.isEmpty()) {
         int totalTasks = tasks.size();

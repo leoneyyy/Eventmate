@@ -123,6 +123,13 @@ getParentFragmentManager().popBackStack();
                 popupMenu.setOnMenuItemClickListener(item -> {
                     int id=item.getItemId();
                     if(id==R.id.action_edit_event){
+                        if (eventId != null && eventId != -1) {
+                            EditEventFragment editFragment = EditEventFragment.newInstance(eventId);
+                            getParentFragmentManager().beginTransaction()
+                                    .replace(R.id.fragment_container, editFragment) // Ersetze R.id.your_fragment_container_id mit der ID deines Fragment-Containers in der MainActivity
+                                    .addToBackStack(null) // Wichtig, damit der Zurück-Button funktioniert
+                                    .commit();
+                        }
                         //Edit event
                         return true;
                     }else if(id==R.id.action_delete_event){
