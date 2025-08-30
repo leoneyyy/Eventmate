@@ -28,8 +28,9 @@ public class GroupViewModelFactory implements ViewModelProvider.Factory {
     @Override
     public <T extends ViewModel> T create(Class<T> modelClass) {
         if (modelClass.isAssignableFrom(GroupViewModel.class)) {
-            IEventRepository eventRepo = new Repository(AppDataBase.getDatabase(application));
-            ITaskRepository taskRepo = new Repository(AppDataBase.getDatabase(application));
+            Repository repository = new Repository(AppDataBase.getDatabase(application));
+            IEventRepository eventRepo = repository;
+            ITaskRepository taskRepo = repository;
 
             return (T) new GroupViewModel(application, eventId, eventRepo, taskRepo);
 
