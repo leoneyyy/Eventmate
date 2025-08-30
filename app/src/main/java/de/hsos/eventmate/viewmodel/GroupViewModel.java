@@ -12,13 +12,17 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import de.hsos.eventmate.data.AppDataBase;
+import de.hsos.eventmate.data.IEventRepository;
+import de.hsos.eventmate.data.ITaskRepository;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
 
 
 public class GroupViewModel extends AndroidViewModel {
-    private final Repository repository;
+    //private final Repository repository;
+    private final IEventRepository eventRepo;
+    private final ITaskRepository taskRepo;
     private final LiveData<Event> event;
     private final LiveData<List<Task>> eventTasks;
     private MediatorLiveData<Integer>progressPercentage = new MediatorLiveData<>();
@@ -27,15 +31,21 @@ public class GroupViewModel extends AndroidViewModel {
 
     private final MutableLiveData<String> participantStatusMessage = new MutableLiveData<>();
 
-    public GroupViewModel(Application application, Integer eventId)  {
+    public GroupViewModel(Application application, Integer eventId, IEventRepository eventRepo, ITaskRepository taskRepo)  {
     super(application);
-       AppDataBase appDataBase = AppDataBase.getDatabase(application);
-       repository = new Repository(appDataBase);
+        this.eventRepo = eventRepo;
+        this.taskRepo = taskRepo;
+
+        event = eventRepo.getEventById(eventId);
+        eventTasks = taskRepo.getAllTasks(eventId);
+
+        //AppDataBase appDataBase = AppDataBase.getDatabase(application);
+       //repository = new Repository(appDataBase);
         this.executorService= Executors.newSingleThreadExecutor();
 
         //Lade Event mit Tasks
-        event = repository.getEventById(eventId);
-        eventTasks = repository.getAllTasks(eventId);
+        //event = repository.getEventById(eventId);
+        //eventTasks = repository.getAllTasks(eventId);
 
         progressPercentage.addSource(eventTasks,tasks->calculateProgressInPercentage(tasks));
 
@@ -94,7 +104,7 @@ public void addParticipant(int userId, int eventId){
 
 */
     public void removeParticipantFromEvent(int userId, int eventId) {
-        repository.removeParticipantFromEvent(userId, eventId);
+        //repository.removeParticipantFromEvent(userId, eventId);
     }
 
     //Beobachtet Änderungen am Event in der DB, wird über LiveData direkt an die Benutzeroberfläche übergeben
@@ -108,10 +118,10 @@ public void addParticipant(int userId, int eventId){
         return eventTasks;
     }
     public void updateTask(Task task) {
-        repository.saveTask(task);
+        taskRepo.saveTask(task);
     }
     public void deleteTask(Task task) {
-        repository.deleteTask(task);
+        taskRepo.deleteTask(task);
     }
     public LiveData<String> getParticipantStatusMessage() {
         return participantStatusMessage;
@@ -120,7 +130,7 @@ public void addParticipant(int userId, int eventId){
 
     //Eventuell in EventViewModel verlagern
     public void deleteEvent(Integer eventId) {
-        repository.deleteEvent(eventId);
+        eventRepo.deleteEvent(eventId);
 
         //Logik um änderung der UI mitzuteilen
 

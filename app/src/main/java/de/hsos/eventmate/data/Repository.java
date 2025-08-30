@@ -19,7 +19,7 @@ import de.hsos.eventmate.model.Message;
 import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.User;
 
-public class Repository {
+public class Repository implements IUserRepository, IEventRepository, ITaskRepository {
 
 
     private final UserDao userDao;
@@ -49,12 +49,12 @@ public static synchronized Repository getInstance(Context context){
 
 
 }
-    LiveData<List<User>> getAllUsers(){
+    public LiveData<List<User>> getAllUsers(){
     return null;
     }
-    void insertUser(User user){}
+    public void insertUser(User user){}
     public void updateUser(User user){}
-    void deleteUser(User user){}
+    public void deleteUser(User user){}
 
     public LiveData<User> getUserById(Integer userId){
         return userDao.getUserById(userId);
@@ -144,21 +144,6 @@ public static synchronized Repository getInstance(Context context){
 
 
 
-    // Group-spezifische Methoden
-  /*  LiveData<List<Group>> getAllGroups(){
-        return null;
-    }
-    LiveData<List<Group>> getGroupsForUser(int userId){
-        return null;
-    }
-    public void insertGroup(Group group){
-
-    }
-    public void updateGroup(Group group){
-
-    }
-    public void deleteGroup(Group group){}
-*/
     // Task-spezifische Methoden (Lisa)
     //Alle Tasks eines Events
    public LiveData<List<Task>> getAllTasks(Integer eventId){
@@ -198,14 +183,8 @@ public static synchronized Repository getInstance(Context context){
         executorService.execute(() -> taskDao.deleteTask(task));
     }
 
-/*insert und update hier möglicerweise unnötig*/
-    void insertTask(Task task){
-        executorService.execute(() -> taskDao.insertTask(task));
+/*insert und update sind unnötig*/
 
-    }
-    void updateTask(Task task){
-        executorService.execute(() -> taskDao.updateTask(task));
-    }
 
 
     // Message-spezifische Methoden

@@ -91,13 +91,40 @@ this.eventClickListener=eventClickListener;
     @Override
     public void onBindViewHolder(EventViewHolder holder, int position) {
 
+bindData(holder,position);
+
+
+
+
+    }
+
+    private int dpToPx(Context context, int dp) {
+        float density = context.getResources().getDisplayMetrics().density;
+        return Math.round(dp * density);
+    }
+
+    @Override
+    public int getItemCount() {
+        return events.size();
+    }
+
+    public void setEvents(List<Event> events) {
+        this.events = events;
+        notifyDataSetChanged();
+    }
+
+    private void setUpClickListeners(){
+
+    }
+    private void bindData( EventViewHolder holder, int position){
+
         if(events!=null&&position<events.size()) {
             Event event = events.get(position);
-          holder.eventTitelTextView.setText(event.getTitle());
+            holder.eventTitelTextView.setText(event.getTitle());
             holder.subtitelTextView.setText(event.getDateTime().toString());
 
-           // int progress = event.getProgress();
-           // int progress = eventDetailViewModel.getProgressPercentage().getValue();
+            // int progress = event.getProgress();
+            // int progress = eventDetailViewModel.getProgressPercentage().getValue();
             //holder.progressTextView.setText(progress+"%");
 
             //holder.progressBar.setProgress(event.getProgress());
@@ -141,33 +168,13 @@ this.eventClickListener=eventClickListener;
 
             holder.viewDetailsButton.setOnClickListener(v -> {
                 if (eventClickListener != null) {
-                eventClickListener.onDetailsButtonClick(event);
+                    eventClickListener.onDetailsButtonClick(event);
 
                 }
 
             });
 
         }
-
-
-    }
-
-    private int dpToPx(Context context, int dp) {
-        float density = context.getResources().getDisplayMetrics().density;
-        return Math.round(dp * density);
-    }
-
-    @Override
-    public int getItemCount() {
-        return events.size();
-    }
-
-    public void setEvents(List<Event> events) {
-        this.events = events;
-        notifyDataSetChanged();
-    }
-    private void initializeEventCards(){
-
 
     }
 
