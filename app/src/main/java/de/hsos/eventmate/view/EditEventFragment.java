@@ -1,3 +1,10 @@
+/**
+ * Fragment zum Bearbeiten eines Events.
+ * Ermöglicht das Ändern von Titel, Beschreibung, Ort und Datum/Uhrzeit eines Events.
+ * Speichert die Änderungen in der Datenbank über das ViewModel.
+ * Autor: Leon Schlender
+ */
+
 package de.hsos.eventmate.view;
 
 
@@ -15,8 +22,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import de.hsos.eventmate.R;
-import de.hsos.eventmate.model.Event; // Du musst deine Event-Klasse importieren
-import de.hsos.eventmate.viewmodel.EventViewModel;
+import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.GroupViewModel;
 import de.hsos.eventmate.viewmodel.GroupViewModelFactory;
 
@@ -33,6 +39,14 @@ public class EditEventFragment extends Fragment {
     private EditText locationEditText;
     private Button saveButton;
 
+
+
+    /** Statische Methode zum Erstellen einer neuen Instanz des Fragments mit der Event-ID als Argument.
+     *
+     * @param eventId Die ID des zu bearbeitenden Events.
+     * @return Eine neue Instanz von EditEventFragment.
+     */
+
     public static EditEventFragment newInstance(int eventId) {
         EditEventFragment fragment = new EditEventFragment();
         Bundle args = new Bundle();
@@ -40,6 +54,11 @@ public class EditEventFragment extends Fragment {
         fragment.setArguments(args);
         return fragment;
     }
+
+    /** onCreate
+     * Liest die Event-ID aus den Argumenten aus.
+     * @param savedInstanceState Gespeicherter Zustand
+     */
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -49,10 +68,18 @@ public class EditEventFragment extends Fragment {
         }
     }
 
+
+    /** onCreateView
+     * Inflatet das Layout und initialisiert die UI-Komponenten.
+     * @param inflater LayoutInflater zum Inflaten der View
+     * @param container Container ViewGroup
+     * @param savedInstanceState Gespeicherter Zustand
+     * @return Die erstellte View
+     */
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        // Erstelle ein Layout für dieses Fragment, z.B. fragment_edit_event.xml
         View view = inflater.inflate(R.layout.fragment_edit_event, container, false);
 
         titleEditText = view.findViewById(R.id.edit_text_event_title);
@@ -63,49 +90,63 @@ public class EditEventFragment extends Fragment {
         return view;
     }
 
+    /** onViewCreated
+     * Initialisiert das ViewModel, setzt Observer und ClickListener.
+     * @param view Die erstellte View
+     * @param savedInstanceState Gespeicherter Zustand
+     */
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // ViewModel initialisieren (gleiches wie im GroupFragment)
+
         GroupViewModelFactory factory = new GroupViewModelFactory(eventId, requireActivity().getApplication());
         viewModel = new ViewModelProvider(this, factory).get(GroupViewModel.class);
 
-        // Event-Daten beobachten und UI füllen
+
         viewModel.getEvent().observe(getViewLifecycleOwner(), event -> {
             if (event != null) {
-                currentEvent = event; // Das aktuelle Event-Objekt speichern
+                currentEvent = event;
                 populateUi(event);
             }
         });
 
-        // Klick-Listener für den Speicher-Button
+
         saveButton.setOnClickListener(v -> saveEventChanges());
     }
 
+    /** populateUi
+     * Füllt die UI-Komponenten mit den Daten des Events.
+     * @param event Das zu bearbeitende Event.
+     */
     private void populateUi(Event event) {
         titleEditText.setText(event.getTitle());
         descriptionEditText.setText(event.getDescription());
         locationEditText.setText(event.getLocation());
-        // Hier könntest du auch Datum/Uhrzeit setzen, falls du dafür Felder hast
+
     }
+
+    /** saveEventChanges
+     * Speichert die Änderungen des Events über das ViewModel und schließt das Fragment.
+     */
 
     private void saveEventChanges() {
         if (currentEvent != null) {
-            // Die neuen Werte aus den Eingabefeldern holen
+
             String newTitle = titleEditText.getText().toString();
             String newDescription = descriptionEditText.getText().toString();
             String newLocation = locationEditText.getText().toString();
 
-            // Das Event-Objekt aktualisieren
+
             currentEvent.setTitle(newTitle);
             currentEvent.setDescription(newDescription);
             currentEvent.setLocation(newLocation);
 
-            // Die Update-Methode im ViewModel aufrufen
+
             viewModel.updateEvent(currentEvent);
 
-            // Zurück zum Detail-Fragment navigieren
+
             getParentFragmentManager().popBackStack();
         }
     }
