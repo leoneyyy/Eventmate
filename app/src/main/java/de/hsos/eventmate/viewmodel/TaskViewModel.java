@@ -4,6 +4,7 @@ import android.app.Application;
 
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
 
@@ -69,7 +70,7 @@ public class TaskViewModel extends AndroidViewModel {
 
     }
 
-    public LiveData<List<Task>> getTodayTasks() {
+  /*  public LiveData<List<Task>> getTodayTasks() {
         return Transformations.map(userTasks, tasks -> {
             if (tasks == null) return new ArrayList<>();
             List<Task> todayTasks = new ArrayList<>();
@@ -82,6 +83,25 @@ public class TaskViewModel extends AndroidViewModel {
             return todayTasks;
         });
     }
+*/
+  public LiveData<List<Task>> getTodayTasks() {
+      MediatorLiveData<List<Task>> todayTasks = new MediatorLiveData<>();
+      todayTasks.addSource(userTasks, tasks -> {
+          if (tasks == null) {
+              todayTasks.setValue(new ArrayList<>());
+              return;
+          }
+          List<Task> filtered = new ArrayList<>();
+          String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+          for (Task t : tasks) {
+              if (t.getDateTime() != null && t.getDateTime().startsWith(today)) {
+                  filtered.add(t);
+              }
+          }
+          todayTasks.setValue(filtered);
+      });
+      return todayTasks;
+  }
 
 
     public void deleteTask(Task task){
