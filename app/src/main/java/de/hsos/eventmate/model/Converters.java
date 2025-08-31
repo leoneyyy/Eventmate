@@ -13,9 +13,13 @@ import java.util.List;
 
     public class Converters {
 
-        // -------------------------
-        // List<Integer> <-> String
-        // -------------------------
+
+        /**
+         * Konvertiert eine Liste von Integern in einen durch Kommas getrennten String.
+         *
+         * @param list
+         * @return
+         */
         @TypeConverter
         public static String fromIntegerList(List<Integer> list) {
             if (list == null || list.isEmpty()) return "";
@@ -27,6 +31,13 @@ import java.util.List;
             return sb.toString();
         }
 
+
+        /**
+         * Konvertiert einen durch Kommas getrennten String zurück in eine Liste von Integern.
+         *
+         * @param data
+         * @return Liste von Integern
+         */
         @TypeConverter
         public static List<Integer> toIntegerList(String data) {
             List<Integer> list = new ArrayList<>();
@@ -41,22 +52,33 @@ import java.util.List;
             return list;
         }
 
-        // -------------------------
-        // Date <-> Long
-        // -------------------------
+        /**
+         * Konvertiert ein Date-Objekt in einen Long-Timestamp.
+         * @param date
+         * @return Long-Timestamp
+         */
         @TypeConverter
         public static Long fromDate(Date date) {
             return date == null ? null : date.getTime();
         }
+
+        /**
+         * Konvertiert einen Long-Timestamp zurück in ein Date-Objekt.
+         *
+         * @param timestamp
+         * @return Date-Objekt
+         */
 
         @TypeConverter
         public static Date toDate(Long timestamp) {
             return timestamp == null ? null : new Date(timestamp);
         }
 
-        // -------------------------
-        // List<String> <-> String
-        // -------------------------
+        /**
+         * konvertiert eine Liste von Strings in einen durch Kommas getrennten String.
+         * @param list
+         * @return
+         */
         @TypeConverter
         public static String fromStringList(List<String> list) {
             if (list == null || list.isEmpty()) return "";
@@ -68,6 +90,11 @@ import java.util.List;
             return sb.toString();
         }
 
+        /**
+         * Konvertiert einen durch Kommas getrennten String zurück in eine Liste von Strings.
+         * @param data
+         * @return
+         */
         @TypeConverter
         public static List<String> toStringList(String data) {
             List<String> list = new ArrayList<>();
