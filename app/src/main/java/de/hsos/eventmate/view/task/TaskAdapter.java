@@ -4,6 +4,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.ImageView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,6 +20,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
     private List<Task> tasks;
     private OnTaskUpdateListener listener;
+    private TaskClickListener taskClickListener;
     private String eventTitle;
 
     public TaskAdapter(List<Task> tasks, String eventTitle) {
@@ -55,7 +58,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             holder.descriptionTextView.setText(task.getDescription());
             holder.checkBox.setChecked(task.isCompleted());
 //            holder.day.setText(task.getDay());
-//            holder.time.setText(task.getTime());
+          holder.time.setText(task.getDateTime());
 //       holder.assignedTo.setText("Zugewiesen an: " + task.getAssignedTo());
 //            holder.colorCode.setBackgroundColor(task.getColorCode());
 
@@ -68,6 +71,31 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                     }
 
                 });
+                holder.more.setOnClickListener(v -> {
+                    PopupMenu popup = new PopupMenu(holder.itemView.getContext(), holder.more);
+                    popup.inflate(R.menu.event_options_menu);
+
+                    popup.setOnMenuItemClickListener(item -> {
+                       /* switch (item.getItemId()) {
+                            case R.id.action_edit_event:
+                                if (taskClickListener != null) {
+                                   // taskClickListener.onEditTask(task); // eigene Methode im Listener
+                                }
+                                return true;
+                            case R.id.action_delete_event:
+                                if (taskClickListener != null) {
+                                    //taskClickListener.onDeleteTask(task);
+                                }
+                                return true;
+                            default:
+                                return false;
+                        }*/
+                return false;
+                    });
+
+                    popup.show();
+                });
+
             }else {
                 holder.titleTextView.setText("Kein Event Titel");
 
@@ -76,19 +104,21 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         }
 
+
     }
     //innere class
 
     class TaskViewHolder extends RecyclerView.ViewHolder {
 
        public CheckBox checkBox;
+       ImageView more;
        TextView titleTextView;
 
        TextView descriptionTextView;
 
 //       TextView day;
 //
-//       TextView time;
+     TextView time;
 //
 //       View colorCode;
 //
@@ -107,11 +137,13 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         private void intializeTask(){
             checkBox = itemView.findViewById(R.id.checkBox);
+            more = itemView.findViewById(R.id.more);
 
             titleTextView = itemView.findViewById(R.id.assignedEventName);
             descriptionTextView = itemView.findViewById(R.id.task_description);
+
 //            day = itemView.findViewById(R.id.day);
-//            time = itemView.findViewById(R.id.time);
+           time = itemView.findViewById(R.id.time);
 //            colorCode = itemView.findViewById(R.id.colorCode);
         //  assignedTo = itemView.findViewById(R.id.assignedTo);
 

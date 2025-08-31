@@ -28,6 +28,8 @@ import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.view.event.EventAdapter;
 import de.hsos.eventmate.view.event.EventClickListener;
+import de.hsos.eventmate.view.navigation.AppNavigator;
+import de.hsos.eventmate.view.navigation.Navigator;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
 
@@ -36,6 +38,7 @@ public class CalenderFragment extends Fragment implements EventClickListener {
     private CalendarView calendar;
     private RecyclerView dailyEventsList;
     private EventAdapter eventAdapter;
+    private Navigator navigator;
 
     private TextView selectedDateText;
 
@@ -70,6 +73,10 @@ public class CalenderFragment extends Fragment implements EventClickListener {
         onDateSelected(new Date());
 
         return view;
+    }
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        navigator = new AppNavigator(this);
     }
 
     private void setupViewModel() {
@@ -170,6 +177,7 @@ public class CalenderFragment extends Fragment implements EventClickListener {
      **/
     @Override
     public void onDetailsButtonClick(Event event) {
+        navigator.openEventDetails(event.getEventId());
 
     }
 }

@@ -158,7 +158,7 @@ public class TaskCreationFragment extends Fragment {
 
 
        taskViewModel.updateDescription(descriptionInput.getText().toString());
-       taskViewModel.updateDateTime(taskViewModel.getDateTime());
+       //taskViewModel.updateDateTime(taskViewModel.getDateTime());
         taskViewModel.createTask();
 
         Toast.makeText(requireContext(), "Task gespeichert", Toast.LENGTH_SHORT).show();

@@ -97,10 +97,13 @@
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
+                    android:id="@+id/more"
                     android:layout_width="32dp"
                     android:layout_height="24dp"
 
                     android:layout_gravity="top"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:srcCompat="@drawable/more">
 
                 </ImageView>

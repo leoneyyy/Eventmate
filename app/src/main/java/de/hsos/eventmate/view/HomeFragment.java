@@ -23,6 +23,8 @@ import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.view.event.EventAdapter;
 import de.hsos.eventmate.view.event.EventClickListener;
+import de.hsos.eventmate.view.navigation.AppNavigator;
+import de.hsos.eventmate.view.navigation.Navigator;
 import de.hsos.eventmate.view.task.TaskAdapter;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.GenericViewModelFactory;
@@ -49,6 +51,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
     private Repository repository;
 
     private Integer currentUserId=1;
+    private Navigator navigator;
 
 
     /*
@@ -62,6 +65,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        navigator = new AppNavigator(this);
 
     }
     @Override
@@ -110,15 +114,9 @@ public class HomeFragment extends Fragment implements EventClickListener {
     }
 
     public void onDetailsButtonClick(Event event) {
-        int selectedEventId = event.getEventId();
-        FragmentManager fragmentManager=getParentFragmentManager();
-        FragmentTransaction fragmentTransaction=fragmentManager.beginTransaction();
-      GroupFragment eventDetailFragment= GroupFragment.newInstance(selectedEventId);
+        navigator.openEventDetails(event.getEventId());
+        Log.d("HomeFragment", "Button wurde geklickt");
 
-        Log.d("HomeFragment", "onDetailsButtonClick: "+event.getEventId());
-       fragmentTransaction.replace(R.id.fragment_container,eventDetailFragment);
-        fragmentTransaction.addToBackStack(null);
-        fragmentTransaction.commit();
 
     }
 
