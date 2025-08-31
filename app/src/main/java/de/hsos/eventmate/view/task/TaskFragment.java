@@ -34,7 +34,7 @@ public class TaskFragment extends Fragment {
         if(userId!=null) {
             initializeViewModel(userId);
             setUpTaskListForUser(userId);
-           // observeTasksForUser();
+           observeTasksForUser();
         }else{
             Log.e("TaskFragment", "Ungültige UserID erhalten.");
         }
@@ -66,6 +66,15 @@ public class TaskFragment extends Fragment {
 
         // Beobachten, wenn sich die DB-Daten ändern
 
+    }
+
+    private void observeTasksForUser() {
+        taskViewModel.getUserTasks().observe(getViewLifecycleOwner(), tasks -> {
+            if (tasks != null) {
+                Log.d("TaskFragment", "Tasks geladen: " + tasks.size());
+                taskAdapter.setTasks(tasks);
+            }
+        });
     }
 
 

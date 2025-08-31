@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 
 import java.util.List;
 
+import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.User;
 
 public interface IUserRepository {
@@ -13,5 +14,7 @@ public interface IUserRepository {
     void deleteUser(User user);
 
     public LiveData<User> getUserById(Integer userId);
+    public LiveData<List<Task>> getTasksForUser(int userId);
+
 
 }

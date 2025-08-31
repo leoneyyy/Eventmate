@@ -127,7 +127,11 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
 
     public void setTasks(List<Task> tasks) {
-        this.tasks = tasks;
+        if (tasks != null) {
+            this.tasks = tasks;
+        } else {
+            this.tasks = new ArrayList<>();
+        }
         notifyDataSetChanged();
     }
 

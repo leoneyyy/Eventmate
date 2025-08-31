@@ -6,12 +6,15 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.ITaskRepository;
+import de.hsos.eventmate.data.IUserRepository;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
@@ -19,32 +22,49 @@ import de.hsos.eventmate.model.Task;
 public class TaskViewModel extends AndroidViewModel {
  //  private Repository repository;
     private ITaskRepository taskRepository;
+    private IUserRepository userRepository;
    private LiveData<List<Task>> eventTasks;
+   private LiveData<List<Task>> userTasks;
    private Integer eventID;
+   private final MutableLiveData<String> description = new MutableLiveData<>();
    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+   private final MutableLiveData<Date> selectedDateTime = new MutableLiveData<>();
 
-    public TaskViewModel(Application application, Integer eventID, ITaskRepository repository) {
+    public TaskViewModel(Application application, Integer userID, ITaskRepository repository, IUserRepository userRepository) {
      super(application);
      this.eventID = eventID;
      this.taskRepository = repository;
+     this.userRepository = userRepository;
 
     // AppDataBase database = AppDataBase.getDatabase(application);
     // repository = new Repository(database);
-     eventTasks = taskRepository.getAllTasks(eventID);
+     eventTasks = taskRepository.getAllTasks(userID);
+     userTasks = userRepository.getTasksForUser(userID);
 
     }
+
     public LiveData<List<Task>> getEventTasks() {
      return eventTasks;
     }
+    public LiveData<List<Task>> getUserTasks() {
+     return userTasks;
+    }
 
 
-    public void createTask( String description){
+    public void createTask(){
+        String dateTimeString = new java.text.SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
+                .format(Objects.requireNonNull(selectedDateTime.getValue()).getTime());
 
-     Task task = new Task(this.eventID, description);
+     Task task = new Task.Builder(getDescription().getValue())
+             .dateTime(dateTimeString)
+             .assignedToUserId(1)
+             .build();
      taskRepository.saveTask(task);
 
 
     }
+
 
     public void deleteTask(Task task){
      taskRepository.deleteTask(task);
@@ -63,5 +83,20 @@ public class TaskViewModel extends AndroidViewModel {
    }
     public void distributeTaskRandomly(Integer eventID) {
     // taskRepository.distributeTaskRandomly(eventID);
+    }
+
+    public void updateDateTime(Date time) {
+        selectedDateTime.setValue(time);
+    }
+    public void updateDescription(String description) {
+        this.description.setValue(description);
+
+    }
+    public MutableLiveData<String> getDescription() {
+        return description;
+    }
+
+    public Date getDateTime() {
+        return selectedDateTime.getValue();
     }
 }
