@@ -106,11 +106,15 @@ public class HomeFragment extends Fragment implements EventClickListener {
 
     }
 
-    public void observeTasks() {
+   public void observeTasks() {
+       taskAdapter = new TaskAdapter(new ArrayList<>(), TaskAdapter.Mode.TODAY);
+       taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
+       taskList.setAdapter(taskAdapter);
         taskViewModel.getUserTasks().observe(getViewLifecycleOwner(), tasks -> {
             Log.d("HomeFragment", "Tasks geladen: " + tasks.size());
             // Wenn liste sich ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
-            taskAdapter.setTasks(tasks);
+
+                taskAdapter.setTasks(tasks);
 
         });
     }
@@ -144,13 +148,13 @@ private void setUpRecyclerView(){
     eventList.setAdapter(eventAdapter);
 
 
-    taskAdapter = new TaskAdapter(new ArrayList<>(), TaskAdapter.Mode.TODAY);
+   /*taskAdapter = new TaskAdapter(new ArrayList<>(), TaskAdapter.Mode.TODAY);
     taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
     taskList.setAdapter(taskAdapter);
-
-    taskViewModel.getTodayTasks().observe(getViewLifecycleOwner(), tasks -> {
+*/
+    /*taskViewModel.getTodayTasks().observe(getViewLifecycleOwner(), tasks -> {
         taskAdapter.setTasks(tasks);
-    });
+    });*/
 }
 
 private void setUpViews(View view){
