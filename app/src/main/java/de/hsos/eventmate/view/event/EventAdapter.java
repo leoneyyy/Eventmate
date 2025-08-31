@@ -21,8 +21,7 @@ import de.hsos.eventmate.viewmodel.GroupViewModel;
 /**
  *To use a RecyclerView, you need to create an adapter and define the ViewHolder.
  * VErantwortlich dafür, dass Event Objekte aus dem View Model in die einzelnen Listeneinträge umzuwandeln
- */
-/*Lisa*/
+ Lisa und Leon*/
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 

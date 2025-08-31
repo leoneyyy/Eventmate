@@ -1,22 +1,16 @@
 package de.hsos.eventmate.model;
 
-import androidx.annotation.NonNull;
-import androidx.room.Entity;
-import androidx.room.Ignore;
-import androidx.room.PrimaryKey;
 
-import java.util.ArrayList;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 import java.util.List;
 
 
 @Entity(tableName = "users")
-// The @Entity annotation is used to define a table in the database.
-// The table name is specified as "users".
-// This class represents a user in the EventMate application.
 public class User {
-// The @PrimaryKey annotation is used to define the primary key of the table.
+
     @PrimaryKey(autoGenerate = true)
-    // The userId field is the primary key of the User table.
+
 
     int userId;
     String username;
@@ -70,7 +64,7 @@ public class User {
         private String username;
         private String email;
 
-        //Optional
+
         private String profilePictureUrl;
         private List<Integer> friendIds;
         private List<Integer> groupIds;

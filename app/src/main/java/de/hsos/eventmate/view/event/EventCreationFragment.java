@@ -30,8 +30,11 @@ import java.util.Calendar;
 import java.util.Date;
 
 /**
- * Fragment for creating a new event.
- * This fragment handles user input and communicates with the ViewModel.
+ * Fragment zum Erstellen eines neuen Events.
+ * Verantwortlich für die Eingabe und Validierung der Event-Daten.
+ * Kommuniziert mit dem EventCreationViewModel, um die Logik der Event-Erstellung zu
+ * handhaben.
+ * Lisa und Leon
  */
 public class EventCreationFragment extends Fragment {
 

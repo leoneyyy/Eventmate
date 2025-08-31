@@ -39,10 +39,10 @@ public class Event {
 
 
     public Event() {
-        // Default constructor required for Room
+
     }
 
-    //static damnit sie ohne Objekt der Umgebenden class aufgerufen werden kann
+
     public static class Builder{
         private String title;
         private String dateTime;
@@ -50,7 +50,7 @@ public class Event {
         private String assignmentType;
         private int creatorId;
 
-        //Optional
+
 
         private List<Integer> participantIds;
         private String description;

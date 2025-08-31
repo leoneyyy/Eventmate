@@ -1,4 +1,10 @@
-//Leon
+/**
+ *
+ * Fragment zur Anzeige eines Kalenders und der zugehörigen Events.
+ * Ermöglicht die Auswahl eines Datums und zeigt die Events für dieses Datum in einer Liste an.
+ * Implementiert das EventClickListener Interface, um auf Klicks auf Events zu reagieren.
+ * Autor: Leon
+ */
 package de.hsos.eventmate.view;
 
 import android.os.Bundle;

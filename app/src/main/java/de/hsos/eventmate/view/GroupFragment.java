@@ -1,4 +1,13 @@
-
+/**
+ *
+ *  die Klasse stellt die EventDetail-Ansicht dar.
+ *  Sie zeigt detaillierte Informationen zu einem ausgewählten Event an, einschließlich Titel, Beschreibung, Ort, Datum und einer Liste von Aufgaben.
+ *  Die Klasse verwendet ViewModel, um Event-Daten zu verwalten und zu beobachten.
+ *  Sie implementiert auch die OnTaskUpdateListener-Schnittstelle, um auf Änderungen bei Aufgaben zu reagieren.
+ *  Die Klasse aktualisiert die UI-Komponenten basierend auf den Daten aus dem ViewModel.
+ *  Sie bietet Funktionen zum Bearbeiten und Löschen von Events über die Toolbar.
+ * Verantwortliche Person: Leon Schlender und Lisa Addai
+ */
 package de.hsos.eventmate.view;
 
 import android.app.AlertDialog;
@@ -59,6 +68,11 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
     }
 
 
+    /** Statische Methode zum Erstellen einer neuen Instanz des Fragments mit der Event-ID als Argument.
+     *
+     * @param eventId Die ID des anzuzeigenden Events.
+     * @return Eine neue Instanz von EventDetailFragment.
+     */
 
 
     public static GroupFragment newInstance(int eventId) {
@@ -68,6 +82,11 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
         fragment.setArguments(args);
         return fragment;
     }
+
+    /** onCreate
+     * Liest die Event-ID aus den Argumenten aus.
+     * @param savedInstanceState Gespeicherter Zustand
+     */
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -79,6 +98,14 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
             eventId = -1;
         }
     }
+
+    /** onCreateView
+     * Initialisiert die View des Fragments, setzt die ViewModel, RecyclerView, Listener und Observer auf
+     * @param inflater LayoutInflater zum Inflaten der View
+     * @param container Container ViewGroup
+     * @param savedInstanceState Gespeicherter Zustand
+     * @return Die erstellte View
+     **/
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -106,6 +133,12 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
         // Die Root-View zurückgeben
         return binding.getRoot();
     }
+
+    /** onViewCreated
+     * Initialisiert das ViewModel, setzt Observer und ClickListener.
+     * @param view Die erstellte View
+     * @param savedInstanceState Gespeicherter Zustand
+     */
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -150,6 +183,11 @@ popupMenu.show();
         }
     }
 
+
+    /** Methode zum Löschen eines Events mit Bestätigungsdialog.
+     * Zeigt einen AlertDialog an, um das Löschen zu bestätigen.
+     * Wenn bestätigt, wird das Event über das ViewModel gelöscht und zum vorherigen Fragment zurückgekehrt.
+     */
     private void deleteEventWithConfirmation() {
         new AlertDialog.Builder(requireContext())
                 .setTitle("Event löschen")
@@ -167,11 +205,19 @@ popupMenu.show();
     }
 
 
+    /** onDestroyView
+     * Bereinigt die Binding-Referenz, um Speicherlecks zu vermeiden.
+     */
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
     }
+
+    /** Initialisiert das ViewModel mit der übergebenen Event-ID.
+     * @param eventId Die ID des anzuzeigenden Events.
+     */
 
     private void initializeViewModel(Integer eventId) {
         GroupViewModelFactory factory = new GroupViewModelFactory(eventId, requireActivity().getApplication());
@@ -181,14 +227,18 @@ popupMenu.show();
         taskViewModel = new ViewModelProvider(this, taskfactory).get(TaskViewModel.class);
     }
 
-    // No need to pass views anymore, as they are accessible via the binding object
+
     private void initializeCardViews() {
         setUpCardView(binding.dueDate, "Datum", "Datum fehlt", R.drawable.calendar_month_24px);
         setUpCardView(binding.tasksLeft, "Aufgaben", "Aufgaben fehlen", R.drawable.assignment);
     }
 
+    /** Beobachtet Änderungen im ViewModel und aktualisiert die UI entsprechend.
+     * Aktualisiert Titel, Beschreibung, Ort, Datum und Aufgabenliste basierend auf den Daten aus dem ViewModel.
+     * Setzt auch die ProgressBar und deren Text.
+     */
     private void observeViewModel() {
-        // Event data observer
+
 
         groupViewModel.getEvent().observe(getViewLifecycleOwner(), event -> {
             if (event != null && binding != null) {
@@ -244,18 +294,30 @@ popupMenu.show();
 
     }
 
+
+    /** Setzt die RecyclerView für die Aufgabenliste auf.
+     * Initialisiert den TaskAdapter und setzt ihn auf die RecyclerView.
+     * Definiert den OnTaskUpdateListener, um auf Änderungen bei Aufgaben zu reagieren.
+     */
     private void setUpTaskList() {
-        // Access RecyclerView through binding object
+
         binding.taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
         taskAdapter = new TaskAdapter(new ArrayList<>(), TaskAdapter.Mode.EVENT);
         binding.taskList.setAdapter(taskAdapter);
 
         taskAdapter.setOnTaskUpdateListener(task -> {
-          //  taskViewModel.markTaskCompleted(task);
-            taskAdapter.setOnTaskUpdateListener(this);
+         taskAdapter.setOnTaskUpdateListener(this);
         });
     }
 
+
+    /** Hilfsmethode zum Einrichten einer CardView.
+     * Setzt den Titel, Untertitel und das Icon der übergebenen CardView.
+     * @param cardBinding Das Binding-Objekt der CardView
+     * @param title Der Titel der CardView
+     * @param subtitle Der Untertitel der CardView
+     * @param iconResource Die Ressource des Icons der CardView
+     */
 
     private void setUpCardView(DateTimeCardBinding cardBinding, String title, String subtitle, int iconResource) {
 
@@ -266,6 +328,12 @@ popupMenu.show();
         }
     }
 
+
+    /** onTaskCompletedChanged
+     * Wird aufgerufen, wenn sich der Status einer Aufgabe ändert.
+     * Aktualisiert die Aufgabe im ViewModel.
+     * @param task Die aktualisierte Aufgabe
+     */
     @Override
     public void onTaskCompletedChanged(Task task) {
 
