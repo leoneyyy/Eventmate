@@ -166,7 +166,7 @@ popupMenu.show();
 
     }
 
-    // --- Housekeeping: Clean up the binding reference to prevent memory leaks ---
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
@@ -247,7 +247,7 @@ popupMenu.show();
     private void setUpTaskList() {
         // Access RecyclerView through binding object
         binding.taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
-        taskAdapter = new TaskAdapter(new ArrayList<>(),"ㅤ");
+        taskAdapter = new TaskAdapter(new ArrayList<>(), TaskAdapter.Mode.EVENT);
         binding.taskList.setAdapter(taskAdapter);
 
         taskAdapter.setOnTaskUpdateListener(task -> {

@@ -5,9 +5,13 @@ import android.app.Application;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Transformations;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -63,6 +67,20 @@ public class TaskViewModel extends AndroidViewModel {
      taskRepository.saveTask(task);
 
 
+    }
+
+    public LiveData<List<Task>> getTodayTasks() {
+        return Transformations.map(userTasks, tasks -> {
+            if (tasks == null) return new ArrayList<>();
+            List<Task> todayTasks = new ArrayList<>();
+            String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+            for (Task t : tasks) {
+                if (t.getDateTime() != null && t.getDateTime().startsWith(today)) {
+                    todayTasks.add(t);
+                }
+            }
+            return todayTasks;
+        });
     }
 
 

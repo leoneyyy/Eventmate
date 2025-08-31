@@ -1,5 +1,6 @@
 package de.hsos.eventmate.view.task;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,29 +19,33 @@ import de.hsos.eventmate.model.Task;
 
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
+    public enum Mode {
+        EVENT, // Event-Detail-Ansicht (z. B. Verantwortlicher sichtbar)
+        USER,  // Im TaskFragment (nur eigene Aufgaben)
+        TODAY  // HomeFragment (heutige Tasks)
+    }
+
     private List<Task> tasks;
     private OnTaskUpdateListener listener;
     private TaskClickListener taskClickListener;
-    private String eventTitle;
+   // private String eventTitle;
+    private final Mode mode;
 
-    public TaskAdapter(List<Task> tasks, String eventTitle) {
+    public TaskAdapter(List<Task> tasks, Mode mode)  {
         if(tasks != null){
         this.tasks = tasks;}
         else {
             this.tasks = new ArrayList<>();
 
         }
-        this.eventTitle = eventTitle;
+       this.mode = mode;
     }
     public void setOnTaskUpdateListener(OnTaskUpdateListener listener) {
         this.listener = listener;
     }
 
 
-    public void setEventTitle(String eventTitle) {
-        this.eventTitle = eventTitle;
-        notifyDataSetChanged();
-    }
+
     @Override
     public TaskViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.task_item, parent, false);
@@ -51,8 +56,18 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         if(tasks!=null&&position<tasks.size()) {
             Task task = tasks.get(position);
-            if(eventTitle!=null && !eventTitle.isEmpty()){
-            holder.titleTextView.setText(eventTitle);
+            Log.d("TaskAdapter", "Binding Task: " + task.getDescription());
+
+            if (mode == Mode.EVENT) {
+                holder.assignedTo.setVisibility(View.VISIBLE);
+                //   holder.assignedTo.setText(task.getResponsibleUserName());
+            } else {
+                holder.assignedTo.setVisibility(View.GONE);
+            }
+
+
+
+           // holder.titleTextView.setText(eventTitle);
 
 
             holder.descriptionTextView.setText(task.getDescription());
@@ -96,11 +111,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                     popup.show();
                 });
 
-            }else {
-                holder.titleTextView.setText("Kein Event Titel");
 
-
-            }
 
         }
 
@@ -122,7 +133,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 //
 //       View colorCode;
 //
-//       TextView assignedTo;
+      TextView assignedTo;
 
 
 
@@ -145,7 +156,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 //            day = itemView.findViewById(R.id.day);
            time = itemView.findViewById(R.id.time);
 //            colorCode = itemView.findViewById(R.id.colorCode);
-        //  assignedTo = itemView.findViewById(R.id.assignedTo);
+          assignedTo = itemView.findViewById(R.id.assignedTo);
 
         }
     }

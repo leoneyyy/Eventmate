@@ -57,7 +57,7 @@ public class TaskFragment extends Fragment {
     private void setUpTaskListForUser(Integer userID){
         // Access RecyclerView through binding object
         taskList.setLayoutManager(new LinearLayoutManager(requireContext()));
-        taskAdapter = new TaskAdapter(new ArrayList<>(),"Deine Aufgabenㅤ");
+        taskAdapter = new TaskAdapter(new ArrayList<>(), TaskAdapter.Mode.USER);
         taskList.setAdapter(taskAdapter);
 
         taskAdapter.setOnTaskUpdateListener(task -> {
