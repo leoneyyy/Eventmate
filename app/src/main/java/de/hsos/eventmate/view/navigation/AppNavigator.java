@@ -85,4 +85,8 @@ public class AppNavigator implements Navigator {
         transaction.addToBackStack(null);
         transaction.commit();
     }
+
+    public void navigateBack() {
+        fragmentManager.popBackStack();
+    }
 }

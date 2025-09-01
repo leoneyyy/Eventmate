@@ -15,6 +15,7 @@ import de.hsos.eventmate.model.Message;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import android.content.Context;
+import android.util.Log;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -28,7 +29,7 @@ import java.util.concurrent.Executors;
                 Task.class,
                 Message.class
         },
-        version = 7,
+        version = 10,
         exportSchema = false
 )
 @TypeConverters({Converters.class}) // Hier können weitere TypeConverter hinzugefügt werden
@@ -36,7 +37,7 @@ public abstract class AppDataBase extends RoomDatabase {
 
     private static volatile AppDataBase INSTANCE;
     private static final int NUMBER_OF_THREADS = 4;
-    static final ExecutorService databaseWriteExecutor =
+    public static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
 
@@ -73,13 +74,12 @@ public abstract class AppDataBase extends RoomDatabase {
         @Override
         public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
-            // Der Code, der die Fehler verursacht hat, muss hier eingefügt werden.
+            Log.d("DB", "onCreate called!");
             databaseWriteExecutor.execute(() -> {
                 UserDao userDao = INSTANCE.userDao();
 
                 // Reserviere den ersten Nutzer mit der festen ID 1
                 User me = new User.Builder("Ich", "ich@example.com")
-                        .userId(1)
                         .build();
                 userDao.insertUser(me);
 

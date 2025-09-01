@@ -2,6 +2,7 @@ package de.hsos.eventmate.model;
 
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 import java.util.List;
 
@@ -19,8 +20,8 @@ public class User {
 
 
 
-    List<Integer> friendIds;
-    List<Integer> groupIds;
+   // List<Integer> friendIds;
+    //List<Integer> groupIds;
 
     boolean darkModeEnabled;
     boolean notificationsEnabled;
@@ -44,15 +45,15 @@ public class User {
         this.notificationsEnabled = true; // Default value
         this.calendarSyncEnabled = false; // Default value
     }*/
-
+@Ignore
     public User(String trim) {
     }
     private User(Builder builder){
         this.username = builder.username;
         this.email = builder.email;
         this.profilePictureUrl = builder.profilePictureUrl;
-        this.friendIds = builder.friendIds;
-        this.groupIds = builder.groupIds;
+       // this.friendIds = builder.friendIds;
+        //this.groupIds = builder.groupIds;
         this.darkModeEnabled = builder.darkModeEnabled;
         this.notificationsEnabled = builder.notificationsEnabled;
         this.calendarSyncEnabled = builder.calendarSyncEnabled;
@@ -129,14 +130,14 @@ public class User {
     public String getProfilePictureUrl() {
         return profilePictureUrl;
     }
-
+/*
     public List<Integer> getFriendIds() {
         return friendIds;
     }
 
     public List<Integer> getGroupIds() {
         return groupIds;
-    }
+    }*/
 
     public boolean getDarkModeEnabled() {
         return darkModeEnabled;
@@ -167,13 +168,13 @@ public class User {
         this.profilePictureUrl = profilePictureUrl;
     }
 
-    public void setFriendIds(List<Integer> friendIds) {
+  /*  public void setFriendIds(List<Integer> friendIds) {
         this.friendIds = friendIds;
     }
 
     public void setGroupIds(List<Integer> groupIds) {
         this.groupIds = groupIds;
-    }
+    }*/
 
     public void setDarkModeEnabled(boolean darkModeEnabled) {
         this.darkModeEnabled = darkModeEnabled;

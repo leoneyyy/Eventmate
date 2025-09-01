@@ -35,4 +35,7 @@ public interface Navigator {
         void openEventCreation(EventViewModel evm);
 
 
+        void navigateBack();
+
+
 }

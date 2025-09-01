@@ -50,9 +50,11 @@ public static synchronized Repository getInstance(Context context){
 
 }
     public LiveData<List<User>> getAllUsers(){
-    return null;
+    return userDao.getAllUsers();
     }
-    public void insertUser(User user){}
+    public void insertUser(User user){
+
+    }
     public void updateUser(User user){}
      public void deleteUser(User user){}
 

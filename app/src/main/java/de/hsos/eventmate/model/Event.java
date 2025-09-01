@@ -9,7 +9,8 @@ import java.util.List;
 
 @Entity(tableName = "events")
 // Speicherung von Listen ermöglichen
-@TypeConverters({TaskConverter.class})
+@TypeConverters({TaskConverter.class,UserConverter.class})
+
 public class Event {
 
     @androidx.room.PrimaryKey(autoGenerate = true)
@@ -25,6 +26,7 @@ public class Event {
 
     int creatorId;
 
+    List<User> participants;
     List<Integer> participantIds;
 
     List<Task> tasks;
@@ -52,7 +54,8 @@ public class Event {
 
 
 
-        private List<Integer> participantIds;
+       private List<Integer> participantIds;
+        private List<User> participants;
         private String description;
         private List<String> tags;
         private String colorCode;
@@ -65,16 +68,21 @@ public class Event {
             this.assignmentType = assignmentType;
             this.creatorId = creatorId;
         }
-        public Builder participantIds(List<Integer> participantIds) {
-            this.participantIds = participantIds;
+        public Builder participantIds(List<User> participants) {
+            this.participants = participants;
             return this;
         }
+
         public Builder description(String description) {
             this.description = description;
             return this;
         }
         public Builder tags(List<String> tags) {
             this.tags = tags;
+            return this;
+        }
+        public Builder participants(List<User> participants) {
+            this.participants = participants;
             return this;
         }
         public Builder colorCode(String colorCode) {
@@ -98,7 +106,7 @@ public class Event {
         this.location = builder.location;
         this.assignmentType = builder.assignmentType;
         this.creatorId = builder.creatorId;
-        this.participantIds = builder.participantIds;
+        this.participants = builder.participants;
         this.description = builder.description;
         this.tags = builder.tags;
         this.colorCode = builder.colorCode;
@@ -134,6 +142,9 @@ public class Event {
 
     public List<Integer> getParticipantIds() {
         return participantIds;
+    }
+    public List<User> getParticipants() {
+        return participants;
     }
 
     public String getDescription() {
@@ -174,6 +185,9 @@ public class Event {
         this.participantIds = participantIds;
     }
 
+    public void setParticipants(List<User> participants) {
+        this.participants = participants;
+    }
 
     public void setDescription(String description) {
         this.description = description;

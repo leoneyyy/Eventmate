@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+import de.hsos.eventmate.data.IUserRepository;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
@@ -25,12 +26,22 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
  private final MutableLiveData<List<User>> participants = new MutableLiveData<>();
  private final MutableLiveData <List<Task>> tasks = new MutableLiveData<>();
  private final Repository repository;
+ //private final IUserRepository userRepository;
  private final MutableLiveData<String> error_ = new MutableLiveData<>();//Schreibbare Version
     private final MutableLiveData<Boolean> dismissEvent = new MutableLiveData<>();
 
 private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
  public final LiveData<String>error=error_; //Nur lesbare Version
+
+    private final MutableLiveData<List<User>> allUsers = new MutableLiveData<>();
+
+
+
+
+
+
+    public LiveData<List<User>> getAllUsers() { return allUsers; }
 
 
 
@@ -101,6 +112,10 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
     }
 
+    public void loadAllUsers() {
+        repository.getAllUsers().observeForever(users -> allUsers.setValue(users));
+    }
+
     public void addParticipant(String participant) {
         if (participant == null || participant.trim().isEmpty()) {
             return;
@@ -116,6 +131,21 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
         }
 
     }
+
+    public void addParticipant(User participant) {
+        if (participant == null) return;
+
+        List<User> currentParticipants = participants.getValue();
+        if (currentParticipants != null) {
+            currentParticipants.add(participant);
+            participants.setValue(currentParticipants);
+        } else {
+            List<User> newParticipants = new ArrayList<>();
+            newParticipants.add(participant);
+            participants.setValue(newParticipants);
+        }
+    }
+
 
     //Erstellt EventObjket mit allen gesammelten daten und speichert sie in der db
 
@@ -159,6 +189,7 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
         Event event = new Event.Builder(title.getValue(), dateTimeString, location.getValue(), finalAssignmentType, 1)
                 .description(description.getValue())
                 .tasks(tasks.getValue())
+                .participants(participants.getValue())
                 .build();
         if (repository == null) {
             error_.setValue("Fehler beim Erstellen des Events");
@@ -210,6 +241,8 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
     public void updateAssignmentType(String assignmentType) {
         this.assignmentType.setValue(assignmentType);
     }
+
+
 
     private void clearData() {
         title.setValue(null);

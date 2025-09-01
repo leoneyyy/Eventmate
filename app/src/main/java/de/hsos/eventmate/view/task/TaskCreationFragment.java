@@ -2,6 +2,7 @@ package de.hsos.eventmate.view.task;
 
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -23,6 +24,8 @@ import java.util.Date;
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.view.MainActivity;
+import de.hsos.eventmate.view.navigation.Navigator;
+import de.hsos.eventmate.view.navigation.UIController;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
 import de.hsos.eventmate.viewmodel.TaskViewModelFactory;
 
@@ -40,10 +43,24 @@ public class TaskCreationFragment extends Fragment {
     private int eventId;
 
     private Date selectedDateTime;
+    private Navigator navigator;
+    private UIController uiController;
 
     public TaskCreationFragment(TaskViewModel taskViewModel) {
         this.taskViewModel = taskViewModel;
     }
+
+    /*public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof UIController) {
+            uiController = (UIController) context;
+        }
+        if (context instanceof Navigator) {
+            navigator = (Navigator) context;
+        } else {
+            throw new IllegalStateException("Activity must implement Navigator");
+        }
+    }*/
 
 
 
@@ -137,6 +154,15 @@ public class TaskCreationFragment extends Fragment {
     public void onResume(){
 
         super.onResume();
+
+
+        //uiController.updateToolbar("Task erstellen", 0,0);
+        //uiController.showFab(false);
+
+
+      // uiController.updateToolbar("Task erstellen", 0,0);
+
+     // navigator.navigateBack();
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
             mainActivity.updateToolbar("Task erstellen", 0,0);

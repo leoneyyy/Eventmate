@@ -86,22 +86,35 @@ public class TaskViewModel extends AndroidViewModel {
 */
   public LiveData<List<Task>> getTodayTasks() {
       MediatorLiveData<List<Task>> todayTasks = new MediatorLiveData<>();
+
+      // Quelle beobachten
       todayTasks.addSource(userTasks, tasks -> {
-          if (tasks == null) {
-              todayTasks.setValue(new ArrayList<>());
-              return;
-          }
-          List<Task> filtered = new ArrayList<>();
-          String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
-          for (Task t : tasks) {
-              if (t.getDateTime() != null && t.getDateTime().startsWith(today)) {
-                  filtered.add(t);
-              }
-          }
-          todayTasks.setValue(filtered);
+          updateTodayTasks(todayTasks, tasks);
       });
+
+      // Optional: sofort initialisieren, falls schon Werte da
+      if (userTasks.getValue() != null) {
+          updateTodayTasks(todayTasks, userTasks.getValue());
+      }
+
       return todayTasks;
   }
+
+    private void updateTodayTasks(MediatorLiveData<List<Task>> todayTasks, List<Task> tasks) {
+        if (tasks == null) {
+            todayTasks.setValue(new ArrayList<>());
+            return;
+        }
+        List<Task> filtered = new ArrayList<>();
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+        for (Task t : tasks) {
+            if (t.getDateTime() != null && t.getDateTime().startsWith(today)) {
+                filtered.add(t);
+            }
+        }
+        todayTasks.setValue(filtered);
+    }
+
 
 
     public void deleteTask(Task task){

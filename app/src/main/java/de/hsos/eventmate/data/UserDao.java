@@ -7,6 +7,9 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 import androidx.lifecycle.LiveData;
+
+import java.util.List;
+
 import de.hsos.eventmate.model.User;
 
 @Dao
@@ -21,4 +24,6 @@ public interface UserDao {
     void updateUser(User user);
     @Delete
     void deleteUser(User user);
+    @Query("SELECT * FROM users")
+    LiveData<List<User>> getAllUsers();
 }

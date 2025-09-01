@@ -25,9 +25,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import de.hsos.eventmate.R;
+import de.hsos.eventmate.data.AppDataBase;
+import de.hsos.eventmate.model.User;
 import de.hsos.eventmate.view.event.EventCreationFragment;
 import de.hsos.eventmate.view.navigation.AppNavigator;
 import de.hsos.eventmate.view.navigation.Navigator;
+import de.hsos.eventmate.view.navigation.UIController;
 import de.hsos.eventmate.view.task.TaskCreationFragment;
 import de.hsos.eventmate.view.task.TaskFragment;
 import de.hsos.eventmate.viewmodel.ChatViewModel;
@@ -35,7 +38,7 @@ import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
 import de.hsos.eventmate.viewmodel.UserViewModel;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements UIController {
  private UserViewModel userViewModel;
  private EventViewModel eventViewModel;
 
@@ -59,6 +62,7 @@ public class MainActivity extends AppCompatActivity {
         initalizeViews();
         initalizeNavigator();
         initalizeBottomNavigation();
+
 
 
         if(savedInstanceState == null){

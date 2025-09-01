@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
@@ -22,12 +24,15 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 
 import de.hsos.eventmate.R;
 import de.hsos.eventmate.data.Repository;
+import de.hsos.eventmate.model.User;
 import de.hsos.eventmate.view.MainActivity;
 import de.hsos.eventmate.viewmodel.EventCreationViewModel;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 
 /**
  * Fragment zum Erstellen eines neuen Events.
@@ -118,12 +123,14 @@ initalizeViews(view);
 
         // Observers for live data from the ViewModel
         observeViewModel();
+        eventCreationViewModel.loadAllUsers(); // lädt alle User
+        setupParticipantAutoComplete();
 
         datePickerButton.setOnClickListener(v -> showDatePickerDialog());
         timePickerButton.setOnClickListener(v -> showTimePickerDialog());
 
         saveButton.setOnClickListener(v -> saveEvent());
-        addParticipantButton.setOnClickListener(v -> addParticipantToList());
+       // addParticipantButton.setOnClickListener(v -> addParticipantToList());
         addTaskButton.setOnClickListener(v -> addTaskToList());
        assignmentTypeGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
            if (isChecked) {
@@ -217,12 +224,36 @@ initalizeViews(view);
         timePickerDialog.show();
     }
 
-    private void addParticipantToList() {
+   /* private void addParticipantToList() {
         String participant = participantInput.getText().toString().trim();
         if (!participant.isEmpty()) {
             eventCreationViewModel.addParticipant(participant);
         }
         participantInput.setText("");
+    }*/
+    private void setupParticipantAutoComplete() {
+        eventCreationViewModel.getAllUsers().observe(getViewLifecycleOwner(), users -> {
+            List<String> userNames = new ArrayList<>();
+            for (User user : users) userNames.add(user.getUsername());
+
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                    requireContext(),
+                    android.R.layout.simple_dropdown_item_1line,
+                    userNames
+            );
+            AutoCompleteTextView autoCompleteTextView = (AutoCompleteTextView) participantInput;
+            autoCompleteTextView.setAdapter(adapter);
+
+            autoCompleteTextView.setOnItemClickListener((parent, view, position, id) -> {
+                String selected = (String) parent.getItemAtPosition(position);
+                User selectedUser = users.stream()
+                        .filter(u -> u.getUsername().equals(selected))
+                        .findFirst()
+                        .orElse(new User(selected)); // fallback
+                eventCreationViewModel.addParticipant(selectedUser);
+                autoCompleteTextView.setText("");
+            });
+        });
     }
 
     private void addTaskToList() {
