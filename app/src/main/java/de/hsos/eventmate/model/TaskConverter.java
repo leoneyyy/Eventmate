@@ -15,13 +15,15 @@ import java.util.List;
 //Lisa
 public class TaskConverter {
     private static final Gson gson = new Gson();
+
     @TypeConverter
     public String fromTaskList(List<Task> taskList) {
         if (taskList == null) {
             return null;
         }
 
-       Type listType = new TypeToken<List<Task>>() {}.getType();
+        Type listType = new TypeToken<List<Task>>() {
+        }.getType();
         return gson.toJson(taskList, listType);
 
     }
@@ -31,7 +33,8 @@ public class TaskConverter {
         if (taskListString == null) {
             return Collections.emptyList();
         }
-        Type listType = new TypeToken<List<Task>>() {}.getType();
+        Type listType = new TypeToken<List<Task>>() {
+        }.getType();
         return gson.fromJson(taskListString, listType);
     }
 

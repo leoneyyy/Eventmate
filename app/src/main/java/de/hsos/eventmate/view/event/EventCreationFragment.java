@@ -64,7 +64,6 @@ public class EventCreationFragment extends Fragment {
     private MaterialButtonToggleGroup assignmentTypeGroup;
 
 
-
     // This field is no longer needed, as the ViewModel will hold the state
     // private Calendar selectedDateTime;
 
@@ -82,22 +81,23 @@ public class EventCreationFragment extends Fragment {
 
     }
 
-    public void onResume(){
+    public void onResume() {
 
         super.onResume();
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
-            mainActivity.updateToolbar("Event erstellen", 0,R.drawable.outline_close_24);
+            mainActivity.updateToolbar("Event erstellen", 0, R.drawable.outline_close_24);
             mainActivity.showFab(false);
             mainActivity.setToolBarLeftIcon(v -> {
                 getParentFragmentManager().popBackStack();
-                mainActivity.updateToolbar("Home", 0,R.drawable.icon_profile_placeholder2);
+                mainActivity.updateToolbar("Home", 0, R.drawable.icon_profile_placeholder2);
                 mainActivity.showFab(true);
 
             });
 
         }
     }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -118,7 +118,7 @@ public class EventCreationFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.create_new_event_fragment, container, false);
-initalizeViews(view);
+        initalizeViews(view);
 
 
         // Observers for live data from the ViewModel
@@ -130,26 +130,25 @@ initalizeViews(view);
         timePickerButton.setOnClickListener(v -> showTimePickerDialog());
 
         saveButton.setOnClickListener(v -> saveEvent());
-       // addParticipantButton.setOnClickListener(v -> addParticipantToList());
+        // addParticipantButton.setOnClickListener(v -> addParticipantToList());
         addTaskButton.setOnClickListener(v -> addTaskToList());
-       assignmentTypeGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-           if (isChecked) {
-             String assignmentType="";
-             if (checkedId == R.id.random) {
-                 assignmentType = "random";
-             } else if (checkedId == R.id.assign) {
-                 assignmentType = "assign";
-             } else if(checkedId == R.id.selfSelection) {
-                 assignmentType = "SelfSelection";
+        assignmentTypeGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (isChecked) {
+                String assignmentType = "";
+                if (checkedId == R.id.random) {
+                    assignmentType = "random";
+                } else if (checkedId == R.id.assign) {
+                    assignmentType = "assign";
+                } else if (checkedId == R.id.selfSelection) {
+                    assignmentType = "SelfSelection";
 
-             }
-             else {
-                //
-             }
-             eventCreationViewModel.updateAssignmentType(assignmentType);
+                } else {
+                    //
+                }
+                eventCreationViewModel.updateAssignmentType(assignmentType);
 
-           }
-       });
+            }
+        });
 
         return view;
     }
@@ -224,13 +223,13 @@ initalizeViews(view);
         timePickerDialog.show();
     }
 
-   /* private void addParticipantToList() {
-        String participant = participantInput.getText().toString().trim();
-        if (!participant.isEmpty()) {
-            eventCreationViewModel.addParticipant(participant);
-        }
-        participantInput.setText("");
-    }*/
+    /* private void addParticipantToList() {
+         String participant = participantInput.getText().toString().trim();
+         if (!participant.isEmpty()) {
+             eventCreationViewModel.addParticipant(participant);
+         }
+         participantInput.setText("");
+     }*/
     private void setupParticipantAutoComplete() {
         eventCreationViewModel.getAllUsers().observe(getViewLifecycleOwner(), users -> {
             List<String> userNames = new ArrayList<>();
@@ -298,9 +297,9 @@ initalizeViews(view);
 
         // Die Logik für die Erstellung wird nun komplett in der ViewModel ausgeführt.
         eventCreationViewModel.createEvent();
-    if(getParentFragmentManager().getBackStackEntryCount()>0){
-        getParentFragmentManager().popBackStack();
-    }
+        if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+            getParentFragmentManager().popBackStack();
+        }
 
         //dismiss(); //die logik dafür eig in das viewmodel
     }

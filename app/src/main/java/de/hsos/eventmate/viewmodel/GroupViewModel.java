@@ -6,7 +6,7 @@ package de.hsos.eventmate.viewmodel;
  * aktiv. Es lädt die spezifischen Event-Details und die dazugehörigen Tasks,
  * um sie in einer Detailansicht anzuzeigen. Es ist auch für die Berechnung des Fortschritts
  * dieses einen Events verantwortlich.
- *
+ * <p>
  * Verantwortliche Person: Leon Schlender und Lisa Addai
  */
 
@@ -30,19 +30,27 @@ import de.hsos.eventmate.model.Task;
 
 
 public class GroupViewModel extends AndroidViewModel {
-    //private final Repository repository;
     private final IEventRepository eventRepo;
     private final ITaskRepository taskRepo;
     private final LiveData<Event> event;
     private final LiveData<List<Task>> eventTasks;
-    private MediatorLiveData<Integer>progressPercentage = new MediatorLiveData<>();
+    private MediatorLiveData<Integer> progressPercentage = new MediatorLiveData<>();
 
     private final ExecutorService executorService;
 
     private final MutableLiveData<String> participantStatusMessage = new MutableLiveData<>();
 
-    public GroupViewModel(Application application, Integer eventId, IEventRepository eventRepo, ITaskRepository taskRepo)  {
-    super(application);
+
+    /**
+     * Konstruktor
+     *
+     * @param application
+     * @param eventId
+     * @param eventRepo
+     * @param taskRepo
+     */
+    public GroupViewModel(Application application, Integer eventId, IEventRepository eventRepo, ITaskRepository taskRepo) {
+        super(application);
         this.eventRepo = eventRepo;
         this.taskRepo = taskRepo;
 
@@ -50,40 +58,55 @@ public class GroupViewModel extends AndroidViewModel {
         eventTasks = taskRepo.getAllTasks(eventId);
 
         //AppDataBase appDataBase = AppDataBase.getDatabase(application);
-       //repository = new Repository(appDataBase);
-        this.executorService= Executors.newSingleThreadExecutor();
+        //repository = new Repository(appDataBase);
+        this.executorService = Executors.newSingleThreadExecutor();
 
         //Lade Event mit Tasks
         //event = repository.getEventById(eventId);
         //eventTasks = repository.getAllTasks(eventId);
 
-        progressPercentage.addSource(eventTasks,tasks->calculateProgressInPercentage(tasks));
-
+        progressPercentage.addSource(eventTasks, tasks -> calculateProgressInPercentage(tasks));
 
 
     }
 
-
-     public void updateEvent(Event event) {
+    /**
+     * Aktualisiert die Event-Daten im Repository.
+     *
+     * @param event Das zu aktualisierende Event-Objekt.
+     */
+    public void updateEvent(Event event) {
         eventRepo.saveEvent(event);
     }
 
-    private void calculateProgressInPercentage(List<Task> tasks)  {
-    if(tasks!=null&&!tasks.isEmpty()) {
-        int totalTasks = tasks.size();
-        int completedTasks = 0;
-        for (Task task : tasks) {
-            if (task.isCompleted()) {
-                completedTasks++;
-            }
-        }
-        int progressPercentageValue =(int) ((completedTasks/(double)totalTasks) * 100) ;
-        progressPercentage.postValue(progressPercentageValue);
+    /**
+     * Berechnet den Fortschritt des Events basierend auf den abgeschlossenen Tasks.
+     *
+     * @param tasks
+     */
 
-    }else{
-        progressPercentage.postValue(0);
+    private void calculateProgressInPercentage(List<Task> tasks) {
+        if (tasks != null && !tasks.isEmpty()) {
+            int totalTasks = tasks.size();
+            int completedTasks = 0;
+            for (Task task : tasks) {
+                if (task.isCompleted()) {
+                    completedTasks++;
+                }
+            }
+            int progressPercentageValue = (int) ((completedTasks / (double) totalTasks) * 100);
+            progressPercentage.postValue(progressPercentageValue);
+
+        } else {
+            progressPercentage.postValue(0);
+        }
     }
-    }
+
+    /**
+     * Gibt den LiveData-Wert des Fortschritts in Prozent zurück.
+     *
+     * @return LiveData<Integer> mit dem Fortschrittswert in Prozent.
+     */
     public LiveData<Integer> getProgressPercentage() {
         return progressPercentage;
     }
@@ -120,36 +143,71 @@ public void addParticipant(int userId, int eventId){
 }
 
 */
+
+    /**
+     * Entfernt einen Teilnehmer von einem Event.
+     *
+     * @param userId  Die ID des Teilnehmers, der entfernt werden soll.
+     * @param eventId Die ID des Events, von dem der Teilnehmer entfernt werden soll.
+     */
     public void removeParticipantFromEvent(int userId, int eventId) {
         //repository.removeParticipantFromEvent(userId, eventId);
     }
 
-    //Beobachtet Änderungen am Event in der DB, wird über LiveData direkt an die Benutzeroberfläche übergeben
+    /**
+     * Gibt das LiveData-Objekt des Events zurück.
+     *
+     * @return
+     */
     public LiveData<Event> getEvent() {
         return event;
-
-
     }
 
+
+    /**
+     * Gibt die Liste der Tasks für das Event zurück.
+     *
+     * @return LiveData<List < Task>> mit den Tasks des Events.
+     */
     public LiveData<List<Task>> getEventTasks() {
         return eventTasks;
     }
+
+    /**
+     * Fügt eine neue Aufgabe (Task) zum Event hinzu.
+     *
+     * @param task Das hinzuzufügende Task-Objekt.
+     */
     public void updateTask(Task task) {
         taskRepo.saveTask(task);
     }
+
+    /**
+     * Löscht eine Aufgabe (Task) aus dem Event.
+     *
+     * @param task Das zu löschende Task-Objekt.
+     */
     public void deleteTask(Task task) {
         taskRepo.deleteTask(task);
     }
+
+    /**
+     * Gibt die Statusnachricht für Teilnehmeraktionen zurück.
+     *
+     * @return LiveData<String> mit der Statusnachricht.
+     */
     public LiveData<String> getParticipantStatusMessage() {
         return participantStatusMessage;
 
     }
 
-
+    /**
+     * Löscht das Event mit der angegebenen ID.
+     *
+     * @param eventId Die ID des zu löschenden Events.
+     */
     public void deleteEvent(Integer eventId) {
         eventRepo.deleteEvent(eventId);
-
-
 
 
     }

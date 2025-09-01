@@ -15,6 +15,7 @@ import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
+
 import de.hsos.eventmate.model.Event;
 
 
@@ -22,35 +23,34 @@ import de.hsos.eventmate.model.Event;
 public interface EventDao {
 
 
+    @Query("Select * From events where eventId = :eventId Limit 1")
+    LiveData<Event> getEventById(Integer eventId);
 
-@Query("Select * From events where eventId = :eventId Limit 1")
-LiveData<Event> getEventById(Integer eventId);
-@Query("SELECT * FROM events WHERE creatorId = :userId")
-LiveData<List<Event>> getEventsForUser(Integer userId);
-
-
-@Insert(onConflict = OnConflictStrategy.REPLACE)
-void insertEvent(Event event);
-@Update
-
-void updateEvent(Event event);
-
-@Delete
-void deleteEvent(Event event);
+    @Query("SELECT * FROM events WHERE creatorId = :userId")
+    LiveData<List<Event>> getEventsForUser(Integer userId);
 
 
-@Query("DELETE FROM events WHERE eventId = :eventId")
-void deleteEvent(Integer eventId);
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    void insertEvent(Event event);
+
+    @Update
+    void updateEvent(Event event);
+
+    @Delete
+    void deleteEvent(Event event);
+
+
+    @Query("DELETE FROM events WHERE eventId = :eventId")
+    void deleteEvent(Integer eventId);
 
     @Query("SELECT * FROM events WHERE dateTime LIKE :selectedDate || '%'")
     List<Event> getEventsForDate(String selectedDate);
 
-@Query("Select * From events where eventId = :eventID Limit 1")
-Event getEventByIdBlocking(Integer eventID);
+    @Query("Select * From events where eventId = :eventID Limit 1")
+    Event getEventByIdBlocking(Integer eventID);
 
     @Query("SELECT * FROM events WHERE eventId = :eventId LIMIT 1")
     Event getEventByIdSync(Integer eventId);
-
 
 
 }

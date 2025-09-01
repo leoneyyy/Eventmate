@@ -1,13 +1,13 @@
 package de.hsos.eventmate.viewmodel;
 
 
-/**Das EventViewModel verwaltet die Liste aller Events für die
- *  Hauptansicht der App (z.B. den Homescreen). Seine Aufgabe
- *  ist es, Events aus dem Repository abzurufen, ihren Fortschritt zu berechnen
- *  und die aufbereitete Liste der View als LiveData bereitzustellen.
- *
- *  Verantwortliche Person: Lisa Addai
- *
+/**
+ * Das EventViewModel verwaltet die Liste aller Events für die
+ * Hauptansicht der App (z.B. den Homescreen). Seine Aufgabe
+ * ist es, Events aus dem Repository abzurufen, ihren Fortschritt zu berechnen
+ * und die aufbereitete Liste der View als LiveData bereitzustellen.
+ * <p>
+ * Verantwortliche Person: Lisa Addai
  */
 
 import android.app.Application;
@@ -23,6 +23,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
@@ -34,7 +35,7 @@ public class EventViewModel extends AndroidViewModel {
     private LiveData<List<Event>> upcomingEventsForUser;
     private MutableLiveData<Boolean> operationStatus = new MutableLiveData<>();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
-    private MutableLiveData<String> participantStatusMessage=new MutableLiveData<>();
+    private MutableLiveData<String> participantStatusMessage = new MutableLiveData<>();
 
     private MutableLiveData<Date> selectedDate = new MutableLiveData<>();
     private MutableLiveData<List<Event>> eventsForSelectedDate = new MutableLiveData<>();
@@ -44,10 +45,11 @@ public class EventViewModel extends AndroidViewModel {
     private final LiveData<List<Event>> allEvents;
     private final LiveData<List<Task>> allTasks;
     private final MediatorLiveData<List<Event>> eventsWithProgress = new MediatorLiveData<>();
-    private final int eventId=3;
-    public EventViewModel(Application application, Integer userId,Repository repository) {
+    private final int eventId = 3;
+
+    public EventViewModel(Application application, Integer userId, Repository repository) {
         super(application);
-       // AppDataBase database = AppDataBase.getDatabase(application);
+        // AppDataBase database = AppDataBase.getDatabase(application);
         this.repository = repository;
         upcomingEventsForUser = repository.getAllEvents(userId);
 
@@ -60,21 +62,23 @@ public class EventViewModel extends AndroidViewModel {
     }
 
 
-   public void createEvent(Event event) {
-       Log.d("EventViewModel", "createEvent aufgerufen mit: " + event.getTitle());
-    repository.saveEvent(event);
-   }
-   public void updateEvent(Event event) {
-    repository.saveEvent(event);
-   }
-   public void deleteEvent(Event event) {
-    repository.deleteEvent(event);
-   }
+    public void createEvent(Event event) {
+        Log.d("EventViewModel", "createEvent aufgerufen mit: " + event.getTitle());
+        repository.saveEvent(event);
+    }
 
-   public LiveData<String> getParticipantStatusMessage() {
+    public void updateEvent(Event event) {
+        repository.saveEvent(event);
+    }
 
-       return participantStatusMessage;
-   }
+    public void deleteEvent(Event event) {
+        repository.deleteEvent(event);
+    }
+
+    public LiveData<String> getParticipantStatusMessage() {
+
+        return participantStatusMessage;
+    }
 
     private void updateEventsWithProgress(List<Event> events) {
         if (events == null || allTasks.getValue() == null) {
@@ -90,6 +94,7 @@ public class EventViewModel extends AndroidViewModel {
 
         eventsWithProgress.postValue(events);
     }
+
     private List<Task> filterTasksForEvent(List<Task> allTasks, int eventId) {
 
         List<Task> filteredTasks = new ArrayList<>();
@@ -100,6 +105,7 @@ public class EventViewModel extends AndroidViewModel {
         }
         return filteredTasks;
     }
+
     public LiveData<Float> getEventProgress(int eventId) {
         return repository.getEventProgress(eventId);
     }
@@ -107,7 +113,8 @@ public class EventViewModel extends AndroidViewModel {
     public LiveData<List<Event>> getUpcomingEventsForUser() {
         return upcomingEventsForUser;
     }
-    public LiveData<Boolean>getOperationStatus(){
+
+    public LiveData<Boolean> getOperationStatus() {
         return operationStatus;
     }
 
@@ -115,6 +122,7 @@ public class EventViewModel extends AndroidViewModel {
     public void setSelectedDate(Date date) {
         selectedDate.setValue(date);
     }
+
     public LiveData<Date> getSelectedDate() {
         return selectedDate;
     }
@@ -125,6 +133,7 @@ public class EventViewModel extends AndroidViewModel {
             eventsForSelectedDate.postValue(events);
         });
     }
+
     public LiveData<List<Event>> getUpcomingEventsWithProgress() {
         return eventsWithProgress;
     }

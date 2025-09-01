@@ -1,5 +1,4 @@
 /**
- *
  * Fragment zur Anzeige eines Kalenders und der zugehörigen Events.
  * Ermöglicht die Auswahl eines Datums und zeigt die Events für dieses Datum in einer Liste an.
  * Implementiert das EventClickListener Interface, um auf Klicks auf Events zu reagieren.
@@ -16,6 +15,7 @@ import android.widget.CalendarView;
 import android.widget.TextView;
 
 import de.hsos.eventmate.data.AppDataBase;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -80,6 +80,7 @@ public class CalenderFragment extends Fragment implements EventClickListener {
 
         return view;
     }
+
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         navigator = new AppNavigator(this);

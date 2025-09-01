@@ -8,7 +8,6 @@
 package de.hsos.eventmate.view;
 
 
-
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -40,8 +39,8 @@ public class EditEventFragment extends Fragment {
     private Button saveButton;
 
 
-
-    /** Statische Methode zum Erstellen einer neuen Instanz des Fragments mit der Event-ID als Argument.
+    /**
+     * Statische Methode zum Erstellen einer neuen Instanz des Fragments mit der Event-ID als Argument.
      *
      * @param eventId Die ID des zu bearbeitenden Events.
      * @return Eine neue Instanz von EditEventFragment.
@@ -55,8 +54,10 @@ public class EditEventFragment extends Fragment {
         return fragment;
     }
 
-    /** onCreate
+    /**
+     * onCreate
      * Liest die Event-ID aus den Argumenten aus.
+     *
      * @param savedInstanceState Gespeicherter Zustand
      */
 
@@ -69,10 +70,12 @@ public class EditEventFragment extends Fragment {
     }
 
 
-    /** onCreateView
+    /**
+     * onCreateView
      * Inflatet das Layout und initialisiert die UI-Komponenten.
-     * @param inflater LayoutInflater zum Inflaten der View
-     * @param container Container ViewGroup
+     *
+     * @param inflater           LayoutInflater zum Inflaten der View
+     * @param container          Container ViewGroup
      * @param savedInstanceState Gespeicherter Zustand
      * @return Die erstellte View
      */
@@ -90,9 +93,11 @@ public class EditEventFragment extends Fragment {
         return view;
     }
 
-    /** onViewCreated
+    /**
+     * onViewCreated
      * Initialisiert das ViewModel, setzt Observer und ClickListener.
-     * @param view Die erstellte View
+     *
+     * @param view               Die erstellte View
      * @param savedInstanceState Gespeicherter Zustand
      */
 
@@ -116,8 +121,10 @@ public class EditEventFragment extends Fragment {
         saveButton.setOnClickListener(v -> saveEventChanges());
     }
 
-    /** populateUi
+    /**
+     * populateUi
      * Füllt die UI-Komponenten mit den Daten des Events.
+     *
      * @param event Das zu bearbeitende Event.
      */
     private void populateUi(Event event) {
@@ -127,7 +134,8 @@ public class EditEventFragment extends Fragment {
 
     }
 
-    /** saveEventChanges
+    /**
+     * saveEventChanges
      * Speichert die Änderungen des Events über das ViewModel und schließt das Fragment.
      */
 

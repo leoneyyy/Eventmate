@@ -4,6 +4,7 @@ package de.hsos.eventmate.model;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
+
 import java.util.List;
 
 
@@ -19,8 +20,7 @@ public class User {
     String profilePictureUrl;
 
 
-
-   // List<Integer> friendIds;
+    // List<Integer> friendIds;
     //List<Integer> groupIds;
 
     boolean darkModeEnabled;
@@ -32,27 +32,27 @@ public class User {
     }
 
 
-
-/*
-    public User(int userId, String username, String email) {
-        this.userId = userId;
-        this.username = username;
-        this.email = email;
-        this.profilePictureUrl = "";
-        this.friendIds = new ArrayList<>(); // Initialize as empty list if needed
-        this.groupIds = new ArrayList<>(); // Initialize as empty list if needed
-        this.darkModeEnabled = false; // Default value
-        this.notificationsEnabled = true; // Default value
-        this.calendarSyncEnabled = false; // Default value
-    }*/
-@Ignore
+    /*
+        public User(int userId, String username, String email) {
+            this.userId = userId;
+            this.username = username;
+            this.email = email;
+            this.profilePictureUrl = "";
+            this.friendIds = new ArrayList<>(); // Initialize as empty list if needed
+            this.groupIds = new ArrayList<>(); // Initialize as empty list if needed
+            this.darkModeEnabled = false; // Default value
+            this.notificationsEnabled = true; // Default value
+            this.calendarSyncEnabled = false; // Default value
+        }*/
+    @Ignore
     public User(String trim) {
     }
-    private User(Builder builder){
+
+    private User(Builder builder) {
         this.username = builder.username;
         this.email = builder.email;
         this.profilePictureUrl = builder.profilePictureUrl;
-       // this.friendIds = builder.friendIds;
+        // this.friendIds = builder.friendIds;
         //this.groupIds = builder.groupIds;
         this.darkModeEnabled = builder.darkModeEnabled;
         this.notificationsEnabled = builder.notificationsEnabled;
@@ -60,7 +60,7 @@ public class User {
 
     }
 
-    public static class Builder{
+    public static class Builder {
 
         private String username;
         private String email;
@@ -78,38 +78,45 @@ public class User {
             this.username = username;
             this.email = email;
         }
+
         public Builder userId(int id) {
             this.userId = id;
             return this;
         }
+
         public Builder profilePictureUrl(String profilePictureUrl) {
             this.profilePictureUrl = profilePictureUrl;
             return this;
         }
+
         public Builder friendIds(List<Integer> friendIds) {
             this.friendIds = friendIds;
             return this;
         }
+
         public Builder groupIds(List<Integer> groupIds) {
             this.groupIds = groupIds;
             return this;
         }
+
         public Builder darkModeEnabled(boolean darkModeEnabled) {
             this.darkModeEnabled = darkModeEnabled;
             return this;
         }
+
         public Builder notificationsEnabled(boolean notificationsEnabled) {
             this.notificationsEnabled = notificationsEnabled;
             return this;
         }
+
         public Builder calendarSyncEnabled(boolean calendarSyncEnabled) {
             this.calendarSyncEnabled = calendarSyncEnabled;
             return this;
         }
+
         public User build() {
             return new User(this);
         }
-
 
 
     }
@@ -189,7 +196,6 @@ public class User {
     }
 
     // Business Methods
-
 
 
 }

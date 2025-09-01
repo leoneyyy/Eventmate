@@ -12,6 +12,7 @@ import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.User;
 import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.Message;
+
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import android.content.Context;

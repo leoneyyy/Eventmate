@@ -1,11 +1,10 @@
 /**
- *
- *  die Klasse stellt die EventDetail-Ansicht dar.
- *  Sie zeigt detaillierte Informationen zu einem ausgewählten Event an, einschließlich Titel, Beschreibung, Ort, Datum und einer Liste von Aufgaben.
- *  Die Klasse verwendet ViewModel, um Event-Daten zu verwalten und zu beobachten.
- *  Sie implementiert auch die OnTaskUpdateListener-Schnittstelle, um auf Änderungen bei Aufgaben zu reagieren.
- *  Die Klasse aktualisiert die UI-Komponenten basierend auf den Daten aus dem ViewModel.
- *  Sie bietet Funktionen zum Bearbeiten und Löschen von Events über die Toolbar.
+ * die Klasse stellt die EventDetail-Ansicht dar.
+ * Sie zeigt detaillierte Informationen zu einem ausgewählten Event an, einschließlich Titel, Beschreibung, Ort, Datum und einer Liste von Aufgaben.
+ * Die Klasse verwendet ViewModel, um Event-Daten zu verwalten und zu beobachten.
+ * Sie implementiert auch die OnTaskUpdateListener-Schnittstelle, um auf Änderungen bei Aufgaben zu reagieren.
+ * Die Klasse aktualisiert die UI-Komponenten basierend auf den Daten aus dem ViewModel.
+ * Sie bietet Funktionen zum Bearbeiten und Löschen von Events über die Toolbar.
  * Verantwortliche Person: Leon Schlender und Lisa Addai
  */
 package de.hsos.eventmate.view;
@@ -71,7 +70,8 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
     }
 
 
-    /** Statische Methode zum Erstellen einer neuen Instanz des Fragments mit der Event-ID als Argument.
+    /**
+     * Statische Methode zum Erstellen einer neuen Instanz des Fragments mit der Event-ID als Argument.
      *
      * @param eventId Die ID des anzuzeigenden Events.
      * @return Eine neue Instanz von EventDetailFragment.
@@ -86,8 +86,10 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
         return fragment;
     }
 
-    /** onCreate
+    /**
+     * onCreate
      * Liest die Event-ID aus den Argumenten aus.
+     *
      * @param savedInstanceState Gespeicherter Zustand
      */
 
@@ -102,10 +104,12 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
         }
     }
 
-    /** onCreateView
+    /**
+     * onCreateView
      * Initialisiert die View des Fragments, setzt die ViewModel, RecyclerView, Listener und Observer auf
-     * @param inflater LayoutInflater zum Inflaten der View
-     * @param container Container ViewGroup
+     *
+     * @param inflater           LayoutInflater zum Inflaten der View
+     * @param container          Container ViewGroup
      * @param savedInstanceState Gespeicherter Zustand
      * @return Die erstellte View
      **/
@@ -138,9 +142,11 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
         return binding.getRoot();
     }
 
-    /** onViewCreated
+    /**
+     * onViewCreated
      * Initialisiert das ViewModel, setzt Observer und ClickListener.
-     * @param view Die erstellte View
+     *
+     * @param view               Die erstellte View
      * @param savedInstanceState Gespeicherter Zustand
      */
 
@@ -150,10 +156,10 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
         // It's good practice to interact with the Activity's UI in onViewCreated
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
-            mainActivity.updateToolbar("Event Details", R.drawable.more,R.drawable.outline_arrow_back);
+            mainActivity.updateToolbar("Event Details", R.drawable.more, R.drawable.outline_arrow_back);
             mainActivity.setToolBarLeftIcon(v -> {
-getParentFragmentManager().popBackStack();
-                mainActivity.updateToolbar("Home",0,R.drawable.icon_profile_placeholder2);
+                getParentFragmentManager().popBackStack();
+                mainActivity.updateToolbar("Home", 0, R.drawable.icon_profile_placeholder2);
             });
             //Logik onClickListener für rechtes icon
             mainActivity.setToolBarRightIcon(v -> {
@@ -161,8 +167,8 @@ getParentFragmentManager().popBackStack();
                 popupMenu.getMenuInflater().inflate(R.menu.event_options_menu, popupMenu.getMenu());
 
                 popupMenu.setOnMenuItemClickListener(item -> {
-                    int id=item.getItemId();
-                    if(id==R.id.action_edit_event){
+                    int id = item.getItemId();
+                    if (id == R.id.action_edit_event) {
                         if (eventId != null && eventId != -1) {
                             EditEventFragment editFragment = EditEventFragment.newInstance(eventId);
                             getParentFragmentManager().beginTransaction()
@@ -172,7 +178,7 @@ getParentFragmentManager().popBackStack();
                         }
                         //Edit event
                         return true;
-                    }else if(id==R.id.action_delete_event){
+                    } else if (id == R.id.action_delete_event) {
                         //Delete event
                         deleteEventWithConfirmation();
 
@@ -181,14 +187,15 @@ getParentFragmentManager().popBackStack();
 
                     return false;
                 });
-popupMenu.show();
+                popupMenu.show();
             });
 
         }
     }
 
 
-    /** Methode zum Löschen eines Events mit Bestätigungsdialog.
+    /**
+     * Methode zum Löschen eines Events mit Bestätigungsdialog.
      * Zeigt einen AlertDialog an, um das Löschen zu bestätigen.
      * Wenn bestätigt, wird das Event über das ViewModel gelöscht und zum vorherigen Fragment zurückgekehrt.
      */
@@ -209,7 +216,8 @@ popupMenu.show();
     }
 
 
-    /** onDestroyView
+    /**
+     * onDestroyView
      * Bereinigt die Binding-Referenz, um Speicherlecks zu vermeiden.
      */
 
@@ -219,7 +227,9 @@ popupMenu.show();
         binding = null;
     }
 
-    /** Initialisiert das ViewModel mit der übergebenen Event-ID.
+    /**
+     * Initialisiert das ViewModel mit der übergebenen Event-ID.
+     *
      * @param eventId Die ID des anzuzeigenden Events.
      */
 
@@ -237,7 +247,8 @@ popupMenu.show();
         setUpCardView(binding.tasksLeft, "Aufgaben", "Aufgaben fehlen", R.drawable.assignment);
     }
 
-    /** Beobachtet Änderungen im ViewModel und aktualisiert die UI entsprechend.
+    /**
+     * Beobachtet Änderungen im ViewModel und aktualisiert die UI entsprechend.
      * Aktualisiert Titel, Beschreibung, Ort, Datum und Aufgabenliste basierend auf den Daten aus dem ViewModel.
      * Setzt auch die ProgressBar und deren Text.
      */
@@ -290,7 +301,7 @@ popupMenu.show();
                 binding.progressBar.setProgress(percentage);
 
 
-               binding.progressHeading.setText(3 + "%");
+                binding.progressHeading.setText(3 + "%");
             }
         });
 
@@ -300,7 +311,8 @@ popupMenu.show();
     }
 
 
-    /** Setzt die RecyclerView für die Aufgabenliste auf.
+    /**
+     * Setzt die RecyclerView für die Aufgabenliste auf.
      * Initialisiert den TaskAdapter und setzt ihn auf die RecyclerView.
      * Definiert den OnTaskUpdateListener, um auf Änderungen bei Aufgaben zu reagieren.
      */
@@ -311,16 +323,14 @@ popupMenu.show();
         binding.taskList.setAdapter(taskAdapter);
 
         taskAdapter.setOnTaskUpdateListener(task -> {
-         taskAdapter.setOnTaskUpdateListener(this);
+            taskAdapter.setOnTaskUpdateListener(this);
         });
     }
 
     private void setUpParticipantList() {
         binding.participantList.setLayoutManager(new LinearLayoutManager(requireContext()));
-        userAdapter= new UserAdapter(new ArrayList<>());
+        userAdapter = new UserAdapter(new ArrayList<>());
         binding.participantList.setAdapter(userAdapter);
-
-
 
 
     }
@@ -334,15 +344,13 @@ popupMenu.show();
     }
 
 
-
-
-
-
-    /** Hilfsmethode zum Einrichten einer CardView.
+    /**
+     * Hilfsmethode zum Einrichten einer CardView.
      * Setzt den Titel, Untertitel und das Icon der übergebenen CardView.
-     * @param cardBinding Das Binding-Objekt der CardView
-     * @param title Der Titel der CardView
-     * @param subtitle Der Untertitel der CardView
+     *
+     * @param cardBinding  Das Binding-Objekt der CardView
+     * @param title        Der Titel der CardView
+     * @param subtitle     Der Untertitel der CardView
      * @param iconResource Die Ressource des Icons der CardView
      */
 
@@ -356,9 +364,11 @@ popupMenu.show();
     }
 
 
-    /** onTaskCompletedChanged
+    /**
+     * onTaskCompletedChanged
      * Wird aufgerufen, wenn sich der Status einer Aufgabe ändert.
      * Aktualisiert die Aufgabe im ViewModel.
+     *
      * @param task Die aktualisierte Aufgabe
      */
     @Override

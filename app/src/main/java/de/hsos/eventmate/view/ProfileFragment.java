@@ -1,10 +1,11 @@
 package de.hsos.eventmate.view;
 
-/** dieses Fragment stellt das Profil des Benutzers dar, einschließlich Profilbild, Name, E-Mail und Einstellungen wie Dunkelmodus, Benachrichtigungen und Kalender-Synchronisierung.
+/**
+ * dieses Fragment stellt das Profil des Benutzers dar, einschließlich Profilbild, Name, E-Mail und Einstellungen wie Dunkelmodus, Benachrichtigungen und Kalender-Synchronisierung.
  * Es zeigt auch Statistiken über die vom Benutzer erstellten Events an.
  * Verantwortliche Person: Leon Schlender
- *
- * */
+ */
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -91,7 +92,6 @@ public class ProfileFragment extends Fragment {
         darkModeSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             handleDarkModeToggle(isChecked);
         });
-
 
 
         notificationSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {

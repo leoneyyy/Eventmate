@@ -19,9 +19,10 @@ import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.viewmodel.GroupViewModel;
 
 /**
- *To use a RecyclerView, you need to create an adapter and define the ViewHolder.
+ * To use a RecyclerView, you need to create an adapter and define the ViewHolder.
  * VErantwortlich dafür, dass Event Objekte aus dem View Model in die einzelnen Listeneinträge umzuwandeln
- Lisa und Leon*/
+ * Lisa und Leon
+ */
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
@@ -31,26 +32,24 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     private GroupViewModel eventDetailViewModel;
 
 
-
-
     public EventAdapter(List<Event> events, EventClickListener eventClickListener) {
-if(events != null) {
-    this.events = events;
-}else{
-    this.events= Collections.emptyList();
-}
-this.eventClickListener=eventClickListener;
+        if (events != null) {
+            this.events = events;
+        } else {
+            this.events = Collections.emptyList();
+        }
+        this.eventClickListener = eventClickListener;
 
     }
 
     public EventViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         //Layout für einzelnen Listeneintrag Laden
 
-    View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.event_item, parent, false);
-    return new EventViewHolder(view);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.event_item, parent, false);
+        return new EventViewHolder(view);
     }
 
-//innere klasse, da sie nur vom Adapter benötigt wird
+    //innere klasse, da sie nur vom Adapter benötigt wird
     //Speichert referenzen auf die einzelnen Views aus dem Layout
     class EventViewHolder extends RecyclerView.ViewHolder {
 
@@ -59,22 +58,20 @@ this.eventClickListener=eventClickListener;
         public TextView progressTextView;
         public ProgressBar progressBar;
 
-       public  LinearLayout  membersLayout;
+        public LinearLayout membersLayout;
         public TextView moreMembersTextView;
-     public Button viewDetailsButton;
+        public Button viewDetailsButton;
 
 
-
-
-        public EventViewHolder(View itemView)   {
+        public EventViewHolder(View itemView) {
             super(itemView);
 
-           initializeEvent();
+            initializeEvent();
 
 
         }
 
-        public void initializeEvent(){
+        public void initializeEvent() {
             eventTitelTextView = itemView.findViewById(R.id.card_title);
             subtitelTextView = itemView.findViewById(R.id.card_subtitle);
             progressTextView = itemView.findViewById(R.id.progressInPercent);
@@ -86,13 +83,12 @@ this.eventClickListener=eventClickListener;
         }
 
     }
+
     //Daten des Events werden mit dem Views im Viewholder verbunden
     @Override
     public void onBindViewHolder(EventViewHolder holder, int position) {
 
-bindData(holder,position);
-
-
+        bindData(holder, position);
 
 
     }
@@ -112,19 +108,20 @@ bindData(holder,position);
         notifyDataSetChanged();
     }
 
-    private void setUpClickListeners(){
+    private void setUpClickListeners() {
 
     }
-    private void bindData( EventViewHolder holder, int position){
 
-        if(events!=null&&position<events.size()) {
+    private void bindData(EventViewHolder holder, int position) {
+
+        if (events != null && position < events.size()) {
             Event event = events.get(position);
             holder.eventTitelTextView.setText(event.getTitle());
             holder.subtitelTextView.setText(event.getDateTime().toString());
 
             int progress = event.getProgress();
 
-            holder.progressTextView.setText(progress+"%");
+            holder.progressTextView.setText(progress + "%");
 
 
             holder.progressBar.setProgress(progress);

@@ -1,5 +1,6 @@
-/** Generische ViewModelFactory um ViewModels zu erstellen
- *
+/**
+ * Generische ViewModelFactory um ViewModels zu erstellen
+ * <p>
  * Verantwortliche Person: Lisa Addai
  */
 
@@ -13,8 +14,6 @@ import androidx.lifecycle.ViewModelProvider;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
-
-import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
 
 public class GenericViewModelFactory implements ViewModelProvider.Factory {
@@ -24,18 +23,17 @@ public class GenericViewModelFactory implements ViewModelProvider.Factory {
     private final Integer userID;
 
 
-
     private final Map<Class<? extends ViewModel>, Supplier<ViewModel>> creators;
 
-    public GenericViewModelFactory(Application application, Repository repository,Integer userID) {
+    public GenericViewModelFactory(Application application, Repository repository, Integer userID) {
         this.application = application;
         this.repository = repository;
         this.userID = userID;
 
-        this.creators=new HashMap<>();
+        this.creators = new HashMap<>();
 
 
-        creators.put(EventViewModel.class, () -> new EventViewModel(application,userID,repository));
+        creators.put(EventViewModel.class, () -> new EventViewModel(application, userID, repository));
 
 
     }
@@ -49,7 +47,7 @@ public class GenericViewModelFactory implements ViewModelProvider.Factory {
                     creator = entry.getValue();
                     break;
                 }
-    }
+            }
             if (creator == null) {
                 throw new IllegalArgumentException("unknown model class " + modelClass);
             }
@@ -59,7 +57,6 @@ public class GenericViewModelFactory implements ViewModelProvider.Factory {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
 
 
     }

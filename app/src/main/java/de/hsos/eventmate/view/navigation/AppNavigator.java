@@ -14,8 +14,8 @@ import de.hsos.eventmate.viewmodel.TaskViewModel;
 /**
  * Navigator für Navigation zwischen Fragments.
  * Unterstützt sowohl Activity als auch Fragment als Ausgangspunkt.
- *
- *  -Verantwortliche Person: Lisa Addai
+ * <p>
+ * -Verantwortliche Person: Lisa Addai
  */
 public class AppNavigator implements Navigator {
 

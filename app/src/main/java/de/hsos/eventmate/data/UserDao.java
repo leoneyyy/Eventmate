@@ -20,10 +20,13 @@ public interface UserDao {
 
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     void insertUser(User user);
+
     @Update
     void updateUser(User user);
+
     @Delete
     void deleteUser(User user);
+
     @Query("SELECT * FROM users")
     LiveData<List<User>> getAllUsers();
 }

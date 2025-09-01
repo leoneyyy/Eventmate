@@ -1,4 +1,5 @@
-/** ViewModel für die Event-Erstellung
+/**
+ * ViewModel für die Event-Erstellung
  * Verantwortliche Person: Lisa Addai und Leon Schlender
  */
 
@@ -15,34 +16,28 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-import java.util.Random;
-
-import de.hsos.eventmate.data.IUserRepository;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
 import de.hsos.eventmate.model.User;
 
 public class EventCreationViewModel extends ViewModel {
- private final MutableLiveData<String> title = new MutableLiveData<>();
- private final MutableLiveData<String> description = new MutableLiveData<>();
- private final MutableLiveData<String> location = new MutableLiveData<>();
-private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLiveData<>();
- private final MutableLiveData<List<User>> participants = new MutableLiveData<>();
- private final MutableLiveData <List<Task>> tasks = new MutableLiveData<>();
- private final Repository repository;
+    private final MutableLiveData<String> title = new MutableLiveData<>();
+    private final MutableLiveData<String> description = new MutableLiveData<>();
+    private final MutableLiveData<String> location = new MutableLiveData<>();
+    private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLiveData<>();
+    private final MutableLiveData<List<User>> participants = new MutableLiveData<>();
+    private final MutableLiveData<List<Task>> tasks = new MutableLiveData<>();
+    private final Repository repository;
 
- private final MutableLiveData<String> error_ = new MutableLiveData<>();//Schreibbare Version
+    private final MutableLiveData<String> error_ = new MutableLiveData<>();//Schreibbare Version
     private final MutableLiveData<Boolean> dismissEvent = new MutableLiveData<>();
 
-private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
+    private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
- public final LiveData<String>error=error_; //Nur lesbare Version
+    public final LiveData<String> error = error_; //Nur lesbare Version
 
     private final MutableLiveData<List<User>> allUsers = new MutableLiveData<>();
-
-
-
 
 
     /** Gibt die Liste aller Benutzer zurück.
@@ -50,8 +45,9 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
      * um die Liste der Benutzer zu erhalten.
      * @return Die Liste aller Benutzer als LiveData<List<User>>.
      */
-    public LiveData<List<User>> getAllUsers() { return allUsers; }
-
+    public LiveData<List<User>> getAllUsers() {
+        return allUsers;
+    }
 
 
     /** Konstruktor für das EventCreationViewModel.
@@ -96,6 +92,7 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
     public MutableLiveData<Boolean> getDismissEvent() {
         return dismissEvent;
     }
+
     /** Gibt die Fehlermeldung zurück.
      *
      * @return Die Fehlermeldung als MutableLiveData<String>.
@@ -168,10 +165,10 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
         }
 
         List<Task> currentTasks = tasks.getValue();
-        if (currentTasks != null&& !task.trim().isEmpty()) {
+        if (currentTasks != null && !task.trim().isEmpty()) {
             currentTasks.add(new Task(task.trim()));
             tasks.setValue(currentTasks);
-        }else{
+        } else {
             List<Task> newTasks = new ArrayList<>();
             newTasks.add(new Task(task.trim()));
             tasks.setValue(newTasks);
@@ -187,7 +184,6 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
     public void loadAllUsers() {
         repository.getAllUsers().observeForever(users -> allUsers.setValue(users));
     }
-
 
 
     /** Fügt einen Teilnehmer zur Teilnehmerliste hinzu.
@@ -206,7 +202,6 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
             participants.setValue(newParticipants);
         }
     }
-
 
 
     /** Erstellt ein Event basierend auf den eingegebenen Daten.

@@ -1,6 +1,7 @@
 package de.hsos.eventmate.view;
 
-/** * SplashActivity zeigt einen Startbildschirm für eine kurze Dauer an, bevor zur MainActivity gewechselt wird.
+/**
+ * SplashActivity zeigt einen Startbildschirm für eine kurze Dauer an, bevor zur MainActivity gewechselt wird.
  * Dies wird durch einen Handler mit einer Verzögerung von 2 Sekunden realisiert.
  * Nach Ablauf der Zeit wird die MainActivity gestartet und die SplashActivity beendet.
  * * Verantwortliche Person: Lisa Addai
@@ -29,18 +30,18 @@ public class SplashActivity extends AppCompatActivity {
         setContentView(R.layout.splash_screen_activity);
 
 
-  new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
-      @Override
-      public void run() {
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
 
-          Intent intent = new Intent(SplashActivity.this, MainActivity.class);
+                Intent intent = new Intent(SplashActivity.this, MainActivity.class);
 
-          startActivity(intent);
+                startActivity(intent);
 
-          SplashActivity.this.finish();
+                SplashActivity.this.finish();
 
-      }
-        },2000);
+            }
+        }, 2000);
 
     }
 }

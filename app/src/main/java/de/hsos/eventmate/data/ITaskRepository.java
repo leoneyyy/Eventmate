@@ -14,9 +14,8 @@ public interface ITaskRepository {
     void saveTask(Task task);
 
     void deleteTask(Task task);
-     LiveData<List<Task>> getTasksForUser(int userId);
 
-
+    LiveData<List<Task>> getTasksForUser(int userId);
 
 
 }

@@ -17,7 +17,8 @@ public class Task {
     String dateTime;
 
     @Ignore
-    public Task() {}
+    public Task() {
+    }
 
     public Task(Integer eventId, String description) {
         this.eventId = eventId;
@@ -35,7 +36,6 @@ public class Task {
         this.isCompleted = false;
 
     }
-
 
 
     public static class Builder {
@@ -116,9 +116,11 @@ public class Task {
     public void setCompleted(boolean completed) {
         isCompleted = completed;
     }
+
     public String getDateTime() {
         return dateTime;
     }
+
     public void setDateTime(String dateTime) {
         this.dateTime = dateTime;
     }

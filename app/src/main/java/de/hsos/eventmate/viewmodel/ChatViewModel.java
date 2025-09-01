@@ -17,28 +17,41 @@ import de.hsos.eventmate.model.Message;
 
 public class ChatViewModel extends AndroidViewModel {
 
-    public ChatViewModel(Application application) {
-        super(application);
-    }
-
     Repository repository;
 
     MutableLiveData<List<Message>> chatMessages;
 
+
+    /**
+     * Konstruktor
+     *
+     * @param application
+     */
+    public ChatViewModel(Application application) {
+        super(application);
+    }
+
+
+    /**
+     * Lädt die Chat-Nachrichten für ein bestimmtes Event.
+     *
+     * @param eventId
+     */
     public void loadChatMessages(Integer eventId) {
 
         chatMessages = (MutableLiveData<List<Message>>) repository.getMessagesForEvent(eventId);
     }
 
+
+    /**
+     * Sendet eine neue Chat-Nachricht.
+     *
+     * @param message
+     */
     public void sendMessage(Message message) {
 
         repository.insertMessage(message);
     }
-
-
-
-
-
 
 
 }

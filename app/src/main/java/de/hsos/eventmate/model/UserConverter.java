@@ -22,7 +22,8 @@ public class UserConverter {
     @TypeConverter
     public static List<User> toUserList(String data) {
         if (data == null || data.isEmpty()) return new ArrayList<>();
-        Type listType = new TypeToken<List<User>>() {}.getType();
+        Type listType = new TypeToken<List<User>>() {
+        }.getType();
         return gson.fromJson(data, listType);
     }
 }

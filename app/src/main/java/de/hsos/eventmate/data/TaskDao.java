@@ -18,9 +18,11 @@ public interface TaskDao {
     LiveData<Task> getTaskById(Integer taskId);
 
 
-//LiveData ist reaktiv, es beobachtet die Datenbank, wenn etwas geändert wird bekommt, das Viewmodel UI sofort die neuen
-//Werte, also perfekt für Listen, Detailansichten Kalender usw.
- // kein eigener Threat nötig, asynchroner Zugriff, UI-Layer(Viewmodel,View)
+    /**
+     * LiveData ist reaktiv, es beobachtet die Datenbank, wenn etwas geändert wird bekommt, das Viewmodel UI sofort die neuen
+     * Werte, also perfekt für Listen, Detailansichten Kalender usw.
+     * kein eigener Threat nötig, asynchroner Zugriff, UI-Layer(Viewmodel,View)
+     */
     @Query("SELECT * FROM tasks WHERE eventId = :eventId")
     LiveData<List<Task>> getTasksForEvent(Integer eventId);
 
@@ -37,9 +39,11 @@ public interface TaskDao {
     @Query("SELECT * FROM tasks WHERE assignedToUserId = :userId")
     LiveData<List<Task>> getTasksForUser(int userId);
 
-    //Blockierende Version, innerhalb von Hintergrund Threats, wenn der Wert sofort benötigt wird, ohne auf LiveData updates zu warten
-    //sondern sofort den akktuellen Wert zurückliefern
-    //geeignet für Berechnungen und entscheidungen, Synchron, im Repository
+    /**
+     * Blockierende Version, innerhalb von Hintergrund Threats, wenn der Wert sofort benötigt wird, ohne auf LiveData updates zu warten
+     * sondern sofort den akktuellen Wert zurückliefern
+     * geeignet für Berechnungen und entscheidungen, Synchron, im Repository
+     */
 
     @Query("SELECT * FROM tasks WHERE eventId = :eventId")
     List<Task> getTasksForEventBlocking(Integer eventId);

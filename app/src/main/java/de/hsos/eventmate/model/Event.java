@@ -9,7 +9,7 @@ import java.util.List;
 
 @Entity(tableName = "events")
 // Speicherung von Listen ermöglichen
-@TypeConverters({TaskConverter.class,UserConverter.class})
+@TypeConverters({TaskConverter.class, UserConverter.class})
 
 public class Event {
 
@@ -45,7 +45,7 @@ public class Event {
     }
 
 
-    public static class Builder{
+    public static class Builder {
         private String title;
         private String dateTime;
         private String location;
@@ -53,8 +53,7 @@ public class Event {
         private int creatorId;
 
 
-
-       private List<Integer> participantIds;
+        private List<Integer> participantIds;
         private List<User> participants;
         private String description;
         private List<String> tags;
@@ -68,6 +67,7 @@ public class Event {
             this.assignmentType = assignmentType;
             this.creatorId = creatorId;
         }
+
         public Builder participantIds(List<User> participants) {
             this.participants = participants;
             return this;
@@ -77,22 +77,27 @@ public class Event {
             this.description = description;
             return this;
         }
+
         public Builder tags(List<String> tags) {
             this.tags = tags;
             return this;
         }
+
         public Builder participants(List<User> participants) {
             this.participants = participants;
             return this;
         }
+
         public Builder colorCode(String colorCode) {
             this.colorCode = colorCode;
             return this;
         }
+
         public Builder tasks(List<Task> tasks) {
             this.tasks = tasks;
             return this;
         }
+
         public Event build() {
             return new Event(this);
         }
@@ -100,7 +105,7 @@ public class Event {
 
     }
 
-    private Event(Builder builder){
+    private Event(Builder builder) {
         this.title = builder.title;
         this.dateTime = builder.dateTime;
         this.location = builder.location;
@@ -114,9 +119,7 @@ public class Event {
     }
 
 
-
-
-   public Integer getEventId() {
+    public Integer getEventId() {
         return eventId;
     }
 
@@ -143,6 +146,7 @@ public class Event {
     public List<Integer> getParticipantIds() {
         return participantIds;
     }
+
     public List<User> getParticipants() {
         return participants;
     }
@@ -164,15 +168,15 @@ public class Event {
         this.title = title;
     }
 
-   public void setDateTime(String dateTime) {
+    public void setDateTime(String dateTime) {
         this.dateTime = dateTime;
     }
 
-   public void setLocation(String location) {
+    public void setLocation(String location) {
         this.location = location;
     }
 
-   public void setAssignmentType(String assignmentType) {
+    public void setAssignmentType(String assignmentType) {
         this.assignmentType = assignmentType;
     }
 
@@ -204,11 +208,10 @@ public class Event {
     public List<Task> getTasks() {
         return tasks;
     }
+
     public void setTasks(List<Task> tasks) {
         this.tasks = tasks;
     }
-
-
 
 
     public List<String> getMemberAvatarUrls() {

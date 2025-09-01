@@ -1,8 +1,8 @@
 package de.hsos.eventmate.util;
 
 
-
 import java.util.List;
+
 import de.hsos.eventmate.model.Task;
 
 public final class ProgressCalculator {

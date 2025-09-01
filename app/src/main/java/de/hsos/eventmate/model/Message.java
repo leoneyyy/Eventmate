@@ -30,9 +30,11 @@ public class Message {
     public int getMessageId() {
         return messageId;
     }
+
     public String getEventId() {
         return eventId;
     }
+
     public String getSenderId() {
         return senderId;
     }
