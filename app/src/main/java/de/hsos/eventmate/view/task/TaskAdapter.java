@@ -43,6 +43,9 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     public void setOnTaskUpdateListener(OnTaskUpdateListener listener) {
         this.listener = listener;
     }
+    public void setOnTaskActionListener(TaskClickListener listener){
+        this.taskClickListener = listener;
+    }
 
 
 
@@ -88,25 +91,31 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                 });
                 holder.more.setOnClickListener(v -> {
                     PopupMenu popup = new PopupMenu(holder.itemView.getContext(), holder.more);
-                    popup.inflate(R.menu.event_options_menu);
+                    popup.inflate(R.menu.task_options);
 
                     popup.setOnMenuItemClickListener(item -> {
-                       /* switch (item.getItemId()) {
-                            case R.id.action_edit_event:
-                                if (taskClickListener != null) {
-                                   // taskClickListener.onEditTask(task); // eigene Methode im Listener
-                                }
-                                return true;
-                            case R.id.action_delete_event:
-                                if (taskClickListener != null) {
-                                    //taskClickListener.onDeleteTask(task);
-                                }
-                                return true;
-                            default:
-                                return false;
-                        }*/
-                return false;
+                        int id = item.getItemId();
+                        if (id == R.id.action_edit_task) {
+                            if (taskClickListener != null) {
+                                 taskClickListener.onEditTask(task); // eigene Methode im Listener
+                            }
+                            return true;
+                        } else if (id == R.id.action_delete_event) {
+                            if (taskClickListener != null) {
+                                 taskClickListener.onDeleteTask(task);
+                            }
+                            return true;
+                        } else if (id == R.id.action_assign_task) {
+                            if (taskClickListener != null) {
+                                 taskClickListener.onAssignTask(task);
+
+                            }
+                            return true;
+                    } else {
+                            return false;
+                        }
                     });
+
 
                     popup.show();
                 });

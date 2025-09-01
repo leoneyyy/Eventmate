@@ -11,6 +11,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -24,11 +25,15 @@ import de.hsos.eventmate.model.User;
 public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder> {
 
     private List<User> users;
+    private UserClickListener userClickListener;
 
     public UserAdapter(List<User> users) {
         this.users = users;
     }
 
+    public void setOnUserClickListener(UserClickListener listener){
+        this.userClickListener = listener;
+    }
     public void setUsers(List<User> users) {
         this.users = users;
         notifyDataSetChanged();
@@ -50,6 +55,30 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
 
         //holder.status.setText(user.getCompletedTasks() + "/" + user.getTotalTasks() + " Aufgaben erledigt");
+        holder.more.setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(holder.itemView.getContext(), holder.more);
+            popup.inflate(R.menu.user_options);
+
+            popup.setOnMenuItemClickListener(item -> {
+                int id = item.getItemId();
+                if (id == R.id.action_assign_task) {
+                    if (userClickListener != null) {
+                        userClickListener.onAssignTaskToUser(user); // eigene Methode im Listener
+                    }
+                    return true;
+                } else if (id == R.id.action_remove_user) {
+                    if (userClickListener != null) {
+                        userClickListener.onRemoveUserFromEvent(user);
+                    }
+                    return true;
+
+                } else {
+                    return false;
+                }
+            });
+            popup.show();
+        });
+
 
     }
 

@@ -27,6 +27,7 @@ import de.hsos.eventmate.data.ITaskRepository;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
+import de.hsos.eventmate.model.User;
 
 
 public class GroupViewModel extends AndroidViewModel {
@@ -200,6 +201,13 @@ public void addParticipant(int userId, int eventId){
         return participantStatusMessage;
 
     }
+    public void removeUserFromEvent(User user) {
+        if (event.getValue() != null) {
+            Integer eventId = event.getValue().getEventId();
+            eventRepo.removeUserFromEvent(eventId, user);
+        }
+    }
+
 
     /**
      * Löscht das Event mit der angegebenen ID.

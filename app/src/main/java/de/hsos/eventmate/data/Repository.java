@@ -31,60 +31,53 @@ public class Repository implements IUserRepository, IEventRepository, ITaskRepos
 
     private final ExecutorService executorService; // ExecutorService für Asynchrone Datenbankoperationen
 
-    public Repository(AppDataBase appDataBase) {
+    public Repository(AppDataBase appDataBase){
         userDao = appDataBase.userDao();
         eventDao = appDataBase.eventDao();
-
+    
         taskDao = appDataBase.taskDao();
         messageDao = appDataBase.messageDao();
 
-        executorService = Executors.newSingleThreadExecutor();
+        executorService= Executors.newSingleThreadExecutor();
     }
-
-    public static synchronized Repository getInstance(Context context) {
+public static synchronized Repository getInstance(Context context){
         if (instance == null) {
             AppDataBase appDataBase = AppDataBase.getDatabase(context);
             instance = new Repository(appDataBase);
         }
-        return instance;
+            return instance;
 
+
+}
+    public LiveData<List<User>> getAllUsers(){
+    return userDao.getAllUsers();
+    }
+    public void insertUser(User user){
 
     }
+    public void updateUser(User user){}
+     public void deleteUser(User user){}
 
-    public LiveData<List<User>> getAllUsers() {
-        return userDao.getAllUsers();
-    }
-
-    public void insertUser(User user) {
-
-    }
-
-    public void updateUser(User user) {
-    }
-
-    public void deleteUser(User user) {
-    }
-
-    public LiveData<User> getUserById(Integer userId) {
+    public LiveData<User> getUserById(Integer userId){
         return userDao.getUserById(userId);
     }
 
     // Event-spezifische Methoden (Lisa)
 
     //Gibt alle Events für einen User zurück
-    public LiveData<List<Event>> getAllEvents(Integer userId) {
+    public LiveData<List<Event>> getAllEvents(Integer userId){
         return eventDao.getEventsForUser(userId);
     }
 
     //Gibt einzelnes Event zurück
-    public LiveData<Event> getEventById(Integer eventID) {
-        return eventDao.getEventById(eventID);
+    public LiveData<Event> getEventById(Integer eventID){
+    return eventDao.getEventById(eventID);
     }
 
     //Entweder wird ein neues Event erstellt oder ein vorhandenes aktualisiert
-    public void saveEvent(Event event) {
-        executorService.execute(() -> {
-            if (event.getEventId() == null) {
+   public void saveEvent(Event event){
+        executorService.execute(() ->{
+            if (event.getEventId() == null){
                 eventDao.insertEvent(event);
                 //eventDao.insertEvent(event);
 
@@ -93,6 +86,14 @@ public class Repository implements IUserRepository, IEventRepository, ITaskRepos
             }
 
             Log.d("Repository", "Speichere Event mit creatorId=" + event.getCreatorId());
+    });
+    }
+
+    public void removeUserFromEvent(Integer eventId, User user) {
+        if (user == null || eventId == null) return;
+
+        executorService.execute(() -> {
+            eventDao.removeUserFromEvent(eventId, user.getUserId());
         });
     }
 
@@ -103,11 +104,10 @@ public class Repository implements IUserRepository, IEventRepository, ITaskRepos
         return eventDao.getEventsForDate(dateString);
     }
 
-    public void deleteEvent(Event event) {
-        executorService.execute(() -> eventDao.deleteEvent(event));
+    public void deleteEvent(Event event){
+    executorService.execute(() -> eventDao.deleteEvent(event));
     }
-
-    public void deleteEvent(Integer eventId) {
+    public void deleteEvent(Integer eventId){
         executorService.execute(() -> eventDao.deleteEvent(eventId));
     }
 
@@ -134,88 +134,68 @@ public class Repository implements IUserRepository, IEventRepository, ITaskRepos
         });
     }
 
-    public void removeParticipantFromEvent(Integer eventId, Integer userID) {
-        executorService.execute(() -> {
-            Event event = eventDao.getEventByIdSync(eventId);
-            if (event != null) {
-                List<Integer> participants = event.getParticipantIds();
-                if (participants != null && participants.remove(userID)) {
-                    event.setParticipantIds(participants);
-                    eventDao.updateEvent(event);
-
-                }
-
-            }
-        });
-    }
-
-    public LiveData<Float> getEventProgress(Integer eventId) {
+            public LiveData<Float>getEventProgress(Integer eventId){
 
         return null;
     }
+
 
 
     // Task-spezifische Methoden (Lisa)
     //Alle Tasks eines Events
-    public LiveData<List<Task>> getAllTasks(Integer eventId) {
+   public LiveData<List<Task>> getAllTasks(Integer eventId){
         return taskDao.getTasksForEvent(eventId);
     }
-
     //Alle Tasks eines Users
-    public LiveData<List<Task>> getTasksForUser(int userId) {
+    public LiveData<List<Task>> getTasksForUser(int userId){
         return taskDao.getTasksForUser(userId);
     }
 
-    public void saveTask(Task task) {
-        executorService.execute(() -> taskDao.insertTask(task));
+    public void saveTask(Task task){
+        executorService.execute(() ->taskDao.insertTask(task));
     }
 
-    public void distributeTaskRandomly(Integer eventID) {
-        executorService.execute(() -> {
-            List<Task> tasks = taskDao.getTasksForEventBlocking(eventID);
+    public void distributeTaskRandomly(Integer eventID){
+    executorService.execute(() -> {
+        List<Task>tasks=taskDao.getTasksForEventBlocking(eventID);
 
-            Event event = eventDao.getEventByIdBlocking(eventID);
+        Event event=eventDao.getEventByIdBlocking(eventID);
 
-            if (tasks.isEmpty() || event.getParticipantIds().isEmpty()) {
-                //keine Tasks vorhanden oder keine Teilnehmer..
-            } else {
-                List<Integer> participants = event.getParticipantIds();
-                //Tasks zufällig an participants verteilen
-
-
-            }
+        if (tasks.isEmpty() ||event.getParticipantIds().isEmpty()){ //Todo:event,tasks, eventparticipants darf nicht null werden
+            //keine Tasks vorhanden oder keine Teilnehmer..
+        }
+        else{
+            List<Integer>participants=event.getParticipantIds();
+            //Tasks zufällig an participants verteilen
 
 
-        });
+        }
+
+
+
+
+    });
     }
-
-    public void deleteTask(Task task) {
+    public void deleteTask(Task task){
         executorService.execute(() -> taskDao.deleteTask(task));
     }
 
-    /*insert und update sind unnötig*/
+/*insert und update sind unnötig*/
+
 
 
     // Message-spezifische Methoden
-    LiveData<List<Message>> getAllMessages() {
+    LiveData<List<Message>> getAllMessages(){
         return null;
     }
-
-    public LiveData<List<Message>> getMessagesForEvent(int eventId) {
+    public LiveData<List<Message>> getMessagesForEvent(int eventId){
         return null;
     }
-
-    LiveData<List<Message>> getMessagesForGroup(int groupId) {
+    LiveData<List<Message>> getMessagesForGroup(int groupId){
         return null;
     }
-
-    public void insertMessage(Message message) {
-    }
-
-    void updateMessage(Message message) {
-    }
-
-    void deleteMessage(Message message) {
-    }
+    public void insertMessage(Message message){}
+    void updateMessage(Message message){}
+    void deleteMessage(Message message){}
 
 }

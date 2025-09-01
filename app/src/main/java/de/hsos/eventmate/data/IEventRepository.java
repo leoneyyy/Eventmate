@@ -6,6 +6,7 @@ import java.util.Date;
 import java.util.List;
 
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.model.User;
 
 public interface IEventRepository {
 
@@ -19,4 +20,5 @@ public interface IEventRepository {
 
     List<Event> getEventsForDate(Date date);
 
+        void removeUserFromEvent(Integer eventId, User user);
 }
