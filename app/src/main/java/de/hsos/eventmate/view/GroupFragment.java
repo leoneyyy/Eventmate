@@ -53,7 +53,10 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
 
     private GroupViewModel groupViewModel;
     private TaskAdapter taskAdapter;
+    private UserAdapter userAdapter;
     private RecyclerView taskList;
+
+    private RecyclerView participantRecyclerView;
     private Integer eventId;
     private TaskViewModel taskViewModel;
 
@@ -123,6 +126,7 @@ public class GroupFragment extends Fragment implements OnTaskUpdateListener {
 
 
             setUpTaskList();
+            setUpParticipantList();
             observeViewModel();
 
 
@@ -269,12 +273,11 @@ popupMenu.show();
                 // 1. Hole die Tasks aus dem Event-Objekt
                 List<Task> tasks = event.getTasks(); // Annahme: event.getTasks() gibt List<Task> zurück
 
-                // 2. Aktualisiere die CardView mit der korrekten Anzahl
+
                 String tasksLeftText = tasks.size() + " Aufgaben";
                 setUpCardView(binding.tasksLeft, "Aufgaben", tasksLeftText, R.drawable.assignment);
 
-                // 3. (***DIE WICHTIGE ÄNDERUNG***)
-                //    Gib dieselbe Liste direkt an den TaskAdapter weiter
+
                 if (taskAdapter != null) {
                     Log.d("EventDetailFragment", "Adapter wird aktualisiert mit: " + tasks.size() + " Tasks.");
                     taskAdapter.setTasks(tasks);
@@ -290,6 +293,8 @@ popupMenu.show();
                binding.progressHeading.setText(3 + "%");
             }
         });
+
+        observeParticipants();
 
 
     }
@@ -309,6 +314,28 @@ popupMenu.show();
          taskAdapter.setOnTaskUpdateListener(this);
         });
     }
+
+    private void setUpParticipantList() {
+        binding.participantList.setLayoutManager(new LinearLayoutManager(requireContext()));
+        userAdapter= new UserAdapter(new ArrayList<>());
+        binding.participantList.setAdapter(userAdapter);
+
+
+
+
+    }
+
+    private void observeParticipants() {
+        groupViewModel.getEvent().observe(getViewLifecycleOwner(), event -> {
+            if (event != null && event.getParticipants() != null) {
+                userAdapter.setUsers(event.getParticipants());
+            }
+        });
+    }
+
+
+
+
 
 
     /** Hilfsmethode zum Einrichten einer CardView.
