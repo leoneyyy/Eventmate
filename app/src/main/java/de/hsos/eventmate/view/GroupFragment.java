@@ -295,8 +295,9 @@ popupMenu.show();
                binding.progressHeading.setText(3 + "%");
             }
         });
-
+        observeTasks();
         observeParticipants();
+
 
 
     }
@@ -356,13 +357,21 @@ popupMenu.show();
 
     }
 
-    private void observeParticipants() {
+   private void observeParticipants() {
         groupViewModel.getEvent().observe(getViewLifecycleOwner(), event -> {
             if (event != null && event.getParticipants() != null) {
                 userAdapter.setUsers(event.getParticipants());
             }
         });
     }
+    private void observeTasks() {
+        groupViewModel.getEventTasks().observe(getViewLifecycleOwner(), tasks -> {
+            if (tasks != null && taskAdapter != null) {
+                taskAdapter.setTasks(tasks);
+            }
+        });
+    }
+
 
 
 

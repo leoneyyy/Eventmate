@@ -121,6 +121,7 @@
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:scrollbars="vertical"
+            android:background="@color/white"
             tools:listitem="@layout/participant_item"
             android:layout_marginTop="8dp"/>
 
@@ -139,7 +140,7 @@
             android:id="@+id/taskList"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            android:background="@color/light_blue"
+            android:background="@color/white"
             android:scrollbars="vertical"
             tools:listitem="@layout/task_item"
             android:layout_marginTop="8dp"/>

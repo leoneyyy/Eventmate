@@ -17,6 +17,7 @@ import androidx.room.Query;
 import androidx.room.Transaction;
 import androidx.room.Update;
 import de.hsos.eventmate.model.Event;
+import de.hsos.eventmate.model.User;
 
 
 @Dao
@@ -62,4 +63,7 @@ Event getEventByIdBlocking(Integer eventID);
             event.setParticipantIds(participants);
             updateEvent(event);
         }}
+
+
+
 }

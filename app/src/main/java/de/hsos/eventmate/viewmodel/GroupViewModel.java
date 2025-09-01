@@ -35,6 +35,7 @@ public class GroupViewModel extends AndroidViewModel {
     private final ITaskRepository taskRepo;
     private final LiveData<Event> event;
     private final LiveData<List<Task>> eventTasks;
+    private  final LiveData<List<User>> eventParticipants;
     private MediatorLiveData<Integer> progressPercentage = new MediatorLiveData<>();
 
     private final ExecutorService executorService;
@@ -57,6 +58,7 @@ public class GroupViewModel extends AndroidViewModel {
 
         event = eventRepo.getEventById(eventId);
         eventTasks = taskRepo.getAllTasks(eventId);
+       eventParticipants = eventRepo.getEventParticipants(eventId);
 
         //AppDataBase appDataBase = AppDataBase.getDatabase(application);
         //repository = new Repository(appDataBase);
@@ -112,38 +114,7 @@ public class GroupViewModel extends AndroidViewModel {
         return progressPercentage;
     }
 
-    /*
-public void addParticipant(int userId, int eventId){
-    Future<Boolean> future = repository.addParticipantToEvent(userId, eventId);
-    executorService.execute(() -> {
-        try {
-            boolean success = future.get();
-            if (success) {
-                Event currentEvent = repository.getEvent(eventId);
-                if (currentEvent != null) {
-                   List<Integer> participants = currentEvent.getParticipantIds();
-                  if (participants == null) {
-                      participants = new ArrayList<>();
-                  }
-                  User newParticipant = repository.getUserById(userId);
-                  if (newParticipant!=null && !participants.contains(userId)) {
-                      participants.add(newParticipant.getUserId());
-                      currentEvent.setParticipantIds(participants);
-                      repository.saveEvent(currentEvent);
-                      event.postValue(currentEvent);
-                  }
-                }
-                participantStatusMessage.postValue("Teilnahme erfolgreich hinzugefügt");
-            } else {
-                participantStatusMessage.postValue("Fehler beim Hinzufügen der Teilnehmer");
-            }
-        } catch (Exception e) {
-            participantStatusMessage.postValue("Fehler aufgetreten: " + e.getMessage());
-        }
-    });
-}
 
-*/
 
     /**
      * Entfernt einen Teilnehmer von einem Event.
@@ -218,5 +189,9 @@ public void addParticipant(int userId, int eventId){
         eventRepo.deleteEvent(eventId);
 
 
+    }
+
+    public LiveData<List<User>> getEventParticipants() {
+        return eventParticipants;
     }
 }

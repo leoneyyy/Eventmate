@@ -112,26 +112,9 @@ public static synchronized Repository getInstance(Context context){
     }
 
 
-    public Future<Boolean> addParticipantToEvent(Integer eventId, Integer userId) {
-        return executorService.submit(() -> {
-            Event event = eventDao.getEventByIdSync(eventId); // Synchrone DAO-Methode erforderlich
-            if (event != null) {
-                List<Integer> participants = event.getParticipantIds();
-                if (participants == null) {
-                    participants = new ArrayList<>();
-                }
-                if (!participants.contains(userId)) {
-                    participants.add(userId);
-                    event.setParticipantIds(participants);
-                    eventDao.updateEvent(event);
-                    return true; // Erfolg
-                }
-                // Benutzer ist bereits Teilnehmer
-                return false;
-            }
-            // Event wurde nicht gefunden
-            return false;
-        });
+    public LiveData<List<User>> getEventParticipants(Integer eventId){
+       // return eventDao.getEventParticipants(eventId);
+        return null;
     }
 
             public LiveData<Float>getEventProgress(Integer eventId){

@@ -21,4 +21,6 @@ public interface IEventRepository {
     List<Event> getEventsForDate(Date date);
 
         void removeUserFromEvent(Integer eventId, User user);
+
+        LiveData<List<User>> getEventParticipants(Integer eventId);
 }
