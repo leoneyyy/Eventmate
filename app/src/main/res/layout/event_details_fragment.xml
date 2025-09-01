@@ -140,7 +140,7 @@
         app:layout_constraintTop_toBottomOf="@id/participants_heading"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        tools:listitem="@layout/member_list_item"
+        tools:listitem="@layout/participant_item"
         android:layout_marginTop="8dp"/>
 
     <!-- Task List -->

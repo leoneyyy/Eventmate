@@ -1,0 +1,68 @@
+package de.hsos.eventmate.view;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+import de.hsos.eventmate.R;
+import de.hsos.eventmate.model.User;
+
+public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder> {
+
+    private List<User> users;
+
+    public UserAdapter(List<User> users) {
+        this.users = users;
+    }
+
+    public void setUsers(List<User> users) {
+        this.users = users;
+        notifyDataSetChanged();
+    }
+
+    @NonNull
+    @Override
+    public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.participant_item, parent, false);
+        return new UserViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
+        User user = users.get(position);
+        holder.username.setText(user.getUsername());
+        //  Avatar setzen, falls URL vorhanden
+
+
+        //holder.status.setText(user.getCompletedTasks() + "/" + user.getTotalTasks() + " Aufgaben erledigt");
+
+    }
+
+    @Override
+    public int getItemCount() {
+        return users != null ? users.size() : 0;
+    }
+
+    static class UserViewHolder extends RecyclerView.ViewHolder {
+        TextView username;
+        ImageView avatar;
+        TextView status;
+        ImageView more;
+
+        public UserViewHolder(@NonNull View itemView) {
+            super(itemView);
+            username = itemView.findViewById(R.id.user_name);
+            avatar = itemView.findViewById(R.id.avatar);
+            status = itemView.findViewById(R.id.status);
+            more = itemView.findViewById(R.id.more);
+        }
+    }
+}
