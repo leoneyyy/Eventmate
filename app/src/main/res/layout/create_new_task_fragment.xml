@@ -63,7 +63,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Datum mund Uhrzeit"
+                android:text="Datum und Uhrzeit"
                 android:textAppearance="?attr/textAppearanceSubtitle1">
 
 
