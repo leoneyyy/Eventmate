@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -8,163 +8,142 @@
     android:padding="16dp"
     tools:context=".view.GroupFragment">
 
-    <!-- Event Title -->
-    <TextView
-        android:id="@+id/event_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:text="Titel des Events"/>
-
-    <!-- DueDate and TasksLeft Cards -->
     <LinearLayout
-        android:id="@+id/card_layout"
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/event_title"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:layout_height="wrap_content">
 
-        <include
-            android:id="@+id/dueDate"
-            layout="@layout/date_time_card"
-            android:layout_width="0dp"
+        <!-- Event Title -->
+        <TextView
+            android:id="@+id/event_title"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1" />
+            android:gravity="center"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            tools:text="Titel des Events"/>
 
-        <include
-            android:id="@+id/tasksLeft"
-            layout="@layout/date_time_card"
-            android:layout_width="0dp"
+        <!-- DueDate and TasksLeft Cards -->
+        <LinearLayout
+            android:id="@+id/card_layout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1" />
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <include
+                android:id="@+id/dueDate"
+                layout="@layout/date_time_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp" />
+
+            <include
+                android:id="@+id/tasksLeft"
+                layout="@layout/date_time_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Location -->
+        <TextView
+            android:id="@+id/location_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ort"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:id="@+id/location_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="@android:color/darker_gray"
+            android:textStyle="bold"
+            tools:text="Ort des Events" />
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/description_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Beschreibung"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"/>
+
+        <TextView
+            android:id="@+id/description_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="@string/loremIpsum" />
+
+        <!-- Progress Bar -->
+        <TextView
+            android:id="@+id/progress_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fortschritt"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <!-- Participant List -->
+        <TextView
+            android:id="@+id/participants_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Event Mitglieder"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/participant_list"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scrollbars="vertical"
+            tools:listitem="@layout/participant_item"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Task List -->
+        <TextView
+            android:id="@+id/tasks_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Aufgabenliste"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/taskList"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="@color/light_blue"
+            android:scrollbars="vertical"
+            tools:listitem="@layout/task_item"
+            android:layout_marginTop="8dp"/>
+
     </LinearLayout>
 
-    <!-- Location -->
-    <TextView
-        android:id="@+id/location_heading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Ort"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginTop="20dp"
-        app:layout_constraintTop_toBottomOf="@id/card_layout"
-        app:layout_constraintStart_toStartOf="parent"/>
-
-    <TextView
-        android:id="@+id/location_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textColor="@android:color/darker_gray"
-        android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/location_heading"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:text="Ort des Events" />
-
-    <!-- Description -->
-    <TextView
-        android:id="@+id/description_heading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Beschreibung"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/location_text"
-        app:layout_constraintStart_toStartOf="parent"/>
-
-    <TextView
-        android:id="@+id/description_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@android:color/darker_gray"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/description_heading"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:text="@string/loremIpsum" />
-
-    <!-- Progress Bar -->
-    <TextView
-        android:id="@+id/progress_heading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Fortschritt"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/description_text"
-        app:layout_constraintStart_toStartOf="parent"/>
-
-    <ProgressBar
-        android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/progress_heading"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- Participant List -->
-    <TextView
-        android:id="@+id/participants_heading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Event Mitglieder"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/progressBar"
-        app:layout_constraintStart_toStartOf="parent"/>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/participant_list"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/participants_heading"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:listitem="@layout/participant_item"
-        android:layout_marginTop="8dp"/>
-
-    <!-- Task List -->
-    <TextView
-        android:id="@+id/tasks_heading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Aufgabenliste"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/participant_list"
-        app:layout_constraintStart_toStartOf="parent"/>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/taskList"  android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/light_blue"
-        app:layout_constraintTop_toBottomOf="@id/tasks_heading"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:listitem="@layout/task_item"
-        android:layout_marginTop="8dp"/>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
