@@ -1,3 +1,8 @@
+/** Unit tests für die TaskViewModel-Klasse.
+ * Verantwortliche Person: Leon Schlender
+ *
+ * **/
+
 package de.hsos.eventmate;
 
 import android.app.Application;
@@ -15,11 +20,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Locale;
+
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -54,27 +55,27 @@ public class TaskViewModelTest {
 
     @Test
     public void updateDescription_updatesLiveData() {
-        // Arrange
+
         String newDescription = "Updated Task Description";
 
-        // Act
+
         taskViewModel.updateDescription(newDescription);
 
-        // Assert
+
         assertEquals(newDescription, taskViewModel.getDescription().getValue());
     }
 
 
     @Test
     public void markTaskCompleted_setsCompletedAndSaves() {
-        // Arrange
+
         Task task = new Task.Builder("Test Task").build();
         task.setCompleted(false);
 
-        // Act
+
         taskViewModel.markTaskCompleted(task);
 
-        // Assert
+
         ArgumentCaptor<Task> taskCaptor = ArgumentCaptor.forClass(Task.class);
         verify(mockTaskRepository).saveTask(taskCaptor.capture());
         assertTrue(taskCaptor.getValue().isCompleted());
