@@ -1,3 +1,8 @@
+/** ViewModel für die Event-Erstellung
+ * Verantwortliche Person: Lisa Addai und Leon Schlender
+ */
+
+
 package de.hsos.eventmate.viewmodel;
 
 import android.util.Log;
@@ -26,7 +31,7 @@ private final MutableLiveData<java.util.Date> selectedDateTime = new MutableLive
  private final MutableLiveData<List<User>> participants = new MutableLiveData<>();
  private final MutableLiveData <List<Task>> tasks = new MutableLiveData<>();
  private final Repository repository;
- //private final IUserRepository userRepository;
+
  private final MutableLiveData<String> error_ = new MutableLiveData<>();//Schreibbare Version
     private final MutableLiveData<Boolean> dismissEvent = new MutableLiveData<>();
 
@@ -40,60 +45,122 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
 
 
-
+    /** Gibt die Liste aller Benutzer zurück.
+     * Diese Methode sollte aufgerufen werden, nachdem loadAllUsers() ausgeführt wurde,
+     * um die Liste der Benutzer zu erhalten.
+     * @return Die Liste aller Benutzer als LiveData<List<User>>.
+     */
     public LiveData<List<User>> getAllUsers() { return allUsers; }
 
 
 
+    /** Konstruktor für das EventCreationViewModel.
+     *
+     * @param repository Das Repository zur Datenverwaltung.
+     */
 
     public EventCreationViewModel(Repository repository) {
         this.repository = repository;
     }
 
+    /** Gibt die Liste der Aufgaben zurück.
+     *
+     * @return Die Liste der Aufgaben als MutableLiveData<List<Task>>.
+     */
+
     public MutableLiveData<List<Task>> getTasks() {
         return tasks;
     }
+
+    /** Gibt die Liste der Teilnehmer zurück.
+     *
+     * @return Die Liste der Teilnehmer als MutableLiveData<List<User>>.
+     */
     public MutableLiveData<List<User>> getParticipants() {
         return participants;
     }
+
+    /** Gibt den Titel des Events zurück.
+     *
+     * @return Der Titel als MutableLiveData<String>.
+     */
     public MutableLiveData<String> getTitle() {
         return title;
     }
 
+    /** Gibt das Ereignis zum Schließen des Erstellungsdialogs zurück.
+     *
+     * @return Ein MutableLiveData<Boolean>, das angibt, ob der Dialog geschlossen werden soll.
+     */
+
     public MutableLiveData<Boolean> getDismissEvent() {
         return dismissEvent;
     }
+    /** Gibt die Fehlermeldung zurück.
+     *
+     * @return Die Fehlermeldung als MutableLiveData<String>.
+     */
     public MutableLiveData<String> getError() {
         return error_;
     }
 
+    /** Gibt die Beschreibung des Events zurück.
+     *
+     * @return Die Beschreibung als MutableLiveData<String>.
+     */
+
     public MutableLiveData<String> getDescription() {
         return description;
     }
+
+    /** Gibt den Ort des Events zurück.
+     * @return Der Ort als MutableLiveData<String>.
+     */
     public MutableLiveData<String> getLocation() {
         return location;
     }
 
-//Wird von EventCreationFragment aufgerufen
+    /** Aktualisiert den Titel des Events.
+     * @param title Der neue Titel als String.
+     */
+
     public void updateTitle(String title) {
         this.title.setValue(title);
     }
 
+    /** Aktualisiert die Beschreibung des Events.
+     * @param description Die neue Beschreibung als String.
+     */
+
     public void updateDescription(String description) {
         this.description.setValue(description);
     }
+
+    /** Aktualisiert den Ort des Events.
+     * @param location Der neue Ort als String.
+     */
     public void updateLocation(String location) {
         this.location.setValue(location);
     }
 
+    /** Aktualisiert die Liste der Teilnehmer.
+     * @param participants Die neue Liste der Teilnehmer.
+     */
     public void updateParticipants(List<User> participants) {
         this.participants.setValue(participants);
     }
+
+    /** Aktualisiert die Liste der Aufgaben.
+     * @param tasks Die neue Liste der Aufgaben.
+     */
     public void updateTasks(List<Task> tasks) {
         this.tasks.setValue(tasks);
     }
 
-    //Wird von EventCreationFragment aufgerufen
+
+    /** Fügt eine neue Aufgabe zur Aufgabenliste hinzu.
+     * @param task Die hinzuzufügende Aufgabe als String.
+     */
     public void addTask(String task) {
 
         if (task == null || task.trim().isEmpty()) {
@@ -112,26 +179,20 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
     }
 
+    /** Lädt alle Benutzer aus dem Repository und aktualisiert die LiveData allUsers.
+     * Diese Methode sollte aufgerufen werden, wenn die ViewModel-Instanz erstellt wird,
+     * um sicherzustellen, dass die Benutzerliste verfügbar ist.
+     */
+
     public void loadAllUsers() {
         repository.getAllUsers().observeForever(users -> allUsers.setValue(users));
     }
 
-    public void addParticipant(String participant) {
-        if (participant == null || participant.trim().isEmpty()) {
-            return;
-        }
-        List<User> currentParticipants = participants.getValue();
-        if (currentParticipants != null&& !participant.trim().isEmpty()) {
-            currentParticipants.add(new User(participant.trim()));
-            participants.setValue(currentParticipants);
-        }else{
-            List<User> newParticipants = new ArrayList<>();
-            newParticipants.add(new User(participant.trim()));
-            participants.setValue(newParticipants);
-        }
 
-    }
 
+    /** Fügt einen Teilnehmer zur Teilnehmerliste hinzu.
+     * @param participant Der hinzuzufügende Teilnehmer.
+     */
     public void addParticipant(User participant) {
         if (participant == null) return;
 
@@ -147,13 +208,16 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
     }
 
 
-    //Erstellt EventObjket mit allen gesammelten daten und speichert sie in der db
+
+    /** Erstellt ein Event basierend auf den eingegebenen Daten.
+     * Validiert die Eingaben
+     * Weist Aufgaben basierend auf der ausgewählten Zuweisungsart zu
+     * Speichert das Event im Repository
+     * Setzt dismissEvent auf true, um die UI zu benachrichtigen, dass
+     * das Event erstellt wurde
+     */
 
     public void createEvent() {
-
-
-
-        //Zuweisung der Aufgaben
         String finalAssignmentType = assignmentType.getValue();
        /* if(finalAssignmentType==null|| finalAssignmentType.isEmpty()){
             finalAssignmentType="random"; //Default Wert
@@ -203,6 +267,12 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
 
     }
 
+
+    /** Validiert die Eingaben für das Event.
+     * Überprüft, ob Titel, Datum und Zuweisungsart ausgefüllt sind.
+     * Setzt entsprechende Fehlermeldungen, wenn Validierung fehlschlägt.
+     * @return true, wenn alle Eingaben gültig sind, sonst false.
+     */
     private boolean eventIsValid() {
         if (title.getValue() == null || title.getValue().isEmpty()) {
             error_.setValue("Titel darf nicht leer sein");
@@ -230,19 +300,32 @@ private final MutableLiveData<String> assignmentType = new MutableLiveData<>();
         return true;
     }
 
+    /** Aktualisiert das ausgewählte Datum und die Uhrzeit.
+     * @param time Das neue Datum und die neue Uhrzeit.
+     */
     public void updateDateTime(Date time) {
         selectedDateTime.setValue(time);
     }
 
+
+    /** Gibt das ausgewählte Datum und die Uhrzeit zurück.
+     * @return Das ausgewählte Datum und die Uhrzeit.
+     */
     public Date getDateTime() {
         return selectedDateTime.getValue();
     }
 
+    /** Aktualisiert die Zuweisungsart für Aufgaben.
+     * @param assignmentType Die neue Zuweisungsart (z.B. "random", "SelfSelection", "assign").
+     */
     public void updateAssignmentType(String assignmentType) {
         this.assignmentType.setValue(assignmentType);
     }
 
 
+    /** Gibt die aktuelle Zuweisungsart zurück.
+     * @return Die aktuelle Zuweisungsart.
+     */
 
     private void clearData() {
         title.setValue(null);

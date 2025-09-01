@@ -1,3 +1,8 @@
+/**
+ * Chat ViewModel für die Verwaltung von Chat-Nachrichten in einer Event-Chat-Schnittstelle.
+ * Verantwortliche Person: Leon Schlender und Lisa Addai
+ */
+
 package de.hsos.eventmate.viewmodel;
 
 import android.app.Application;
@@ -21,12 +26,12 @@ public class ChatViewModel extends AndroidViewModel {
     MutableLiveData<List<Message>> chatMessages;
 
     public void loadChatMessages(Integer eventId) {
-        // Load chat messages for the given event ID
+
         chatMessages = (MutableLiveData<List<Message>>) repository.getMessagesForEvent(eventId);
     }
 
     public void sendMessage(Message message) {
-        // Send a new message in the chat
+
         repository.insertMessage(message);
     }
 
@@ -35,6 +40,5 @@ public class ChatViewModel extends AndroidViewModel {
 
 
 
-    // Additional methods specific to chat functionality can be added here
-    // For example, methods to send or receive messages, manage chat history, etc.
+
 }

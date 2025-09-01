@@ -39,7 +39,7 @@ import java.util.List;
  * Verantwortlich für die Eingabe und Validierung der Event-Daten.
  * Kommuniziert mit dem EventCreationViewModel, um die Logik der Event-Erstellung zu
  * handhaben.
- * Lisa und Leon
+ * Verantwortliche Person: Leon Schlender und Lisa Addai
  */
 public class EventCreationFragment extends Fragment {
 

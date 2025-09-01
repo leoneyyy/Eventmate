@@ -2,7 +2,7 @@
  * Fragment zum Bearbeiten eines Events.
  * Ermöglicht das Ändern von Titel, Beschreibung, Ort und Datum/Uhrzeit eines Events.
  * Speichert die Änderungen in der Datenbank über das ViewModel.
- * Autor: Leon Schlender
+ * Verantowrtliche Person: Leon Schlender
  */
 
 package de.hsos.eventmate.view;
