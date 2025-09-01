@@ -176,7 +176,7 @@ public class Repository implements IUserRepository, IEventRepository, ITaskRepos
 
             Event event = eventDao.getEventByIdBlocking(eventID);
 
-            if (tasks.isEmpty() || event.getParticipantIds().isEmpty()) { //Todo:event,tasks, eventparticipants darf nicht null werden
+            if (tasks.isEmpty() || event.getParticipantIds().isEmpty()) {
                 //keine Tasks vorhanden oder keine Teilnehmer..
             } else {
                 List<Integer> participants = event.getParticipantIds();
