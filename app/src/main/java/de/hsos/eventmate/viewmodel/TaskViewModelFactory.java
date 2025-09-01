@@ -1,12 +1,17 @@
+/**
+ * ViewModelFactory für das TaskViewModel.
+ * Diese Factory wird verwendet, um eine Instanz des TaskViewModel mit den erforderlichen Parametern zu erstellen.
+ * Sie implementiert das ViewModelProvider.Factory Interface.
+ *
+ * Verantwortliche Person: Lisa Addai
+ */
+
 package de.hsos.eventmate.viewmodel;
 
 import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
-
-import de.hsos.eventmate.data.AppDataBase;
-import de.hsos.eventmate.data.IEventRepository;
 import de.hsos.eventmate.data.ITaskRepository;
 import de.hsos.eventmate.data.IUserRepository;
 import de.hsos.eventmate.data.Repository;
@@ -28,7 +33,7 @@ public class TaskViewModelFactory implements ViewModelProvider.Factory {
             ITaskRepository taskRepo = Repository.getInstance(application);
             IUserRepository userRepo = Repository.getInstance(application);
 
-            // Hier wird das TaskViewModel mit den übergebenen Parametern instanziiert
+
             return (T) new TaskViewModel(application, userId, taskRepo, userRepo);
         }
         throw new IllegalArgumentException("Unknown ViewModel class");

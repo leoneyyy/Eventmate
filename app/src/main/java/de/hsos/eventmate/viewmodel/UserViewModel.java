@@ -25,7 +25,7 @@ public class UserViewModel extends ViewModel {
     void loadUser(String UserId){};
 
     void updateUserProfile(int userId,String username, String email, String profilePictureUrl) {
-        // Update user profile logic
+
         User user= new User.Builder(username,email)
                 .profilePictureUrl(profilePictureUrl)
                 .build();

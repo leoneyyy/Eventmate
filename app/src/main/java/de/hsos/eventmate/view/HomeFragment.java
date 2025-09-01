@@ -35,7 +35,7 @@ import de.hsos.eventmate.viewmodel.TaskViewModelFactory;
 /**
  * Home Fragment zeigt eine Liste der anstehenden Events an: Es ermöglicht dem Benutzer
  * die Events zu sehen und ein neues Event zu erstellen
- * Verantwortliche Person: Lisa Addai
+ * Verantwortliche Person: Lisa Addai und Leon Schlender
  */
 
 
@@ -101,7 +101,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
 
         eventViewModel.getUpcomingEventsForUser().observe(getViewLifecycleOwner(), events -> {
             Log.d("HomeFragment", "Events geladen: " + events.size());
-            // Wenn liste sihc ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
+
             eventAdapter.setEvents(events);
 
         });
@@ -114,7 +114,7 @@ public class HomeFragment extends Fragment implements EventClickListener {
        taskList.setAdapter(taskAdapter);
         taskViewModel.getUserTasks().observe(getViewLifecycleOwner(), tasks -> {
             Log.d("HomeFragment", "Tasks geladen: " + tasks.size());
-            // Wenn liste sich ändert wird der Adapter benschrichtig und die RecyclerView aktualisiert
+
 
                 taskAdapter.setTasks(tasks);
 
@@ -137,15 +137,15 @@ private void setUpEventViewModel(){
     repository=new Repository(dataBase);
 
     ViewModelProvider.Factory factory=new GenericViewModelFactory(requireActivity().getApplication(),repository,currentUserId);
-    //Daten überleben Lebenszyklus des fragmentes
+
     eventViewModel=new ViewModelProvider(this,factory).get(EventViewModel.class);
 
     TaskViewModelFactory taskFactory = new TaskViewModelFactory(requireActivity().getApplication(), currentUserId);
     taskViewModel = new ViewModelProvider(this, taskFactory).get(TaskViewModel.class);
 }
 private void setUpRecyclerView(){
-    //RecylcerView- Adapter initialisieren und setzen
-    eventAdapter=new EventAdapter(new ArrayList<>(),this); //New ArrayList
+
+    eventAdapter=new EventAdapter(new ArrayList<>(),this);
     eventList.setLayoutManager(new LinearLayoutManager(getContext(),LinearLayoutManager.HORIZONTAL,false));
     eventList.setAdapter(eventAdapter);
 

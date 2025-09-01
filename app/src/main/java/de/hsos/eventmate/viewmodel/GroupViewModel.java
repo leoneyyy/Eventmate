@@ -6,6 +6,8 @@ package de.hsos.eventmate.viewmodel;
  * aktiv. Es lädt die spezifischen Event-Details und die dazugehörigen Tasks,
  * um sie in einer Detailansicht anzuzeigen. Es ist auch für die Berechnung des Fortschritts
  * dieses einen Events verantwortlich.
+ *
+ * Verantwortliche Person: Leon Schlender und Lisa Addai
  */
 
 import android.app.Application;
@@ -143,11 +145,11 @@ public void addParticipant(int userId, int eventId){
 
     }
 
-    //Eventuell in EventViewModel verlagern
+
     public void deleteEvent(Integer eventId) {
         eventRepo.deleteEvent(eventId);
 
-        //Logik um änderung der UI mitzuteilen
+
 
 
     }

@@ -5,7 +5,7 @@ package de.hsos.eventmate.view;
  * - Verwaltet die Navigation zwischen den Haupt-Fragmenten (Home, Kalender, Aufgaben, Profil).
  * - Reagiert auf globale UI-Elemente wie den FloatingActionButton (FAB).
  *
- * -Verantwortliche Person: Lisa Addai
+ * -Verantwortliche Person: Lisa Addai und Leon Schlender
  */
 
 import android.os.Bundle;
@@ -25,15 +25,10 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import de.hsos.eventmate.R;
-import de.hsos.eventmate.data.AppDataBase;
-import de.hsos.eventmate.model.User;
-import de.hsos.eventmate.view.event.EventCreationFragment;
 import de.hsos.eventmate.view.navigation.AppNavigator;
 import de.hsos.eventmate.view.navigation.Navigator;
 import de.hsos.eventmate.view.navigation.UIController;
-import de.hsos.eventmate.view.task.TaskCreationFragment;
 import de.hsos.eventmate.view.task.TaskFragment;
-import de.hsos.eventmate.viewmodel.ChatViewModel;
 import de.hsos.eventmate.viewmodel.EventViewModel;
 import de.hsos.eventmate.viewmodel.TaskViewModel;
 import de.hsos.eventmate.viewmodel.UserViewModel;
@@ -66,7 +61,6 @@ public class MainActivity extends AppCompatActivity implements UIController {
 
 
         if(savedInstanceState == null){
-            //Lade erstes Fragment, wenn die activity gestartet wird
             loadFragment(new HomeFragment(),"Home",0,R.drawable.icon_profile_placeholder2);
         }
 

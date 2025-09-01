@@ -1,3 +1,9 @@
+/**
+ * VieModelFactory für das GroupViewModel.
+ * Erstellt Instanzen des GroupViewModel mit den erforderlichen Abhängigkeiten.
+ * Verantwortliche Person: Lisa Addai
+ */
+
 package de.hsos.eventmate.viewmodel;
 
 import android.app.Application;
@@ -10,7 +16,7 @@ import de.hsos.eventmate.data.IEventRepository;
 import de.hsos.eventmate.data.ITaskRepository;
 import de.hsos.eventmate.data.Repository;
 
-//Hier wird die nicht die generische ViewModelFactory da TaskViewModel von der EventId abhägig ist
+
 
 
 public class GroupViewModelFactory implements ViewModelProvider.Factory {

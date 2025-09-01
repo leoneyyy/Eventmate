@@ -1,3 +1,9 @@
+/** UserAdapter ist ein RecyclerView.Adapter, der eine Liste von User-Objekten anzeigt.
+ * Jeder Eintrag zeigt den Benutzernamen, Avatar und Statusinformationen an.
+ * Verantwortliche Person: Lisa Addai und Leon Schlender
+ */
+
+
 package de.hsos.eventmate.view;
 
 import android.view.LayoutInflater;

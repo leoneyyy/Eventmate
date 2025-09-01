@@ -1,3 +1,9 @@
+/**
+ * VieModel für die Verwaltung von Aufgaben in der EventMate-App.
+ * Verantwortliche Person: Lisa Addai und Leon Schlender
+ *
+ */
+
 package de.hsos.eventmate.viewmodel;
 
 import android.app.Application;
@@ -16,16 +22,12 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
-import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.ITaskRepository;
 import de.hsos.eventmate.data.IUserRepository;
-import de.hsos.eventmate.data.Repository;
-import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
 
 public class TaskViewModel extends AndroidViewModel {
- //  private Repository repository;
+
     private ITaskRepository taskRepository;
     private IUserRepository userRepository;
    private LiveData<List<Task>> eventTasks;
@@ -41,8 +43,7 @@ public class TaskViewModel extends AndroidViewModel {
      this.taskRepository = repository;
      this.userRepository = userRepository;
 
-    // AppDataBase database = AppDataBase.getDatabase(application);
-    // repository = new Repository(database);
+
      eventTasks = taskRepository.getAllTasks(userID);
      userTasks = userRepository.getTasksForUser(userID);
 
@@ -87,12 +88,11 @@ public class TaskViewModel extends AndroidViewModel {
   public LiveData<List<Task>> getTodayTasks() {
       MediatorLiveData<List<Task>> todayTasks = new MediatorLiveData<>();
 
-      // Quelle beobachten
+
       todayTasks.addSource(userTasks, tasks -> {
           updateTodayTasks(todayTasks, tasks);
       });
 
-      // Optional: sofort initialisieren, falls schon Werte da
       if (userTasks.getValue() != null) {
           updateTodayTasks(todayTasks, userTasks.getValue());
       }

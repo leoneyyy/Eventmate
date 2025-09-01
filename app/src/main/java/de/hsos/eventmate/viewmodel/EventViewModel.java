@@ -1,10 +1,12 @@
 package de.hsos.eventmate.viewmodel;
-/*Lisa*/
+
 
 /**Das EventViewModel verwaltet die Liste aller Events für die
  *  Hauptansicht der App (z.B. den Homescreen). Seine Aufgabe
  *  ist es, Events aus dem Repository abzurufen, ihren Fortschritt zu berechnen
  *  und die aufbereitete Liste der View als LiveData bereitzustellen.
+ *
+ *  Verantwortliche Person: Lisa Addai
  *
  */
 
@@ -21,9 +23,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-
-import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
 import de.hsos.eventmate.model.Event;
 import de.hsos.eventmate.model.Task;
@@ -79,16 +78,14 @@ public class EventViewModel extends AndroidViewModel {
 
     private void updateEventsWithProgress(List<Event> events) {
         if (events == null || allTasks.getValue() == null) {
-            // Warten, bis beide Datenquellen geladen sind
             return;
         }
 
-        // Iteriere über jedes Event und berechne den Fortschritt basierend auf den Tasks
+
         for (Event event : events) {
-            // Filtert die Tasks, die zu diesem Event gehören
             List<Task> eventTasks = filterTasksForEvent(allTasks.getValue(), event.getEventId());
             int progress = ProgressCalculator.calculate(eventTasks);
-            event.setProgress(progress); // Setzt den Fortschritt im Event-Model
+            event.setProgress(progress);
         }
 
         eventsWithProgress.postValue(events);
@@ -123,7 +120,6 @@ public class EventViewModel extends AndroidViewModel {
     }
 
     public void loadEventsForDate(Date date) {
-        // Repository-Methode aufrufen, um Events für das Datum zu laden
         executorService.execute(() -> {
             List<Event> events = repository.getEventsForDate(date);
             eventsForSelectedDate.postValue(events);

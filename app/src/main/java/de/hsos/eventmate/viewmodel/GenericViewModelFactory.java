@@ -1,3 +1,8 @@
+/** Generische ViewModelFactory um ViewModels zu erstellen
+ *
+ * Verantwortliche Person: Lisa Addai
+ */
+
 package de.hsos.eventmate.viewmodel;
 
 import android.app.Application;
@@ -11,7 +16,7 @@ import java.util.function.Supplier;
 
 import de.hsos.eventmate.data.AppDataBase;
 import de.hsos.eventmate.data.Repository;
-//Für die normalen ViewModels
+
 public class GenericViewModelFactory implements ViewModelProvider.Factory {
 
     private final Repository repository;

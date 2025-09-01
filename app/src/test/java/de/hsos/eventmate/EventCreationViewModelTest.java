@@ -43,7 +43,7 @@ public class EventCreationViewModelTest {
         viewModel = new EventCreationViewModel(mockRepository);
     }
 
-    // Erfolgsfall: Alle Pflichtfelder gesetzt
+
     @Test
     public void testCreateEvent_WithValidData_CallsRepositoryAndDismisses() {
         viewModel.updateTitle("Test Event");
@@ -58,10 +58,10 @@ public class EventCreationViewModelTest {
         viewModel.updateParticipants(Arrays.asList(user));
         viewModel.updateTasks(Arrays.asList(task));
 
-        // ACT
+
         viewModel.createEvent();
 
-        // ASSERT
+
         verify(mockRepository).saveEvent(eventArgumentCaptor.capture());
 
         Event capturedEvent = eventArgumentCaptor.getValue();
@@ -69,15 +69,12 @@ public class EventCreationViewModelTest {
         assertEquals("Test Event", capturedEvent.getTitle());
         assertEquals("Test Description", capturedEvent.getDescription());
         assertEquals("Test Location", capturedEvent.getLocation());
-//        assertEquals(1, capturedEvent.getParticipants().size());
-//        assertEquals("Alice", capturedEvent.getParticipants().get(0).getUsername());
-//        assertEquals(1, capturedEvent.getTasks().size());
-//        assertEquals("Test Task", capturedEvent.getTasks().get(0).getTaskName());
+
 
         assertTrue(viewModel.getDismissEvent().getValue());
     }
 
-    // Fehlerfall: Titel fehlt
+
     @Test
     public void testCreateEvent_WithEmptyTitle_SetsError() {
         viewModel.updateDescription("Beschreibung");
@@ -92,7 +89,7 @@ public class EventCreationViewModelTest {
         assertNotEquals(Boolean.TRUE, viewModel.getDismissEvent().getValue());
     }
 
-    // Fehlerfall: Datum fehlt
+
     @Test
     public void testCreateEvent_WithNullDate_SetsError() {
         viewModel.updateTitle("Titel");
@@ -106,7 +103,7 @@ public class EventCreationViewModelTest {
         verifyNoInteractions(mockRepository);
     }
 
-    // Fehlerfall: Location fehlt
+
     @Test
     public void testCreateEvent_WithEmptyLocation_SetsError() {
         viewModel.updateTitle("Titel");
@@ -120,7 +117,7 @@ public class EventCreationViewModelTest {
         verifyNoInteractions(mockRepository);
     }
 
-    // Fehlerfall: Description fehlt
+
     @Test
     public void testCreateEvent_WithEmptyDescription_SetsError() {
         viewModel.updateTitle("Titel");
@@ -134,7 +131,7 @@ public class EventCreationViewModelTest {
         verifyNoInteractions(mockRepository);
     }
 
-    // Fehlerfall: AssignmentType fehlt
+
     @Test
     public void testCreateEvent_WithEmptyAssignmentType_SetsError() {
         viewModel.updateTitle("Titel");
